@@ -1,0 +1,318 @@
+{
+  "format": "dispatch-campaign",
+  "version": 2,
+  "title": "第四次川中島之戰 · 八幡原晨霧",
+  "start": "briefing",
+  "battlefields": {},
+  "stories": {
+    "briefing": {
+      "title": "八幡原晨霧",
+      "style": "ukiyo-e",
+      "start": "main",
+      "characters": {
+        "uesugi": {
+          "name": "上杉政虎",
+          "glyph": "上",
+          "color": "#28465c",
+          "img": "uesugi"
+        },
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#883d2f",
+          "img": "rin"
+        },
+        "amakasu": {
+          "name": "甘粕景持",
+          "glyph": "甘",
+          "color": "#806038",
+          "img": "amakasu"
+        }
+      },
+      "images": {
+        "morning": "scenarios/kawanakajima/art/hachimanbara.webp",
+        "uesugi": "scenarios/kawanakajima/portraits/uesugi.webp",
+        "rin": "scenarios/kawanakajima/portraits/rin.webp",
+        "amakasu": "scenarios/kawanakajima/portraits/amakasu.webp",
+        "river-map": "scenarios/kawanakajima/art/river-map.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "morning"
+            },
+            {
+              "t": "show",
+              "who": "uesugi",
+              "pos": "left"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "uesugi",
+              "text": "我們已經下了妻女山。天快亮了，八幡原上的人影還看不清。先派斥候去土堤附近，確認前面是誰。"
+            },
+            {
+              "t": "bg",
+              "img": "river-map"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "北側淺灘離土堤近，南邊也有渡點。先查哪邊有人，再決定要從哪條路靠近。"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "土堤要連續維持兩分十五秒的兵力優勢。從開局到第十三分鐘，雨宮渡口的退路都不能失守。兩件事都做到才算過關。"
+            },
+            {
+              "t": "hide",
+              "who": "uesugi"
+            },
+            {
+              "t": "show",
+              "who": "amakasu",
+              "pos": "left"
+            },
+            {
+              "t": "say",
+              "who": "amakasu",
+              "text": "我的隊伍在退路附近。你們先查清楚霧裡有多少人，我留在這裡接應。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "win": {
+      "title": "退路還在",
+      "style": "ukiyo-e",
+      "start": "main",
+      "characters": {
+        "uesugi": {
+          "name": "上杉政虎",
+          "glyph": "上",
+          "color": "#28465c",
+          "img": "uesugi"
+        },
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#883d2f",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "morning": "scenarios/kawanakajima/art/hachimanbara.webp",
+        "uesugi": "scenarios/kawanakajima/portraits/uesugi.webp",
+        "rin": "scenarios/kawanakajima/portraits/rin.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "morning"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "我們守住了退路，土堤也還在自己手上。先清點回來的人，別等霧散了才發現有人掉隊。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "lose": {
+      "title": "退路失守",
+      "style": "ukiyo-e",
+      "start": "main",
+      "characters": {
+        "uesugi": {
+          "name": "上杉政虎",
+          "glyph": "上",
+          "color": "#28465c",
+          "img": "uesugi"
+        },
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#883d2f",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "morning": "scenarios/kawanakajima/art/hachimanbara.webp",
+        "uesugi": "scenarios/kawanakajima/portraits/uesugi.webp",
+        "rin": "scenarios/kawanakajima/portraits/rin.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "morning"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "退路斷了。先讓能集合的人往安全的地方走，我會把最後一封回報帶上。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "draw": {
+      "title": "霧散以前",
+      "style": "ukiyo-e",
+      "start": "main",
+      "characters": {
+        "uesugi": {
+          "name": "上杉政虎",
+          "glyph": "上",
+          "color": "#28465c",
+          "img": "uesugi"
+        },
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#883d2f",
+          "img": "rin"
+        },
+        "takeda": {
+          "name": "武田信玄",
+          "glyph": "武",
+          "color": "#883d2f",
+          "img": "takeda"
+        }
+      },
+      "images": {
+        "morning": "scenarios/kawanakajima/art/hachimanbara.webp",
+        "uesugi": "scenarios/kawanakajima/portraits/uesugi.webp",
+        "rin": "scenarios/kawanakajima/portraits/rin.webp",
+        "takeda": "scenarios/kawanakajima/portraits/takeda.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "morning"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "時間到了，我們還沒完成兩個目標。回看時先找找，哪一封回報最能改變你的決定？"
+            },
+            {
+              "t": "hide",
+              "who": "rin"
+            },
+            {
+              "t": "show",
+              "who": "takeda",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "takeda",
+              "text": "霧快散了。先把各隊的位置報上來，別讓士兵再往看不清的地方走。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "briefing",
+      "type": "story",
+      "story": "briefing",
+      "next": "field"
+    },
+    {
+      "id": "field",
+      "type": "battle",
+      "battlefield": "hachimanbara",
+      "onResult": {
+        "win": "win",
+        "lose": "lose",
+        "draw": "draw"
+      },
+      "fieldOptions": {
+        "adjutant": "nagakute",
+        "speed": 3,
+        "uiStyle": "ukiyo-e",
+        "portrait": "scenarios/kawanakajima/portraits/rin.webp",
+        "initialEnemyIntel": false,
+        "showObjective": true,
+        "talk": {
+          "briefing": [
+            "八幡原比較平。北側林緣能擋住部分視線，過了林帶就容易被看到。",
+            "這張圖上只有兩個能跨千曲川的地方。土堤發現敵人時，也要留意南側渡點。",
+            "甘粕隊在雨宮渡口方向附近。想把他們調走之前，先決定誰要接手看住退路。"
+          ],
+          "asides": [
+            "茶先放著吧，霧裡聽聲音反而比較清楚。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "win",
+      "type": "story",
+      "story": "win",
+      "next": "end"
+    },
+    {
+      "id": "lose",
+      "type": "story",
+      "story": "lose",
+      "next": "end"
+    },
+    {
+      "id": "draw",
+      "type": "story",
+      "story": "draw",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "text": "八幡原晨霧・終"
+    }
+  ]
+}

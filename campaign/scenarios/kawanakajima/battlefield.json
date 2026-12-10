@@ -1,0 +1,169 @@
+{
+  "format": "dispatch-map",
+  "version": 1,
+  "name": "第四次川中島之戰 · 八幡原晨霧",
+  "cols": 36,
+  "rows": 24,
+  "cell": 20,
+  "style": "ukiyo-e",
+  "terrain": [
+    "....^....................~~.........",
+    ".^^^^^^^.................~~..f......",
+    "^^^^^^^^^^...............~~fffff....",
+    "^^^^^^f^^^...............~~ffffff...",
+    "^^^ffffffffffffff.......~~ffffffff..",
+    "^^fffffffffffffffff.....~~fffffff...",
+    "^^^fffffffffffffffff....~~.fffff....",
+    ".^^^^^f^fffffffffff..==========.....",
+    "....^.....fffffff....=...~~...=.....",
+    ".....................=...~~...=.....",
+    ".....................=...~~...=.....",
+    "..................====...~~....=....",
+    "..............=====..=....~~...=....",
+    "..........=====..f...=....~~.vv=vv..",
+    "..........=...fffffff===..~~vvv=vvv.",
+    ".......====..fffffffff.=..~~.vv=vv..",
+    "........ff=ff.fffffff..=...~~..=....",
+    ".......fff======================....",
+    "......ffffffffvvvvv........~~ffff...",
+    ".......ffffffvvvvvv~~~.....~~fffff..",
+    "........fffff.vvvv~~~~~...~~fffffff.",
+    "..........f........~~~....~~ffffff..",
+    "..........................~~fffff...",
+    "..........................~~..f....."
+  ],
+  "objects": [
+    {
+      "id": "base0",
+      "type": "base0",
+      "x": 7,
+      "y": 15,
+      "name": "上杉方集合地"
+    },
+    {
+      "id": "base1",
+      "type": "base1",
+      "x": 31,
+      "y": 11,
+      "name": "武田本隊營地"
+    },
+    {
+      "id": "rear_ford",
+      "type": "place",
+      "x": 9,
+      "y": 17,
+      "name": "雨宮渡口方向"
+    },
+    {
+      "id": "levee",
+      "type": "place",
+      "x": 17,
+      "y": 11,
+      "name": "八幡原土堤"
+    },
+    {
+      "id": "reeds",
+      "type": "place",
+      "x": 16,
+      "y": 9,
+      "name": "北側林緣"
+    },
+    {
+      "id": "north",
+      "type": "place",
+      "x": 23,
+      "y": 7,
+      "name": "北側淺灘"
+    },
+    {
+      "id": "south",
+      "type": "place",
+      "x": 24,
+      "y": 17,
+      "name": "南側渡點"
+    }
+  ],
+  "scenario": {
+    "version": 1,
+    "timeLimit": 1440,
+    "timeout": "draw",
+    "victoryMode": "all",
+    "defeatMode": "any",
+    "units": [
+      {
+        "id": "p1",
+        "side": 0,
+        "n": 2600,
+        "x": 12,
+        "y": 10,
+        "name": "上杉政虎隊"
+      },
+      {
+        "id": "p2",
+        "side": 0,
+        "n": 2200,
+        "x": 12,
+        "y": 13,
+        "name": "柿崎景家隊"
+      },
+      {
+        "id": "p3",
+        "side": 0,
+        "n": 2100,
+        "x": 9,
+        "y": 17,
+        "name": "甘粕景持隊"
+      },
+      {
+        "id": "e1",
+        "side": 1,
+        "n": 2800,
+        "x": 30,
+        "y": 8,
+        "name": "武田信玄隊"
+      },
+      {
+        "id": "e2",
+        "side": 1,
+        "n": 1700,
+        "x": 28,
+        "y": 15,
+        "name": "武田信繁隊"
+      },
+      {
+        "id": "e3",
+        "side": 1,
+        "n": 1700,
+        "x": 26,
+        "y": 7,
+        "name": "武田先遣隊"
+      }
+    ],
+    "victory": [
+      {
+        "type": "capture",
+        "side": 0,
+        "target": "levee",
+        "seconds": 135
+      },
+      {
+        "type": "protect",
+        "side": 0,
+        "target": "rear_ford",
+        "seconds": 780
+      }
+    ],
+    "defeat": [
+      {
+        "type": "capture",
+        "side": 1,
+        "target": "base0",
+        "seconds": 35
+      },
+      {
+        "type": "eliminate_all",
+        "side": 0
+      }
+    ]
+  }
+}

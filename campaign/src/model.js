@@ -17,6 +17,7 @@ function validate(c){
    const field=s.fieldOptions;
    const lines=value=>Array.isArray(value)&&value.length>0&&value.every(line=>typeof line==='string'&&line.trim());
    if(field!==undefined&&(!plain(field)||
+      (field.uiStyle!==undefined&&!['ancient-japan','ukiyo-e'].includes(field.uiStyle))||
       (field.speed!==undefined&&![1,3,6,12,24].includes(field.speed))||
       (field.initialEnemyIntel!==undefined&&typeof field.initialEnemyIntel!=='boolean')||
       (field.showObjective!==undefined&&typeof field.showObjective!=='boolean')||

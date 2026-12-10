@@ -38,6 +38,8 @@ button.active{background:#77582b;border-color:#c0a069}
 #rail{position:absolute;right:calc(var(--sr) + 6px);top:58px;bottom:calc(var(--sb) + 8px);width:68px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;z-index:3;scrollbar-width:none;padding-bottom:2px}
 #rail::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;width:68px;min-height:46px;height:46px;padding:2px 4px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;align-items:center;column-gap:2px;text-align:left;background:rgba(36,48,46,.94);box-shadow:0 2px 6px #0006}
+.chip .commander{display:none}
+body[data-board="dialogue"] .chip .commander{display:inline}
 .chip .cn{font-size:14px;font-weight:700;grid-row:1}.chip .ci{font-size:16px;grid-row:1/3;grid-column:2}.chip .cm{font-size:11px;color:#bdbba8;grid-row:2}
 .chip.scout{background:rgba(32,50,43,.94)}
 .chip.active{background:#77582b;border:2px solid #f0cf8b;box-shadow:0 0 0 2px #0008}
@@ -428,6 +430,54 @@ body[data-style=ancient-japan][data-desktop="1"] #adj-pt.px{width:180px;height:1
 
 body[data-style=ancient-japan] #end-text{color:#582c20;background:#f3e5beef;padding:10px 8px;line-height:1.6;text-shadow:none;border-bottom:1px solid #946a42;font-size:18px}
 
+/* Command desk with an AVG-style speech panel below the map. */
+body[data-desktop="1"][data-board="dialogue"] #desktop-tools{flex-wrap:wrap;align-content:start;gap:6px}
+body[data-desktop="1"][data-board="dialogue"] :is(#desktop-shortcuts,#desktop-help,#mapmode,#precise){display:none}
+body[data-desktop="1"][data-board="dialogue"] #rail{overflow-x:hidden;overflow-y:auto}
+body[data-desktop="1"][data-board="dialogue"] .chip{flex-basis:48px;width:100%;padding-inline:7px}
+body[data-desktop="1"][data-board="dialogue"] .chip .cn{white-space:normal;line-height:1.25;font-size:13px}
+body[data-desktop="1"][data-board="dialogue"] #feed{overflow:visible}
+body[data-desktop="1"][data-board="dialogue"] #feed[data-hist="1"]{z-index:4}
+body[data-desktop="1"][data-board="dialogue"] #adjbox{grid-template-columns:92px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:10px 14px;gap:4px 12px}
+body[data-desktop="1"][data-board="dialogue"] #adj-pt{grid-area:1 / 1;justify-self:center;align-self:start}
+body[data-desktop="1"][data-board="dialogue"] #adj-pt.px{width:90px;height:86px;background-size:cover;background-position:center 15%}
+body[data-desktop="1"][data-board="dialogue"] #adj-main{grid-area:1 / 2}
+body[data-desktop="1"][data-board="dialogue"] #adj-name{margin-bottom:4px}
+body[data-desktop="1"][data-board="dialogue"] #adj-text{padding-top:3px;line-height:1.55;max-width:none}
+body[data-desktop="1"][data-board="dialogue"] #adj-sugg{grid-area:2 / 2}
+body[data-desktop="1"][data-board="dialogue"] #feed #reports{position:absolute;top:auto;left:calc(-1 * var(--report-offset));width:var(--report-width);height:var(--report-height);right:auto;bottom:0;padding-top:40px;background:inherit;border:1px solid var(--line);border-radius:4px}
+body[data-desktop="1"][data-board="dialogue"] #feed #reports #rep-list{height:100%;padding:0 7px 4px;overflow:auto}
+body[data-desktop="1"][data-board="dialogue"] #feed[data-hist="1"] #reports{height:min(390px, 58vh);z-index:5}
+body[data-desktop="1"][data-board="dialogue"] #mission-status{font-size:13px;padding:5px 10px}
+
+/* Indigo ink, warm paper and vermilion seals for the ukiyo-e campaign skin. */
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"]{
+  --ink:#203e50;--line:#647e87;--gold:#e2be83;background:#243b47;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] :is(#feed,#cmdbar,#sheet,#start-card,#end-card,#replay-events,#bubble,#replay-bar){
+  color:#203e50;background:#eee0b9;border:2px solid #416477;
+  border-radius:2px;box-shadow:inset 0 0 0 2px #c6b487,2px 3px #172f3dcc;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] :is(#reports,#mission-status,#clock){
+  color:#203e50;background:#dfce9e;border-color:#647e87;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] #feed #reports{background:#dfce9e}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] :is(button,.chip){
+  color:#203e50;background:#ead9ab;border:1px solid #577386;border-radius:2px;
+  box-shadow:inset 0 -2px #294c601a,1px 2px #182e3d55;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] :is(.chip.active,button.active,#rep-toggle,#pause-pill){
+  color:#fff0c9;background:#294d62;border-color:#547585;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] button.primary{
+  color:#fff0c9;background:#893e2d;border-color:#633023;
+}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] :is(#adj-name,.rep-t){color:#713524}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] #adj-name{border-bottom:1px solid #486879}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] .rep{background:#f0e4c0;border-left:3px solid #486879}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] .rep.urgent{border-left-color:#893e2d}
+body[data-style="ancient-japan"][data-ui-style="ukiyo-e"] #adj-pt.px{filter:none}
+
 #scenario-summary{white-space:pre-line;line-height:1.7}
 body[data-campaign] :is(#end-card,#restart,#load-scenario,#reset-scenario,#reveal,#replay-exit){display:none!important}
 </style>
@@ -439,7 +489,7 @@ body[data-campaign] :is(#end-card,#restart,#load-scenario,#reset-scenario,#revea
 
 <div id="clock"><button id="pause-pill" type="button"></button><button id="advance" class="primary" type="button"></button><button id="await" type="button" aria-label="等候下一封軍報">⏭ 等報</button><button id="mapmode" type="button">⤢ 大地圖</button><div id="hint" role="status"><span id="hint-text"></span><button id="reform" type="button" hidden>♻ 整隊（保留80%）</button><button id="end-chip" type="button" hidden>⚑ 戰事結束・開啟結果</button></div></div>
 
-<div id="desktop-tools"><small id="desktop-shortcuts">1–7 選隊 · Enter 排入 · Space 推進／暫停 · Esc 取消</small></div><div id="desktop-help">1–7 選部隊 · Enter 排入前往／探查 · Space 繼續／暫停 · Esc 取消 · 右鍵取消草案</div>
+<div id="desktop-tools"><button id="board-layout" type="button" aria-pressed="false">地圖下方對話</button><small id="desktop-shortcuts">1–7 選隊 · Enter 排入 · Space 推進／暫停 · Esc 取消</small></div><div id="desktop-help">1–7 選部隊 · Enter 排入前往／探查 · Space 繼續／暫停 · Esc 取消 · 右鍵取消草案</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="gear" type="button" aria-label="設定">⚙</button>
 <div id="rail" role="group" aria-label="選擇部隊或探子"></div>
@@ -447,7 +497,7 @@ body[data-campaign] :is(#end-card,#restart,#load-scenario,#reset-scenario,#revea
 
 <section id="feed" aria-label="戰報與副官">
   <div id="mission-status" hidden></div>
-  <div id="reports" role="log" aria-live="polite" aria-label="戰報"><div id="rep-list"></div><button id="rep-toggle" type="button" aria-label="戰報履歷">☰ 履歷</button></div>
+  <div id="reports" role="log" aria-live="polite" aria-label="戰報"><div id="rep-list"></div><button id="rep-toggle" type="button" aria-label="戰報履歷" aria-controls="rep-list" aria-expanded="false">☰ 履歷</button></div>
   <div id="adjbox" aria-live="polite" aria-label="副官"><div id="adj-pt" class="card-pt" aria-hidden="true"></div><div id="adj-main"><div id="adj-name"></div><div id="adj-text"></div></div><div id="adj-sugg" hidden></div></div>
 </section>
 <div id="cmdbar" hidden></div>
@@ -761,13 +811,20 @@ function fillSpeechBody(body,entry,count=entry.text.length) {
   body.append(report);
 }
 function renderMissionStatus() {
-  const status=$('#mission-status'),mission=campaignFieldOptions.showObjective&&activeScenario?.scenario.victory[0];
-  status.hidden=!mission||mission.type!=='capture';
+  const status=$('#mission-status');
+  const missions=campaignFieldOptions.showObjective && activeScenario?.scenario.victory;
+  const labels=(missions||[]).filter(rule=>rule.type==='capture'||rule.type==='protect').map(rule=>{
+    const object=activeScenario.objects.find(o=>o.id===rule.target);
+    const capture=rule.type==='capture',label=(capture?'佔領 ':'守住 ')+(object?.name||rule.target);
+    if(missions.length===1)return label+' '+rule.seconds+' 秒';
+    const point=game.scenarioState?.points?.[rule.target];
+    const progress=capture?Math.max(point?.progress[rule.side]||0,point?.captured[rule.side]||0):game.time;
+    return label+' '+clock(Math.min(rule.seconds,Math.floor(progress)))+'／'+clock(rule.seconds);
+  });
+  status.hidden=!labels.length;
   if(status.hidden)return;
-  const object=activeScenario.objects.find(o=>o.id===mission.target);
   const remaining=activeScenario.scenario.timeLimit-game.time;
-  const label=object?.name||mission.target;
-  setTxt(status,'佔領 '+label+' '+mission.seconds+' 秒 · 餘 '+clock(Math.max(0,Math.ceil(remaining))));
+  setTxt(status,labels.join('＋')+' · 餘 '+clock(Math.max(0,Math.ceil(remaining))));
 }
 function renderFeed() {if(!game)return;renderMissionStatus();renderReports();renderAdj();if(typeof refreshModeButton==='function')refreshModeButton();}
 function renderReports() {
@@ -784,7 +841,8 @@ function renderReports() {
   }
   list.scrollTop=list.scrollHeight;
   $('#feed').dataset.hist=histOpen?'1':'';$('#rep-toggle').textContent=histOpen?'✕ 關閉':'☰ 履歷';
-  if(mapMode==='mini'&&!game.reveal&&game.briefings[0])feed.seenId=game.briefings[0].id;   // what is on screen counts as read
+  $('#rep-toggle').setAttribute('aria-expanded',String(histOpen));
+  if((mapMode==='mini'||dialogueBoard())&&!game.reveal&&game.briefings[0])feed.seenId=game.briefings[0].id;   // what is on screen counts as read
 }
 function renderAdj() {
   const e=adjShown,text=$('#adj-text'),pt=$('#adj-pt');
@@ -1183,7 +1241,7 @@ function activeTroops() {
 }
 // Sight radius. Scouts see a little less than formed troops, which keeps their circle in
 // proportion to this map; scoutRange() (UI) reads the same constants.
-const SIGHT = {troop:{open:135,forest:65},scout:{open:105,forest:50}};
+const SIGHT = {troop:{open:135,forest:65},scout:{open:85,forest:50}};
 function sightRange(scout,p) {return SIGHT[scout?'scout':'troop'][dist(p,forest)<forest.r?'forest':'open'];}
 function visibleEnemies(u) {
   const range=sightRange(u.scout,u);
@@ -2533,17 +2591,136 @@ register({
 });
 
 
+// Trace continuous terrain from the grid and round its printed boundaries.
+function paintRegion(e, terrain, pigment, ink, marks) {
+  const {ctx:c,map,cell:s}=e;
+  const edges=new Map(), key=(x,y)=>y*(map.cols+1)+x;
+  function edge(x,y,dx,dy,d) {
+    const k=key(x,y);
+    if(!edges.has(k))edges.set(k,[]);
+    edges.get(k).push({x,y,dx,dy,d});
+  }
+  for(let y=0;y<map.rows;y++)for(let x=0;x<map.cols;x++){
+    if(e.at(x,y)!==terrain)continue;
+    if(e.at(x,y-1)!==terrain)edge(x,y,1,0,0);
+    if(e.at(x+1,y)!==terrain)edge(x+1,y,0,1,1);
+    if(e.at(x,y+1)!==terrain)edge(x+1,y+1,-1,0,2);
+    if(e.at(x-1,y)!==terrain)edge(x,y+1,0,-1,3);
+  }
+  if(!edges.size)return;
+  c.save();c.beginPath();
+  while(edges.size){
+    const start=edges.values().next().value[0], vertices=[];
+    let current=start;
+    for(;;){
+      const {x,y,dx,dy,d}=current, k=key(x,y), list=edges.get(k);
+      vertices.push(current);list.splice(list.indexOf(current),1);
+      if(!list.length)edges.delete(k);
+      if(x+dx===start.x&&y+dy===start.y)break;
+      const choices=edges.get(key(x+dx,y+dy));
+      current=[1,0,3,2].map(turn=>choices.find(next=>next.d===(d+turn)%4)).find(Boolean);
+    }
+    const point=vertex=>({
+      x:(vertex.x+(vertex.x>0&&vertex.x<map.cols?(e.rng(vertex.x,vertex.y,73)-.5)*.22:0))*s,
+      y:(vertex.y+(vertex.y>0&&vertex.y<map.rows?(e.rng(vertex.x,vertex.y,74)-.5)*.22:0))*s
+    });
+    const last=vertices.at(-1), first=point(vertices[0]);
+    const r=s*.36;
+    c.moveTo(first.x-last.dx*r,first.y-last.dy*r);
+    for(let i=0;i<vertices.length;i++){
+      const {dx,dy}=vertices[i], here=point(vertices[i]), next=point(vertices[(i+1)%vertices.length]);
+      c.quadraticCurveTo(here.x,here.y,here.x+dx*r,here.y+dy*r);
+      c.lineTo(next.x-dx*r,next.y-dy*r);
+    }
+    c.closePath();
+  }
+  c.fillStyle=pigment;c.fill('evenodd');
+  c.strokeStyle=ink;c.lineWidth=Math.max(.7,s*.055);c.stroke();
+  c.clip('evenodd');c.strokeStyle=marks;c.lineWidth=Math.max(.5,s*.035);
+  c.beginPath();
+  for(let y=0;y<map.rows;y++)for(let x=0;x<map.cols;x++){
+    if(e.at(x,y)!==terrain||e.rng(x,y,80)<.32)continue;
+    const left=(x+.14)*s, cy=(y+.25+e.rng(x,y,81)*.52)*s;
+    if(terrain==='forest'){
+      const treeX=left+e.rng(x,y,82)*s*.24;
+      c.moveTo(treeX,cy+s*.2);c.lineTo(treeX+s*.14,cy-s*.1);c.lineTo(treeX+s*.29,cy+s*.18);
+      c.moveTo(treeX+s*.12,cy+s*.06);c.lineTo(treeX+s*.29,cy-s*.18);c.lineTo(treeX+s*.46,cy+s*.1);
+    }else{
+      c.moveTo(left,cy);c.quadraticCurveTo(left+.22*s,cy-s*(terrain==='water'?.08:.29),left+.67*s,cy);
+    }
+  }
+  c.stroke();c.restore();
+}
+
 // Same paper, ink symbols and headquarters plaques as the index6 staff map.
 register({id:'ancient-japan',label:'古圖軍議（戰國）',extends:'basic',
  background(e){SENGOKU.paper(e.ctx,e.w,e.h);},
  tile(e,id,x,y,s,gx,gy){const c=e.ctx,A=SENGOKU,cx=x+s/2,cy=y+s/2;
-  if(id==='water'){c.fillStyle=A.P.water;c.fillRect(x,y,s,s);c.strokeStyle='#71888b';c.lineWidth=Math.max(.6,s*.035);for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])if(e.near(gx,gy,dx,dy)!=='water'){c.beginPath();if(dx)c.moveTo(x+(dx>0?s:0),y),c.lineTo(x+(dx>0?s:0),y+s);else c.moveTo(x,y+(dy>0?s:0)),c.lineTo(x+s,y+(dy>0?s:0));c.stroke();}}
-  else if(id==='forest'){c.fillStyle='#78815915';c.fillRect(x,y,s,s);A.tree(c,cx,cy+s*.15,s/20);}
+  if(id==='forest'){c.fillStyle='#78815915';c.fillRect(x,y,s,s);A.tree(c,cx,cy+s*.15,s/20);}
   else if(id==='hill'){c.strokeStyle='#786849';c.fillStyle='#9c8d6140';c.lineWidth=Math.max(.6,s*.04);c.beginPath();c.moveTo(x+s*.05,y+s*.85);c.quadraticCurveTo(cx,y-s*.25,x+s*.95,y+s*.85);c.fill();c.stroke();for(let i=0;i<3;i++){c.beginPath();c.moveTo(cx+s*i*.1,y+s*.3);c.lineTo(cx+s*(i+1)*.13,y+s*.7);c.stroke();}}
   else if(id==='village')A.house(c,cx,cy,s/20);
   else if(id==='road'){c.strokeStyle='#9b4f38';c.lineWidth=Math.max(1,s*.12);c.lineCap='round';c.beginPath();let n=0;for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]])if(e.near(gx,gy,dx,dy)==='road'){SENGOKU.inkLine(c,[{x:cx,y:cy},{x:cx+dx*s/2,y:cy+dy*s/2}],'#934c32',Math.max(2,s*.32),gx*71+gy*97);n++;}if(!n){c.moveTo(cx-s*.2,cy);c.lineTo(cx+s*.2,cy);}c.stroke();}
  },
+ decor(e){paintRegion(e,'water',SENGOKU.P.water,'#536e72','#d3e4da');},
  object(e,o,x,y,s){const A=SENGOKU,c=e.ctx;if(o.type==='place'){c.fillStyle=A.P.red;c.beginPath();c.arc(x+s/2,y+s/2,s*.13,0,7);c.fill();}else {A.headquarters(c,x+s/2,y+s/2,s/25,o.type==='base1');}}
+});
+
+function paintPrintRoads(e){
+  const {ctx:c,cell:s,map}=e;
+  const directions=[[-1,0],[1,0],[0,-1],[0,1]];
+  const paths=new Path2D();
+  for(let y=0;y<map.rows;y++)for(let x=0;x<map.cols;x++){
+    if(e.at(x,y)!=='road')continue;
+    const cx=(x+.5)*s,cy=(y+.5)*s;
+    const bendX=(e.rng(x,y,7)-.5)*s*.22;
+    const bendY=(e.rng(x,y,8)-.5)*s*.22;
+    const edges=directions.filter(([dx,dy])=>e.near(x,y,dx,dy)==='road')
+      .map(([dx,dy])=>[cx+dx*s*.5,cy+dy*s*.5]);
+    if(edges.length===2){
+      paths.moveTo(...edges[0]);
+      paths.quadraticCurveTo(cx+bendX,cy+bendY,...edges[1]);
+    }else if(edges.length){
+      for(const edge of edges){
+        paths.moveTo(cx+bendX,cy+bendY);
+        paths.lineTo(...edge);
+      }
+    }else{
+      paths.moveTo(cx-s*.15,cy+bendY);
+      paths.lineTo(cx+s*.15,cy-bendY);
+    }
+  }
+  c.save();c.lineJoin='round';c.lineCap='round';
+  for(const [width,color] of [[.54,'#795844'],[.44,'#c9a36c'],[.28,'#dcc192']]){
+    c.lineWidth=s*width;c.strokeStyle=color;c.stroke(paths);
+  }
+  c.restore();
+}
+
+register({
+  id:'ukiyo-e',label:'浮世繪（藍版）',extends:'ancient-japan',
+  background(e){
+    const {ctx:c,w,h,cell:s}=e;
+    c.fillStyle='#eaddb9';c.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=s*.14)for(let x=0;x<w;x+=s*.37){
+      const grain=e.rng(Math.round(x*11),Math.round(y*13),14);
+      c.fillStyle=grain>.53?'#fff7dd66':'#82673517';
+      c.fillRect(x+grain*s*.22,y,s*(.08+grain*.18),s*.02);
+    }
+  },
+  tile(e,id,x,y,s,gx,gy){
+    const c=e.ctx;
+    if(id==='village')SENGOKU.house(c,x+s/2,y+s/2,s/20);
+    else if(id==='plain'&&e.rng(gx,gy,5)>.62){
+      c.strokeStyle='#8a754e66';c.lineWidth=s*.04;c.beginPath();
+      c.moveTo(x+s*.24,y+s*.65);c.lineTo(x+s*.72,y+s*.6);c.stroke();
+    }
+  },
+  decor(e){
+    paintRegion(e,'hill','#c8a776','#8d6947','#927252');
+    paintRegion(e,'forest','#7f9390','#465e59','#354d48');
+    paintRegion(e,'water','#557e9a','#253f55','#b7d1d0');
+    paintPrintRoads(e);
+  }
 });
 
 root.MAPSTYLE = { register, list, hook, render, STYLES, HOOKS };
@@ -2733,7 +2910,7 @@ registerAdjutant({
     contact:v=>['斥候在'+v.place+'看到'+v.e+'，約'+v.n+'人（'+v.task+'）。'],
     historical:v=>['較早的回報也留在這裡：'+v.list+'。'],
     intro:()=>['先弄清楚前面的狀況，再決定怎麼走。'],
-    win:()=>['我們守住佛ヶ根了。先確認一下，哪些人還在林子裡？'],
+    win:()=>['目標完成了。先確認一下，哪些隊伍還沒回來？'],
     lose:()=>['前面已經收不到我們的命令了。先把還能集合的人帶回來。'],
     draw:()=>['時間到了。我把最後一份能確定的回報留下來。'],
     replayPrompt:()=>'一起回看吧。我想找出我們最早漏聽了哪一封軍報。'
@@ -2882,6 +3059,8 @@ function refresh() {
       const b=document.createElement('button'),cn=document.createElement('span'),ci=document.createElement('span'),cm=document.createElement('span');
       b.type='button';b.dataset.unit=u.id;b.className='chip'+(u.scout?' scout':'');
       cn.className='cn';ci.className='ci';cm.className='cm';ci.setAttribute('aria-hidden','true');
+      const number=document.createElement('span'),commander=document.createElement('span');
+      commander.className='commander';cn.append(number,commander);
       b.append(cn);b.append(ci);b.append(cm);b.onclick=()=>selectUnit(u.id);rail.append(b);
     }
     if(typeof layout==='function'&&view.w)layout();   // the roster may need another row
@@ -2891,7 +3070,10 @@ function refresh() {
     let st=isScout?scoutStatus(id):troopStatus(id);
     if(plans[id])st={icon:'✎',label:'已擬定計畫，按「推進」封發',state:'planned'};
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.dataset.state=st.state;
-    setTxt(b.children[0],isScout?'探'+(Number(id.slice(2))+1):id.slice(1)+'隊');
+    const label=isScout?'探'+(Number(id.slice(2))+1):id.slice(1)+'隊';
+    const commander=activeScenario&&!isScout?activeScenario.scenario.units.find(unit=>unit.id===id)?.name:null;
+    setTxt(b.children[0].children[0],label);
+    setTxt(b.children[0].children[1],commander?' '+commander:'');
     const ic=theme().icon(st),bg=ic.img?'url('+ic.img+')':'';setTxt(b.children[1],ic.text||'');if(b.children[1].dataset.bg!==bg){b.children[1].dataset.bg=bg;b.children[1].style.backgroundImage=bg;}b.children[1].classList.toggle('px',!!ic.img);
     setTxt(b.children[2],isScout?'斥候':u&&u.n>0?(theme().strengthText?theme().strengthText(u,strengthKnown(u)):(strengthKnown(u)?Math.ceil(u.n)+'人':'？')):'—');
     b.title=st.label;b.setAttribute('aria-label',name(id)+'，'+st.label);
@@ -2920,7 +3102,7 @@ function refresh() {
   $('#reveal').textContent=game.reveal?'回到情報圖':game.over?'戰後報告':'戰後報告（會戰結束後）';
   renderBubble();renderCmdbar();renderSugg();
   const mini=mapMode==='mini'&&!game.reveal;
-  $('#feed').hidden=!mini;$('#mini-expand').hidden=!mini;document.body.dataset.view=game.reveal?'big':mapMode;
+  $('#feed').hidden=!mini&&!dialogueBoard();$('#mini-expand').hidden=!mini;document.body.dataset.view=game.reveal?'big':mapMode;
   $('#mapmode').hidden=game.reveal;refreshModeButton();
 }
 function refreshModeButton() {
@@ -2959,7 +3141,7 @@ function renderRouteCaption(cap, label, showToggle) {
 // Bottom of the telegram column: what the selected unit is about to be told, and the buttons for it.
 function renderCmdbar() {
   const bar=$('#cmdbar');
-  if(mapMode!=='mini'||game.over||game.reveal){bar.hidden=true;return;}
+  if((mapMode!=='mini'&&!dialogueBoard())||game.over||game.reveal){bar.hidden=true;return;}
   bar.hidden=false;
   const scout=selected.startsWith('ps'),d=game.draft,plan=plans[selected],known=game.own[0][selected],reform=!scout&&known?.task==='待整隊';
   const key=[selected,d?d.label+(d.routeMode||''):'-',plan?plan.label+plan.task+plan.routeMode:'-',reform,game.paused].join('|');
@@ -3106,7 +3288,7 @@ function mapTap(sx,sy) {
   const c=view.clip;if(sx<c.x||sx>c.x+c.w||sy<c.y||sy>c.y+c.h)return; // bands and unit column are not map
   const hit=unitAt(sx,sy);
   if(hit){selectUnit(hit.id);return;}
-  if(mapMode==='mini'){            // thumbnail: snap to a landmark plus a compass word
+  if(mapMode==='mini'&&!dialogueBoard()){            // thumbnail: snap to a landmark plus a compass word
     const c=coarseTarget({x:(sx-view.ox)/view.scale,y:(sy-view.oy)/view.scale});
     setDraft({...c.point,label:c.label});return;
   }
@@ -3213,7 +3395,7 @@ function drawOrderArrow(from,to) {
 // Same numbers as visibleEnemies() for a scout standing at p.
 function scoutRange(p) {return sightRange(true,p);}
 function makeEnv(T) {
-  const env={ctx,px:1/view.scale,k:mapMode==='mini'&&!game.reveal?.55:1};env.text=(...a)=>T.text(env,...a);return env;
+  const env={ctx,px:1/view.scale,k:mapMode==='mini'&&!game.reveal&&!dialogueBoard()?.55:1};env.text=(...a)=>T.text(env,...a);return env;
 }
 // Name plates follow the same reported positions as the pieces.
 function drawUnitNamePlates(markers, env) {
@@ -3329,8 +3511,8 @@ function draw() {
 }
 
 function updateLandmarkTooltip(event) {
-  const tip=$('#landmark-tooltip'), rect=canvas.getBoundingClientRect();
-  const x=event.clientX-rect.left, y=event.clientY-rect.top, clip=view.clip;
+  const tip=$('#landmark-tooltip');
+  const {x,y}=canvasPoint(event), clip=view.clip;
   let nearest=null, radius=24;
   if(game&&clip&&$('#sheet').hidden&&$('#start-card').hidden&&
     x>=clip.x&&x<=clip.x+clip.w&&y>=clip.y&&y<=clip.y+clip.h){
@@ -3348,7 +3530,14 @@ function updateLandmarkTooltip(event) {
 // ---- Wiring ----
 canvas.addEventListener('pointermove',updateLandmarkTooltip);
 canvas.addEventListener('pointerleave',()=>{$('#landmark-tooltip').hidden=true;});
-canvas.addEventListener('click',e=>{const box=canvas.getBoundingClientRect();mapTap(e.clientX-box.left,e.clientY-box.top);});
+function canvasPoint(event) {
+  const bounds=canvas.getBoundingClientRect();
+  return {x:(event.clientX-bounds.left)*view.w/bounds.width,y:(event.clientY-bounds.top)*view.h/bounds.height};
+}
+canvas.addEventListener('click',event=>{
+  const {x,y}=canvasPoint(event);
+  mapTap(x,y);
+});
 $('#advance').onclick=togglePlay;
 $('#await').onclick=()=>{
   if(game.over||game.reveal)return;
@@ -3414,6 +3603,15 @@ const mobileLayout=layout,mobileBubble=renderBubble,mobileRefresh=refresh;
 canvas.setAttribute('tabindex','0');
 canvas.setAttribute('aria-label','軍議地圖，點選目標後可按 Enter 排入計畫');
 function isDesktop(){return ($('#stage').clientWidth||844)>=1000;}
+let dialogueLayout=true;
+try{dialogueLayout=localStorage.getItem('dispatch-battle-layout-v2')!=='original';}catch(e){}
+function dialogueBoard(){return dialogueLayout&&isDesktop()&&!game?.reveal;}
+$('#board-layout').onclick=()=>{
+  dialogueLayout=!dialogueLayout;
+  try{localStorage.setItem('dispatch-battle-layout-v2',dialogueLayout?'dialogue':'original');}catch(e){}
+  $('#landmark-tooltip').hidden=true;
+  layout();refresh();
+};
 function arrangeDesktopTools(desktop){
   const parent=desktop?$('#desktop-tools'):$('#clock');
   for(const id of ['advance','await','mapmode'])if($('#'+id).parentElement!==parent)parent.append($('#'+id));
@@ -3423,11 +3621,37 @@ function arrangeDesktopTools(desktop){
 }
 layout=function(){
   const desktop=isDesktop();document.body.dataset.desktop=desktop?'1':'0';arrangeDesktopTools(desktop);
+  const dialogue=dialogueBoard();
+  document.body.dataset.board=dialogue?'dialogue':'original';
+  $('#board-layout').textContent=dialogue?'原版配置':'地圖下方對話';
+  $('#board-layout').setAttribute('aria-pressed',String(dialogueLayout));
   if(!desktop){
-    for(const id of ['#replay-top','#replay-side','#desktop-help'])applyBox($(id),null);
+    for(const id of ['#replay-top','#replay-side','#desktop-help','#desktop-tools'])applyBox($(id),null);
     mobileLayout();return;
   }
   const w=$('#stage').clientWidth,h=$('#stage').clientHeight,dpr=Math.min(typeof devicePixelRatio==='number'?devicePixelRatio:1,2);
+  if(dialogue){
+    const pad=12,top=64,side=Math.min(222,Math.floor(w*.18)),roster=Math.min(190,Math.floor(w*.17));
+    const center=side+2*pad,width=w-center-roster-2*pad;
+    const speech=Math.min(205,Math.max(154,Math.round(h*.26)));
+    const reportsH=Math.min(248,Math.max(164,Math.round(h*.34)));
+    const speechY=h-speech-pad,mapH=Math.max(40,speechY-top-pad);
+    const scale=Math.min(width/900,mapH/620),mw=900*scale,mh=620*scale;
+    const ox=center+(width-mw)/2,oy=top+(mapH-mh)/2;
+    Object.assign(view,{w,h,dpr,scale,sr:0,clip:{x:ox,y:oy,w:mw,h:mh},ox,oy});
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    const feed=$('#feed');
+    feed.style.setProperty('--report-offset',(center-pad)+'px');
+    feed.style.setProperty('--report-width',side+'px');
+    feed.style.setProperty('--report-height',reportsH+'px');
+    applyBox(feed,{left:center,top:speechY,width,height:speech});
+    applyBox($('#desktop-tools'),{left:pad,top,width:side,height:112});
+    applyBox($('#cmdbar'),{left:pad,top:top+122,width:side,height:Math.max(44,h-pad-reportsH-top-134)});
+    applyBox($('#rail'),{left:w-pad-roster,top,width:roster,height:h-top-pad});
+    $('#rail').style.flexDirection='column';$('#rail').style.flexWrap='nowrap';
+    if(game){renderBubble();draw();}
+    return;
+  }
   const pad=16,gap=16,top=64,leftW=Math.min(520,Math.max(340,Math.round(w*.36)));
   const workX=pad+leftW+gap,workW=w-workX-pad;
   const fullMap=mapMode==='big'||game?.reveal;
@@ -3491,12 +3715,15 @@ renderBubble=function(){
   bubble.style.left=Math.round(left)+'px';bubble.style.top=Math.round(top)+'px';bubble.style.setProperty('--ax','50%');
 };
 if(typeof removeEventListener==='function'){removeEventListener('resize',mobileLayout);removeEventListener('orientationchange',mobileLayout);addEventListener('resize',layout);addEventListener('orientationchange',layout);}
+const stageResize=new ResizeObserver(()=>layout());
+stageResize.observe($('#stage'));
+document.addEventListener('fullscreenchange',()=>layout());
 let desktopDismissed='';
 refresh=function(){
   mobileRefresh();
   if(isDesktop()){
     const cap=$('#cmdbar .cap');
-    if(cap&&!game.draft&&!plans[selected])cap.textContent=short(selected)+'：點右側地圖選目的地；也可使用精確模式。';
+    if(cap&&!game.draft&&!plans[selected])cap.textContent=short(selected)+(dialogueBoard()?'：點地圖選目的地。':'：點右側地圖選目的地；也可使用精確模式。');
     $('#cmdbar').title='1–7 選隊伍；Enter 排入前往／探查；Space 繼續／暫停；Esc 取消。';
   }
 };
@@ -3570,9 +3797,23 @@ if(d){u.x+=(p.x-u.x)/d*travel;u.y+=(p.y-u.y)/d*travel;}if(travel>=d)u.gridRoute.
 const originalSeparate=separateTroops;separateTroops=function(dt){if(!activeScenario)return originalSeparate(dt);const positions=game.units.map(u=>({x:u.x,y:u.y}));originalSeparate(dt);game.units.forEach((u,i)=>{if(!SCENARIO.speed(activeScenario,u))Object.assign(u,positions[i]);});};
 const originalRoadOrder=issueRoadOrder;issueRoadOrder=function(u,goal,task,known){return activeScenario?issue(u,goal,task||'移動'):originalRoadOrder(u,goal,task,known);};
 const originalIssue=issue;issue=function(u,target,task,routeMode){if(!u)return false;if(activeScenario){const known=game.own[u.side][u.id];const direct=u.side===0&&!u.scout&&['移動','固守'].includes(task)&&routeMode==='direct';const reachable=direct?SCENARIO.directPassable(activeScenario,known||u,target):SCENARIO.route(activeScenario,known||u,target);if(!reachable){if(u.side===0)toast(direct?'直線路徑受阻，請改用最佳路徑':'目標在水域或沒有可通行路線');return false;}}return originalIssue(u,target,task,routeMode);};
-const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;return{...t,terrain(env){const m=activeScenario,mapStyle=styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
+const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
 if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
-env.ctx.drawImage(cache.canvas,0,0,900,620);}};};
+env.ctx.drawImage(cache.canvas,0,0,900,620);
+  const c=env.ctx;
+  for(const rule of m.scenario.victory){
+    if(!['capture','protect'].includes(rule.type))continue;
+    const object=m.objects.find(o=>o.id===rule.target);
+    if(!object)continue;
+    const {x,y}=SCENARIO.world(m,object),r=11*env.px*env.k;
+    c.save();
+    c.fillStyle=rule.type==='capture'?'#96365b':'#146b61';
+    c.strokeStyle='#fff2cf';c.lineWidth=2*env.px*env.k;
+    c.beginPath();
+    c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);
+    c.closePath();c.fill();c.stroke();
+    c.restore();
+  }}};};
 const originalSuggestions=suggestionsFor;suggestionsFor=function(own,acceptedOwn,previous,arrival,accepted){
 if(!activeScenario||own?.engaged||own?.routing||own?.task==='待整隊')return originalSuggestions(own,acceptedOwn,previous,arrival,accepted);
 const m=activeScenario,mission=m.scenario.victory.find(r=>['capture','protect','delay'].includes(r.type)&&r.side===0);if(!mission)return originalSuggestions(own,acceptedOwn,previous,arrival,accepted);
@@ -3583,12 +3824,15 @@ if(known)items.push({label:(task==='固守'?'🛡 守住':'⚑ 進取')+label,ru
 items.push({label:'繼續等報',run(){if(game.paused)togglePlay();}});items.advice='目前任務：'+SCENARIO.describe(m,mission)+'。';return items;
 };
 const originalRefresh=refresh;refresh=function(){originalRefresh();if(activeScenario){$('#split').disabled=true;$('#split-note').textContent='自訂戰場使用設定檔部署；請在地圖編輯器調整部隊。';}};
-function scenarioBriefing(){const own=game.units.filter(u=>u.side===0&&!u.scout),enemy=game.units.filter(u=>u.side===1&&!u.scout);const total=list=>list.reduce((t,u)=>t+u.n,0);const report='戰場：'+activeScenario.name+'\n我軍 '+own.length+' 隊，共 '+total(own)+' 人；敵軍 '+enemy.length+' 隊，共 '+total(enemy)+' 人。';return makeEntry({kind:'開局探報',title:'戰場任務',important:true,observedAt:0,report,lines:campaignFieldOptions.adjutant==='nagakute'?['先派人去看看佛ヶ根附近。等斥候回來，再決定怎麼走。']:[report,'勝利（'+(activeScenario.scenario.victoryMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.victory.map(r=>SCENARIO.describe(activeScenario,r)).join('；'),'失敗（'+(activeScenario.scenario.defeatMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.defeat.map(r=>SCENARIO.describe(activeScenario,r)).join('；')],meta:'經過 00:00'});}
+function scenarioBriefing(){const own=game.units.filter(u=>u.side===0&&!u.scout),enemy=game.units.filter(u=>u.side===1&&!u.scout);const total=list=>list.reduce((t,u)=>t+u.n,0);const report='戰場：'+activeScenario.name+'\n我軍 '+own.length+' 隊，共 '+total(own)+' 人；敵軍 '+enemy.length+' 隊，共 '+total(enemy)+' 人。';return makeEntry({kind:'開局探報',title:'戰場任務',important:true,observedAt:0,report,lines:campaignFieldOptions.adjutant==='nagakute'?['先派斥候去看看前面。等他們回來，再決定怎麼走。']:[report,'勝利（'+(activeScenario.scenario.victoryMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.victory.map(r=>SCENARIO.describe(activeScenario,r)).join('；'),'失敗（'+(activeScenario.scenario.defeatMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.defeat.map(r=>SCENARIO.describe(activeScenario,r)).join('；')],meta:'經過 00:00'});}
 function applyScenario(data){const m=MAP.fromJSON(data);m.scenario??=SCENARIO.defaults(m);const errors=MAP.validate(m).filter(p=>p.level==='error');if(errors.length)throw new Error(errors[0].msg);
-$('#scenario-error').textContent='';$('#start-scenario-error').textContent='';activeScenario=m;for(const side of [0,1])Object.assign(bases[side],SCENARIO.world(m,m.objects.find(o=>o.type==='base'+side)));
+$('#scenario-error').textContent='';$('#start-scenario-error').textContent='';activeScenario=m;
+const uiStyle=campaignFieldOptions.uiStyle??(m.style==='ukiyo-e'?'ukiyo-e':null);
+if(uiStyle)document.body.dataset.uiStyle=uiStyle;else delete document.body.dataset.uiStyle;
+for(const side of [0,1])Object.assign(bases[side],SCENARIO.world(m,m.objects.find(o=>o.type==='base'+side)));
 for(const key of Object.keys(places))delete places[key];for(const o of m.objects){const key=o.type==='base0'?'camp':o.type==='base1'?'enemy-camp':'point:'+o.id;places[key]={...SCENARIO.world(m,o),label:o.name};}
-roadPaths.splice(0);$('#start-card').hidden=true;setStyle(m.style==='ancient-japan'?'ancient-japan':'wargame');init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
-function restoreDefaultScenario(){activeScenario=null;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
+roadPaths.splice(0);$('#start-card').hidden=true;setStyle((uiStyle||['ancient-japan','ukiyo-e'].includes(m.style))?'ancient-japan':'wargame',false);init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
+function restoreDefaultScenario(){activeScenario=null;delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
 function chooseScenario(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{if(!input.files[0])return;try{applyScenario(JSON.parse(await input.files[0].text()));closeSheet(false);}catch(e){const message='戰場匯入失敗：'+e.message;$('#scenario-error').textContent=message;$('#start-scenario-error').textContent=message;toast(message);}};input.click();}
 $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=chooseScenario;$('#reset-scenario').onclick=restoreDefaultScenario;
 

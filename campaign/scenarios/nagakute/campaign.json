@@ -228,7 +228,7 @@
       },
       "fieldOptions": {
         "adjutant": "nagakute",
-        "speed": 12,
+        "speed": 6,
         "portrait": "../shared/assets/sengoku-adjutant.webp",
         "initialEnemyIntel": false,
         "showObjective": true,

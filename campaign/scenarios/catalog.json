@@ -5,14 +5,18 @@
     "subtitle": "1584 · 佛ヶ根",
     "summary": "由御旗山麓出發，先查明林後動向，再決定從哪條路奪取佛ヶ根。",
     "config": "scenarios/nagakute/campaign.json",
-    "battlefields": { "hotokegane": "scenarios/nagakute/battlefield.json" }
+    "battlefields": {
+      "hotokegane": "scenarios/nagakute/battlefield.json"
+    }
   },
   {
-    "id": "mist-letter",
-    "title": "霧中來信",
-    "subtitle": "虛構劇本 · 橋頭守備",
-    "summary": "以兩隊守住橋頭，查明河對岸五隊敵軍的動向。",
-    "config": "scenarios/mist-letter/campaign.json",
-    "battlefields": { "bridge": "../shared/maps/five-enemy-demo.json" }
+    "id": "kawanakajima",
+    "title": "第四次川中島之戰",
+    "subtitle": "1561 · 八幡原晨霧",
+    "summary": "偵查霧中的兩處渡點，搶下土堤，同時守住通往雨宮渡口的退路。",
+    "config": "scenarios/kawanakajima/campaign.json",
+    "battlefields": {
+      "hachimanbara": "scenarios/kawanakajima/battlefield.json"
+    }
   }
 ]
