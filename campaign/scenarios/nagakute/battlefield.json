@@ -52,7 +52,8 @@
       "type": "place",
       "x": 20,
       "y": 10,
-      "name": "佛ヶ根"
+      "name": "佛ヶ根",
+      "captureRadius": 30
     },
     {
       "id": "north",
@@ -151,7 +152,7 @@
         "type": "capture",
         "side": 0,
         "target": "hotokegane",
-        "seconds": 90
+        "seconds": 120
       }
     ],
     "defeat": [

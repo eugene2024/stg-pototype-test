@@ -7,6 +7,10 @@ function defaults(m){const b=s=>m.objects.find(o=>o.type==='base'+s)||{x:s?m.col
 return {version:1,timeLimit:2700,timeout:'draw',victoryMode:'any',defeatMode:'any',units:[0,1].flatMap(side=>[0,1].map(i=>({id:(side?'e':'p')+(i+1),side,n:500,x:b(side).x,y:Math.max(0,Math.min(m.rows-1,b(side).y+i))}))),victory:[{type:'capture',side:0,target:b(1).id||'base1',seconds:35}],defeat:[{type:'capture',side:1,target:b(0).id||'base0',seconds:35},{type:'eliminate_all',side:0}]};}
 function validate(m){const a=[],s=m.scenario;if(!s)return a;const err=msg=>a.push({level:'error',msg:'戰場設定：'+msg});
 if(s.version!==1)err('不支援的版本');
+for(const object of m.objects){
+  const radius=object.captureRadius;
+  if(radius!==undefined&&(!Number.isFinite(radius)||radius<=0||radius>900))err(object.id+' 的據點判定半徑須大於 0 且不超過 900');
+}
 if(!Number.isFinite(s.timeLimit)||s.timeLimit<1||s.timeLimit>86400)err('時限須為 1–86400 秒');
 if(!['win','lose','draw'].includes(s.timeout))err('超時結果不正確');
 if(!Array.isArray(s.units)||s.units.length<2||s.units.length>40){err('雙方合計須有 2–40 隊');return a;}
@@ -21,6 +25,7 @@ if(r.type==='eliminate_unit'&&!s.units.some(u=>u&&u.id===r.target&&u.side===r.si
 if(['capture','protect'].includes(r.type)){const obj=m.objects.find(o=>o.id===r.target);if(!obj)err('指定據點不存在：'+r.target);else if(!speeds[m.terrain[obj.y]?.[obj.x]])err('指定據點位於不可通行地形：'+r.target);}
 if(['capture','protect','delay'].includes(r.type)&&(!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>s.timeLimit))err('任務秒數須大於零且不超過時限');}}
 return a;}
+function captureRadius(object){return object.captureRadius??55;}
 function world(m,p){return{x:(p.x+.5)*900/m.cols,y:(p.y+.5)*620/m.rows};}
 function cell(m,p){return{x:Math.max(0,Math.min(m.cols-1,Math.floor(p.x*m.cols/900))),y:Math.max(0,Math.min(m.rows-1,Math.floor(p.y*m.rows/620)))};}
 function speed(m,p){if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>=900||p.y>=620)return 0;const q=cell(m,p);return speeds[m.terrain[q.y]?.[q.x]]||0;}
@@ -59,7 +64,8 @@ if(!Number.isFinite(costs[last]))return null;const path=[];for(let k=last;k!==fi
 function evaluate(m,game,dt,state={}){const s=m.scenario,units=game.units.filter(u=>!u.scout),live=units.filter(u=>u.n>0&&!u.routing&&!u.escaped);
 state.points??=Object.create(null);const needed=new Set([...s.victory,...s.defeat].filter(r=>['capture','protect'].includes(r.type)).map(r=>r.target));
 for(const id of needed){const obj=m.objects.find(o=>o.id===id),p=world(m,obj),q=state.points[id]??={owner:obj.type==='base0'?0:obj.type==='base1'?1:null,progress:[0,0],captured:[0,0],lost:[false,false]};
-const strength=[0,1].map(side=>live.filter(u=>u.side===side&&Math.hypot(u.x-p.x,u.y-p.y)<55).reduce((t,u)=>t+u.n,0));
+const radius=captureRadius(obj);
+const strength=[0,1].map(side=>live.filter(u=>u.side===side&&Math.hypot(u.x-p.x,u.y-p.y)<radius).reduce((t,u)=>t+u.n,0));
 for(const side of [0,1]){q.progress[side]=strength[side]>0&&strength[side]>strength[1-side]?q.progress[side]+dt:0;
 const limits=[...s.victory,...s.defeat].filter(r=>r.type==='capture'&&r.target===id&&r.side===side).map(r=>r.seconds);const threshold=limits.length?Math.min(...limits):35;
 if(q.progress[side]>=threshold){q.owner=side;q.lost[1-side]=true;q.captured[side]=Math.max(q.captured[side],q.progress[side]);q.captured[1-side]=0;}}}
@@ -73,5 +79,5 @@ const combine=(rules,mode)=>mode==='all'?rules.every(done):rules.some(done);
 const win=combine(s.victory,s.victoryMode),lose=protectedLost||combine(s.defeat,s.defeatMode);
 if(win&&lose)return'draw';if(lose)return'lose';if(win)return'win';if(game.time>=s.timeLimit)return s.timeout;return null;}
 function describe(m,r){const target=m.objects.find(o=>o.id===r.target)?.name||r.target||'',side=r.side===0?'我軍':'敵軍';return TYPES[r.type]+'：'+side+(target?'／'+target:'')+(['capture','protect','delay'].includes(r.type)?'／'+r.seconds+' 秒':'');}
-const api={TYPES,defaults,validate,world,cell,speed,directPassable,route,evaluate,copy,describe};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SCENARIO=api;
+const api={TYPES,defaults,validate,world,cell,speed,directPassable,route,evaluate,copy,describe,captureRadius};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SCENARIO=api;
 })(typeof self!=='undefined'?self:this);

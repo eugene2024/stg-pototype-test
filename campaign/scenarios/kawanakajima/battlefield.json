@@ -59,7 +59,8 @@
       "type": "place",
       "x": 17,
       "y": 11,
-      "name": "八幡原土堤"
+      "name": "八幡原土堤",
+      "captureRadius": 30
     },
     {
       "id": "reeds",
