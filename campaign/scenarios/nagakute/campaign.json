@@ -1,0 +1,275 @@
+{
+  "format": "dispatch-campaign",
+  "version": 2,
+  "title": "長久手之戰 · 佛ヶ根",
+  "start": "briefing",
+  "battlefields": {},
+  "stories": {
+    "briefing": {
+      "title": "佛ヶ根軍議",
+      "style": "ancient-japan",
+      "start": "main",
+      "characters": {
+        "ieyasu": {
+          "name": "德川家康",
+          "glyph": "德",
+          "color": "#264f57",
+          "img": "ieyasu"
+        },
+        "naomasa": {
+          "name": "井伊直政",
+          "glyph": "井",
+          "color": "#8b352c",
+          "img": "naomasa"
+        },
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#385d58",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "ieyasu": "scenarios/nagakute/portraits/ieyasu.webp",
+        "naomasa": "scenarios/nagakute/portraits/naomasa.webp",
+        "rin": "../shared/assets/sengoku-adjutant.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dawn"
+            },
+            {
+              "t": "show",
+              "who": "ieyasu",
+              "pos": "left"
+            },
+            {
+              "t": "say",
+              "who": "ieyasu",
+              "text": "池田和森的部隊正在往回走。我們先拿下佛ヶ根，也要留人守住御旗山麓，免得退路被切斷。"
+            },
+            {
+              "t": "show",
+              "who": "naomasa",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "naomasa",
+              "text": "我帶三千人走前面。北邊的樹林能遮住我們，南邊的村道比較快。先派人去看看池邊能不能走。"
+            },
+            {
+              "t": "hide",
+              "who": "naomasa"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "我是夏凜，我會幫你整理回報。先挑一個你最想弄清楚的地方。等斥候回來，再決定要不要改變計畫。"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "我們有二十分鐘。要拿下佛ヶ根，附近的兵力得比對方多，而且連續守住九十秒。敵人追上來、把我們的優勢打掉，時間就要重算。"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "茶在你左手邊，趁熱喝吧。我會留意誰回來了，你先看地圖。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "win": {
+      "title": "佛ヶ根已定",
+      "style": "ancient-japan",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#385d58",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "rin": "../shared/assets/sengoku-adjutant.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "斥候回來時還握著一張濕透的紙。先讓他坐下喝口茶吧。等大家喘口氣，我們再回看哪一步讓局面好轉。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "lose": {
+      "title": "軍令中斷",
+      "style": "ancient-japan",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#385d58",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "rin": "../shared/assets/sengoku-adjutant.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "還能撤的人已經在回來的路上。先讓大家休息。等安靜一點，我們再看看是哪一封回報改變了局面。"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    },
+    "draw": {
+      "title": "林霧未散",
+      "style": "ancient-japan",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "軍議書記 夏凜",
+          "glyph": "凜",
+          "color": "#385d58",
+          "img": "rin"
+        }
+      },
+      "images": {
+        "rin": "../shared/assets/sengoku-adjutant.webp"
+      },
+      "scenes": {
+        "main": {
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "show",
+              "who": "rin",
+              "pos": "center"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "時間到了。我在最後一封回報旁寫了「還不清楚」。如果可以再派人去查一件事，你會想知道什麼？"
+            },
+            {
+              "t": "end"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "briefing",
+      "type": "story",
+      "story": "briefing",
+      "next": "field"
+    },
+    {
+      "id": "field",
+      "type": "battle",
+      "battlefield": "hotokegane",
+      "onResult": {
+        "win": "win",
+        "lose": "lose",
+        "draw": "draw"
+      },
+      "fieldOptions": {
+        "adjutant": "nagakute",
+        "speed": 12,
+        "portrait": "../shared/assets/sengoku-adjutant.webp",
+        "initialEnemyIntel": false,
+        "showObjective": true,
+        "talk": {
+          "briefing": [
+            "從御旗山麓往前走，前山和色金山附近的坡會讓隊伍慢下來。井伊直政那一隊離佛ヶ根比較近，可以先看看林邊有沒有人。",
+            "佛ヶ根池旁能走的地方不多。走北邊的樹林比較不容易被發現，走南邊的村道會快一點。",
+            "家康帶三千三百人，井伊直政和織田信雄各帶三千。要是派兩隊往前，就得想想誰留下來守御旗山麓。",
+            "我們知道池田兄弟帶四千，森長可帶三千，池田恆興還有兩千預備隊。至於他們現在在哪裡，還得等斥候回來。",
+            "搶到佛ヶ根只是第一步。敵人有可能從池邊回來，你得守住九十秒。附近兵力一旦打平，或是被對方反超，計時就得重來。",
+            "色金山很好認。下一封回報如果只說「林邊」，記得問清楚，是北邊的樹林，還是佛ヶ根池旁？"
+          ],
+          "asides": [
+            "茶放在御旗山麓那份回報旁邊。你先喝吧，有人回來我會叫你。",
+            "這份回報還沒同步到圖上……我是說，墨還沒乾。先別把舊的位置當成新的。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "win",
+      "type": "story",
+      "story": "win",
+      "next": "end"
+    },
+    {
+      "id": "lose",
+      "type": "story",
+      "story": "lose",
+      "next": "end"
+    },
+    {
+      "id": "draw",
+      "type": "story",
+      "story": "draw",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "text": "長久手之戰 · 終"
+    }
+  ]
+}

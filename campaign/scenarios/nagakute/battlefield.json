@@ -1,0 +1,170 @@
+{
+  "format": "dispatch-map",
+  "version": 1,
+  "name": "長久手之戰 · 佛ヶ根",
+  "cols": 36,
+  "rows": 24,
+  "cell": 20,
+  "style": "ancient-japan",
+  "terrain": [
+    "....................................",
+    "....................................",
+    "...........................f........",
+    "........^..............fffffffff....",
+    ".....^^^^^^^..======..fffffffffff...",
+    "....^^^^^^^ff==fff.==fffffffffffff..",
+    "....^^^^======fffff.==fffffffffff...",
+    "...^^^^==^fffffffff.^==fffffffff....",
+    "....^^==^fffffffffff^^==^^^f^^^.....",
+    "....^==^^^fffffffff^^^^===^^^^^.....",
+    ".....^==^^fffffffff^^^^^^==^^^^^....",
+    ".......==..fffffffffff^^^^====^.....",
+    "........==....fffffffff========.....",
+    ".........==..fffffffff==^~~^^.==....",
+    "..........==..fffffff==.f......=....",
+    "...........==..fffff==fffffff.......",
+    "............====..ff=fffffffff^.....",
+    "..........v....==.f==ffffffffff^^^..",
+    "........vvvvv...====ffffffffff^^^^^.",
+    ".......vvvvvvv......fffffffff^^^^^^^",
+    "........vvvvv...........f.^^^^^^^^^.",
+    "..........v................^^^^^^^..",
+    "..............................^.....",
+    "...................................."
+  ],
+  "objects": [
+    {
+      "id": "base0",
+      "type": "base0",
+      "x": 5,
+      "y": 9,
+      "name": "御旗山麓"
+    },
+    {
+      "id": "base1",
+      "type": "base1",
+      "x": 31,
+      "y": 14,
+      "name": "池田方集合地"
+    },
+    {
+      "id": "hotokegane",
+      "type": "place",
+      "x": 20,
+      "y": 10,
+      "name": "佛ヶ根"
+    },
+    {
+      "id": "north",
+      "type": "place",
+      "x": 19,
+      "y": 5,
+      "name": "北側林緣"
+    },
+    {
+      "id": "south",
+      "type": "place",
+      "x": 16,
+      "y": 18,
+      "name": "南側村道"
+    },
+    {
+      "id": "irogane",
+      "type": "place",
+      "x": 8,
+      "y": 5,
+      "name": "色金山"
+    },
+    {
+      "id": "maeyama",
+      "type": "place",
+      "x": 10,
+      "y": 8,
+      "name": "前山"
+    },
+    {
+      "id": "pondbank",
+      "type": "place",
+      "x": 25,
+      "y": 15,
+      "name": "佛ヶ根池畔"
+    }
+  ],
+  "scenario": {
+    "version": 1,
+    "timeLimit": 1200,
+    "timeout": "draw",
+    "victoryMode": "any",
+    "defeatMode": "any",
+    "units": [
+      {
+        "id": "p1",
+        "side": 0,
+        "n": 3300,
+        "x": 10,
+        "y": 7,
+        "name": "德川家康隊"
+      },
+      {
+        "id": "p2",
+        "side": 0,
+        "n": 3000,
+        "x": 11,
+        "y": 11,
+        "name": "井伊直政前衛"
+      },
+      {
+        "id": "p3",
+        "side": 0,
+        "n": 3000,
+        "x": 5,
+        "y": 10,
+        "name": "織田信雄隊"
+      },
+      {
+        "id": "e1",
+        "side": 1,
+        "n": 4000,
+        "x": 29,
+        "y": 10,
+        "name": "池田兄弟隊"
+      },
+      {
+        "id": "e2",
+        "side": 1,
+        "n": 3000,
+        "x": 28,
+        "y": 15,
+        "name": "森長可隊"
+      },
+      {
+        "id": "e3",
+        "side": 1,
+        "n": 2000,
+        "x": 21,
+        "y": 5,
+        "name": "池田恆興預備隊"
+      }
+    ],
+    "victory": [
+      {
+        "type": "capture",
+        "side": 0,
+        "target": "hotokegane",
+        "seconds": 90
+      }
+    ],
+    "defeat": [
+      {
+        "type": "capture",
+        "side": 1,
+        "target": "base0",
+        "seconds": 35
+      },
+      {
+        "type": "eliminate_all",
+        "side": 0
+      }
+    ]
+  }
+}

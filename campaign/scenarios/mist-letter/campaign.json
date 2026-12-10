@@ -1,0 +1,284 @@
+{
+  "format": "dispatch-campaign",
+  "version": 2,
+  "title": "霧中來信：整合 DEMO",
+  "start": "opening",
+  "battlefields": {},
+  "stories": {
+    "opening": {
+      "title": "山口的清晨",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "夏凜",
+          "glyph": "凜",
+          "color": "#b94343"
+        }
+      },
+      "images": {},
+      "scenes": {
+        "main": {
+          "name": "山口的清晨",
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dawn"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "天將亮時，山口的霧仍未散。通往城下的兩條道路，在村莊東邊重新會合。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "指揮官，起來了。不是我急著催你，是探子比雞還早回來。茶在桌上，已經不燙了。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "東側發現敵軍五隊。我軍兩隊已在橋頭西側布陣。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "桌上的地圖畫著道路、樹林與村莊。紙上沒有馬蹄，也不會自己告訴人哪條路正在交戰。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "先說清楚，圖上的位置是探子見到他們的時候。等人跑回來，敵軍早就可能移動了。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "所以，沒有消息不代表平安。你可以派探子查證，但別以為派出去，答案就會立刻出現。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "村民連夜撤往後方，只留下幾扇未關的窗。軍旗在濕冷的風裡慢慢展開。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "道路走得快，林間卻容易拖慢隊伍。要是想從近路繞過去，最好也替信使想想回程。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "交戰後可不是招招手就能轉身走人。真要脫離，就得付出兵力，命令也得先送到。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "傳令兵在帳外等候。遠處偶爾傳來木梆聲，沒有人能斷言那是敵軍，還是晨起的村人。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "我們要守住橋頭，也不能把自己的本陣丟了。先布置，再等回報。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "我會留在你身邊整理軍報。請部署兩隊，守住橋頭。",
+              "pos": "right"
+            },
+            {
+              "t": "end",
+              "text": "軍令已定"
+            }
+          ]
+        }
+      }
+    },
+    "victory": {
+      "title": "霧散之後・勝利",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "夏凜",
+          "glyph": "凜",
+          "color": "#b94343"
+        }
+      },
+      "images": {},
+      "scenes": {
+        "main": {
+          "name": "霧散之後・勝利",
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "橋頭守住了，最後一名傳令兵才跑回營裡。紙上的戰線終於追上了真實的戰場。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "贏了。嗯，這次的軍令還算像樣……別得意，先清點傷兵，茶可以晚點再喝。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "夏凜把沾泥的軍報一張張壓平。這場勝利不只是人數，也是等待、查證，以及在消息不全時做出的決定。",
+              "pos": "right"
+            },
+            {
+              "t": "end",
+              "text": "戰後記"
+            }
+          ]
+        }
+      }
+    },
+    "defeat": {
+      "title": "霧散之後・敗北",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "夏凜",
+          "glyph": "凜",
+          "color": "#b94343"
+        }
+      },
+      "images": {},
+      "scenes": {
+        "main": {
+          "name": "霧散之後・敗北",
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "敗報傳到時，地圖上還留著最後一道未確認的軍令。帳外的人已開始收拾旗幟。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "輸了就是輸了。但活著的人得帶回去，剩下的消息也得收齊。別把地圖捲起來就當作沒發生。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "夏凜把一封未及送出的命令交還指揮官。下次要記住的，或許不是敵人在哪裡，而是自己有多久沒有確認。",
+              "pos": "right"
+            },
+            {
+              "t": "end",
+              "text": "戰後記"
+            }
+          ]
+        }
+      }
+    },
+    "draw": {
+      "title": "霧散之後・平局",
+      "start": "main",
+      "characters": {
+        "rin": {
+          "name": "夏凜",
+          "glyph": "凜",
+          "color": "#b94343"
+        }
+      },
+      "images": {},
+      "scenes": {
+        "main": {
+          "name": "霧散之後・平局",
+          "steps": [
+            {
+              "t": "bg",
+              "img": "@dusk"
+            },
+            {
+              "t": "say",
+              "who": "",
+              "text": "日頭越過山脊，會戰以和局告終。道路上只剩零散的腳印，與仍在途中奔跑的信使。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "時間到了。沒有贏，也沒有把本陣交出去。先把人帶回來，別為了最後一口氣再追了。",
+              "pos": "right"
+            },
+            {
+              "t": "say",
+              "who": "rin",
+              "text": "夏凜在地圖邊寫下未能確認的幾件事。會戰告一段落，判斷的功課卻還沒有結束。",
+              "pos": "right"
+            },
+            {
+              "t": "end",
+              "text": "戰後記"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "opening",
+      "type": "story",
+      "story": "opening",
+      "next": "battle"
+    },
+    {
+      "id": "battle",
+      "type": "battle",
+      "battlefield": "bridge",
+      "onResult": {
+        "win": "victory",
+        "lose": "defeat",
+        "draw": "draw"
+      }
+    },
+    {
+      "id": "victory",
+      "type": "story",
+      "story": "victory",
+      "next": "end"
+    },
+    {
+      "id": "defeat",
+      "type": "story",
+      "story": "defeat",
+      "next": "end"
+    },
+    {
+      "id": "draw",
+      "type": "story",
+      "story": "draw",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "text": "霧中來信・完"
+    }
+  ]
+}
