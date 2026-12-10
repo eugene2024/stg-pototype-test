@@ -991,9 +991,15 @@ function speechFor(own,acceptedOwn,previous,arrival,accepted,contacts,urgent,rou
 }
 
 // ---- Adjutant small talk: only when it has been quiet for a while, never during a battle. ----
+function drawScenarioLine(talk,kind) {
+  const bags=game.scenarioTalkBags??={};
+  if(!bags[kind]?.length)bags[kind]=[...talk[kind]];
+  const pool=bags[kind];
+  return pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+}
 function nextScenarioComment(talk) {
   const turn=game.scenarioTalkCount=(game.scenarioTalkCount||0)+1;
-  if(turn%4===0)return talk.asides[(turn/4-1)%talk.asides.length];
+  if(turn%4===0)return drawScenarioLine(talk,'asides');
   if(!game.scenarioDeadlineMentioned&&game.time>=activeScenario.scenario.timeLimit*.75){
     game.scenarioDeadlineMentioned=true;
     const goal=activeScenario.scenario.victory[0]?.target;
@@ -1006,9 +1012,7 @@ function nextScenarioComment(talk) {
     game.scenarioIntelMentioned=true;
     return '上一次有人在'+whereIs(last)+'望見'+name(last.id)+'。那是回報當時的位置，先想想他們有沒有時間走到別處。';
   }
-  const index=game.scenarioBriefingIndex||0;
-  game.scenarioBriefingIndex=index+1;
-  return talk.briefing[index%talk.briefing.length];
+  return drawScenarioLine(talk,'briefing');
 }
 function chatLine() {
   const n=game.chatCount=(game.chatCount||0)+1,C=adj().chat;
@@ -3503,7 +3507,7 @@ function draw() {
   ctx.setTransform(view.dpr*view.scale,0,0,view.dpr*view.scale,view.dpr*view.ox,view.dpr*view.oy);
   T.terrain(env);
   const replayMarkers=game.reveal?replayUnitsAt(game.playback.time):null;
-  if(game.reveal)for(const u of replayMarkers)if(u.target&&u.n>0&&!u.escaped&&!u.engaged)T.route(env,u,u.target,u.side,u.pending);
+  if(game.reveal)for(const u of replayMarkers)if(!u.scout&&u.target&&u.n>0&&!u.escaped&&!u.engaged)T.route(env,u,u.target,u.side,u.pending);
   if(!game.reveal)for(const d of pendingDispatches()){const known=game.own[0][d.unitId];if(known&&!known.scout&&dist(known,d.target)>=1)T.arrow(env,known,d.target);}
   if(!game.reveal)for(const [id,p] of Object.entries(plans)){
     const known=game.own[0][id],badge=ghostBadge({unitId:id});
@@ -3755,10 +3759,9 @@ layout=function(){
   if(game){renderBubble();draw();}
 };
 renderBubble=function(){
-  if(!isDesktop()){mobileBubble();return;}
+  if(!isDesktop()){$('#bubble').style.maxWidth='';mobileBubble();return;}
   const bubble=$('#bubble');
-  if(dialogueBoard()){bubble.hidden=true;return;}
-  const pending=plans[selected],draft=game.draft;
+  const pending=dialogueBoard()?null:plans[selected],draft=game.draft;
   const target=draft||(game.paused&&pending?pending.target:null);
   if(!target||game.over||game.reveal||!$('#start-card').hidden||!$('#sheet').hidden){bubble.hidden=true;return;}
   const scout=selected.startsWith('ps');
@@ -3780,9 +3783,11 @@ renderBubble=function(){
   }
   if(desktopDismissed===key){bubble.hidden=true;return;}
   bubble.hidden=false;
+  bubble.style.maxWidth=Math.max(1,Math.floor(view.clip.w-8))+'px';
   const point=toScreen(target),bw=bubble.offsetWidth||340,bh=bubble.offsetHeight||86;
-  const left=clamp(point.x+14,view.clip.x+4,Math.max(view.clip.x+4,view.clip.x+view.clip.w-bw-4));
-  const top=clamp(point.y+16,view.clip.y+4,Math.max(view.clip.y+4,view.clip.y+view.clip.h-bh-4));
+  const right=view.clip.x+view.clip.w,bottom=view.clip.y+view.clip.h;
+  const left=clamp(point.x+14+bw<=right?point.x+14:point.x-bw-14,view.clip.x+4,Math.max(view.clip.x+4,right-bw-4));
+  const top=clamp(point.y+16+bh<=bottom?point.y+16:point.y-bh-16,view.clip.y+4,Math.max(view.clip.y+4,bottom-bh-4));
   bubble.style.left=Math.round(left)+'px';bubble.style.top=Math.round(top)+'px';bubble.style.setProperty('--ax','50%');
 };
 if(typeof removeEventListener==='function'){removeEventListener('resize',mobileLayout);removeEventListener('orientationchange',mobileLayout);addEventListener('resize',layout);addEventListener('orientationchange',layout);}
