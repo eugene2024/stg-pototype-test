@@ -510,7 +510,7 @@ body[data-ui-style="bohemian"]{
  --command-backdrop:#4d3629;color:#f2e3bb;background:#39281f;
  font-family:"Noto Serif TC",Georgia,serif;
 }
-body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card){
+body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#log,#bubble,#ledger,#start-card){
  color:#f4e5c3;background-color:#4e392c;border-color:#aa8456;box-shadow:inset 0 0 0 1px #a37a4c33;
 }
 body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card) :is(button,select){
@@ -526,6 +526,8 @@ body[data-ui-style="bohemian"] #rail .chip.active{background:#713e2f;color:#fff2
 body[data-ui-style="bohemian"] #rail .chip :is(.cn,.commander,.ci){color:#fff2d5}
 body[data-ui-style="bohemian"] #rail .chip .cm{color:#fff2d5;font-weight:700;font-variant-numeric:tabular-nums}
 body[data-ui-style="bohemian"] #rail .chip:focus-visible{outline:2px solid #ffe0a6;outline-offset:2px}
+/* The full-stage replay wrapper must stay transparent; only its controls are panels. */
+body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
 body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#39281f;color:#fff2d5;border-color:#b79163}
 body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
 </style>
