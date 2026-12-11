@@ -95,7 +95,7 @@
     "version": 1,
     "timeLimit": 1200,
     "timeout": "draw",
-    "victoryMode": "any",
+    "victoryMode": "all",
     "defeatMode": "any",
     "units": [
       {
@@ -153,6 +153,11 @@
         "side": 0,
         "target": "hotokegane",
         "seconds": 120
+      },
+      {
+        "type": "strength_at_most",
+        "side": 1,
+        "ratio": 0.6
       }
     ],
     "defeat": [

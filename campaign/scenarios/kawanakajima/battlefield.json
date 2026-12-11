@@ -152,6 +152,11 @@
         "side": 0,
         "target": "rear_ford",
         "seconds": 780
+      },
+      {
+        "type": "strength_at_most",
+        "side": 1,
+        "ratio": 0.6
       }
     ],
     "defeat": [
