@@ -19,6 +19,17 @@ dialog{width:min(420px,calc(100vw - 32px));padding:28px;border:2px solid #b9a570
 .scenario-card span {font-size:14px;line-height:1.6}
 body[data-phase="select"] #content {overflow:auto}
 @media(max-width:700px){body{grid-template-rows:auto minmax(0,1fr)}nav{flex-wrap:wrap}}
+/* AVG, campaign header and transition screens share the battle palette. */
+body[data-campaign-theme="bohemian"]{background:#39281f;color:#f2e3bb;font-family:"Noto Serif TC",Georgia,serif}
+body[data-campaign-theme="bohemian"] :is(header,dialog){background:#4e392c;border-color:#aa8456}
+body[data-campaign-theme="bohemian"] :is(button,.file-button,#phase){background:#654735;color:#f9e9c5;border-color:#bd975f}
+body[data-campaign-theme="bohemian"] :is(#start-replay,.avg-name){background:#793e33!important;color:#fff1d3}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg-choices,.avg-map-cap){
+ background:#eddbad;color:#372319;border:2px solid #8b6241;box-shadow:0 5px 18px #2b1a14aa;
+}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-text,.avg-text.narr,.avg-prompt){color:#372319}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn,.avg-mark span){background:#654735;color:#fff2d7;border-color:#ac8556}
+body[data-campaign-theme="bohemian"] .avg-ch img{border:1px solid #ad8a56;box-shadow:0 3px 14px #2b1a1477}
 </style>
 <body><header><strong id="title">戰役試玩</strong><span id="phase"></span><small id="stage-name"></small><nav><button id="scenarios" hidden>選擇劇本</button><button id="skip" hidden>進入後續劇情</button><label class="file-button" tabindex="0">載入設定<input id="load" type="file" accept=".json,application/json"></label><button id="export" hidden>匯出設定</button><button id="restart" hidden>重新開始</button></nav></header><main id="content"></main><dialog id="replay-dialog" aria-labelledby="replay-heading"><h2 id="replay-heading">會戰結束</h2><p id="replay-result"></p><p>準備好後，重現這場會戰的真實行動。</p><button id="start-replay">戰場重現</button></dialog><div id="error-box"><div id="error" role="alert" hidden></div></div><button id="dismiss-error" hidden>關閉錯誤</button>
 <script src="../avg/runtime.js"></script>

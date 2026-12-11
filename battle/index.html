@@ -505,6 +505,20 @@ body[data-board="dialogue"] #clock > #mission-status::before{content:"勝利條�
 
 #scenario-summary{white-space:pre-line;line-height:1.7}
 body[data-campaign] :is(#end-card,#restart,#load-scenario,#reset-scenario,#reveal,#replay-exit){display:none!important}
+/* Scenario-specific skin. Other campaigns keep their original palettes. */
+body[data-ui-style="bohemian"]{
+ --command-backdrop:#4d3629;color:#f2e3bb;background:#39281f;
+ font-family:"Noto Serif TC",Georgia,serif;
+}
+body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card){
+ color:#f4e5c3;background-color:#4e392c;border-color:#aa8456;box-shadow:inset 0 0 0 1px #a37a4c33;
+}
+body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card) :is(button,select){
+ color:#fff1cd;background:#654735;border-color:#bd975f;
+}
+body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay) {background-color:#793e33;border-color:#d2ad76}
+body[data-ui-style="bohemian"] :is(#rep-list .rep,#adj-sugg,.card-pt,#mission-status){border-color:#b6925d}
+body[data-ui-style="bohemian"] #adj-pt{background-size:cover;background-position:center 25%}
 </style>
 <body data-replay="">
 <div id="safe-probe"></div>
@@ -846,6 +860,8 @@ function renderMissionStatus() {
     const progress=capture?Math.max(point?.progress[rule.side]||0,point?.captured[rule.side]||0):game.time;
     return label+' '+clock(Math.min(rule.seconds,progress))+'／'+clock(rule.seconds);
   });
+  // Do not show exact hidden enemy counts while the battle is live.
+  for(const rule of missions||[])if(rule.type==='strength_at_most')labels.push(SCENARIO.describe(activeScenario,rule));
   status.hidden=!labels.length;
   if(status.hidden)return;
   const remaining=activeScenario.scenario.timeLimit-game.time;
@@ -880,7 +896,7 @@ function renderAdj() {
   const e=adjShown,text=$('#adj-text'),pt=$('#adj-pt');
   if(!e){text.textContent='';$('#adj-name').textContent='';pt.className='card-pt';pt.textContent='';pt.style.backgroundImage='';speech.body=null;renderSugg();return;}
   // The fixed panel is the selected adjutant; a scout report changes the speaker, not her face.
-  const face=adjutantId==='nagakute'&&campaignFieldOptions.portrait?{img:campaignFieldOptions.portrait}:theme().portrait(styleId==='ancient-japan'?adjutantId:(e.portrait||e.role),e.glyph);
+  const face=campaignFieldOptions.portrait&&(adjutantId==='nagakute'||campaignFieldOptions.adjutantName)?{img:campaignFieldOptions.portrait}:theme().portrait(styleId==='ancient-japan'?adjutantId:(e.portrait||e.role),e.glyph);
   pt.className='card-pt'+(e.role==='scout'?' scout':'')+(face.img?' px':'');pt.textContent=face.text||'';pt.style.backgroundImage=face.img?'url('+face.img+')':'';
   $('#adj-name').textContent=(e.important&&campaignFieldOptions.adjutant==='nagakute'?'要報 · ':'')+e.speaker+(e.title&&!e.chat?'　['+e.title+']':'');
   text.replaceChildren();
@@ -2122,7 +2138,8 @@ registerTheme({
     const {ctx,px,text}=env,k=env.k||1,info=markerInfo(r,o.reveal),hostile=!!r.side,w=(r.scout?22:36)*px*k,h=(r.scout?14:23)*px*k;
     if(o.selected){ctx.fillStyle='rgba(255,226,60,.6)';ctx.fillRect(r.x-w/2-6*px*k,r.y-h/2-6*px*k,w+12*px*k,h+12*px*k);}
     ctx.lineJoin='miter';ctx.lineWidth=Math.max(1.2,2*k)*px;ctx.strokeStyle=WG.ink;
-    ctx.fillStyle=r.routing?'#bdbab0':hostile?'#f4a7a1':'#a9d1f2';
+    const medieval=document.body.dataset.uiStyle==='bohemian';
+    ctx.fillStyle=r.routing?(medieval?'#b4a58e':'#bdbab0'):hostile?(medieval?'#ce8a74':'#f4a7a1'):(medieval?'#a4b28a':'#a9d1f2');
     wgCounter(env,r.x,r.y,w,h,hostile);ctx.fill();ctx.stroke();
     ctx.beginPath();                                   // branch mark: X = infantry, one slash = reconnaissance
     const ix=hostile?w*.3:w/2,iy=hostile?h*.5:h/2;
@@ -2272,7 +2289,7 @@ root.SENGOKU={P,noise,paper,inkLine,tree,house,castle,headquarters,crest,counter
 
 // Versioned scenario rules and grid routing, shared by map editor and index6. No DOM.
 (function(root){'use strict';
-const TYPES={eliminate_all:'殲滅全部部隊',eliminate_unit:'殲滅指定部隊',capture:'奪取據點',protect:'保護據點',delay:'拖住敵軍／存活至時限'};
+const TYPES={eliminate_all:'殲滅全部部隊',eliminate_unit:'殲滅指定部隊',capture:'奪取據點',protect:'保護據點',delay:'拖住敵軍／存活至時限',strength_at_most:'剩餘兵力降至上限'};
 const speeds={'.':1,'=':1.3,f:.6,'^':.7,'~':0,v:.9};
 const copy=x=>JSON.parse(JSON.stringify(x));
 function defaults(m){const b=s=>m.objects.find(o=>o.type==='base'+s)||{x:s?m.cols-2:1,y:Math.floor(m.rows/2)};
@@ -2293,6 +2310,7 @@ if(!Number.isInteger(u.x)||!Number.isInteger(u.y)||u.x<0||u.y<0||u.x>=m.cols||u.
 for(const side of [0,1])if(!s.units.some(u=>u&&u.side===side))err('雙方至少各一隊');
 for(const group of ['victory','defeat']){if(!['any','all'].includes(s[group+'Mode']))err('條件組合須為 any 或 all');const rules=s[group];if(!Array.isArray(rules)||!rules.length){err('勝敗條件不可為空');continue;}
 for(const r of rules){if(!r||typeof r!=='object'){err('任務項目不正確');continue;}if(!Object.hasOwn(TYPES,r.type)||![0,1].includes(r.side)){err('未知任務或陣營');continue;}
+if(r.type==='strength_at_most'&&(!Number.isFinite(r.ratio)||r.ratio<=0||r.ratio>=1))err('剩餘兵力比例須大於 0 且小於 1');
 if(r.type==='eliminate_unit'&&!s.units.some(u=>u&&u.id===r.target&&u.side===r.side))err('指定部隊不存在或陣營不符：'+r.target);
 if(['capture','protect'].includes(r.type)){const obj=m.objects.find(o=>o.id===r.target);if(!obj)err('指定據點不存在：'+r.target);else if(!speeds[m.terrain[obj.y]?.[obj.x]])err('指定據點位於不可通行地形：'+r.target);}
 if(['capture','protect','delay'].includes(r.type)&&(!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>s.timeLimit))err('任務秒數須大於零且不超過時限');}}
@@ -2342,6 +2360,11 @@ for(const side of [0,1]){q.progress[side]=strength[side]>0&&strength[side]>stren
 const limits=[...s.victory,...s.defeat].filter(r=>r.type==='capture'&&r.target===id&&r.side===side).map(r=>r.seconds);const threshold=limits.length?Math.min(...limits):35;
 if(q.progress[side]>=threshold){q.owner=side;q.lost[1-side]=true;q.captured[side]=Math.max(q.captured[side],q.progress[side]);q.captured[1-side]=0;}}}
 function done(r){if(r.type==='eliminate_all')return units.filter(u=>u.side===r.side).every(u=>u.n<=0);if(r.type==='eliminate_unit')return units.find(u=>u.id===r.target)?.n<=0;
+if(r.type==='strength_at_most'){
+  const initial=s.units.filter(u=>u.side===r.side).reduce((sum,u)=>sum+u.n,0);
+  const remaining=units.filter(u=>u.side===r.side).reduce((sum,u)=>sum+Math.max(0,u.n),0);
+  return initial>0&&remaining<=initial*r.ratio;
+}
 if(r.type==='capture')return state.points[r.target].owner===r.side&&state.points[r.target].captured[r.side]>=r.seconds;
 if(r.type==='protect')return !state.points[r.target].lost[r.side]&&game.time>=r.seconds;
 return game.time>=r.seconds&&units.some(u=>u.side===r.side&&u.n>0);}
@@ -2350,7 +2373,7 @@ const protectedLost=s.victory.some(r=>r.type==='protect'&&state.points[r.target]
 const combine=(rules,mode)=>mode==='all'?rules.every(done):rules.some(done);
 const win=combine(s.victory,s.victoryMode),lose=protectedLost||combine(s.defeat,s.defeatMode);
 if(win&&lose)return'draw';if(lose)return'lose';if(win)return'win';if(game.time>=s.timeLimit)return s.timeout;return null;}
-function describe(m,r){const target=m.objects.find(o=>o.id===r.target)?.name||r.target||'',side=r.side===0?'我軍':'敵軍';return TYPES[r.type]+'：'+side+(target?'／'+target:'')+(['capture','protect','delay'].includes(r.type)?'／'+r.seconds+' 秒':'');}
+function describe(m,r){if(r.type==='strength_at_most')return (r.side?'敵軍':'我軍')+'剩餘兵力 ≤ 開局 '+Number((r.ratio*100).toFixed(2))+'%';const target=m.objects.find(o=>o.id===r.target)?.name||r.target||'',side=r.side===0?'我軍':'敵軍';return TYPES[r.type]+'：'+side+(target?'／'+target:'')+(['capture','protect','delay'].includes(r.type)?'／'+r.seconds+' 秒':'');}
 const api={TYPES,defaults,validate,world,cell,speed,directPassable,route,evaluate,copy,describe,captureRadius};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SCENARIO=api;
 })(typeof self!=='undefined'?self:this);
 
@@ -2830,7 +2853,7 @@ function registerAdjutant(a) {
   if(!a.chat||!a.chat.pool||a.chat.pool.length<8||typeof a.chat.stale!=='function')throw new Error('adjutant '+a.id+' lacks chat');
   ADJUTANTS[a.id]=a;
 }
-function adj() {return ADJUTANTS[adjutantId]||ADJUTANTS.female;}
+function adj(){const a=ADJUTANTS[adjutantId]||ADJUTANTS.female;return campaignFieldOptions.adjutantName?{...a,name:campaignFieldOptions.adjutantName}:a;}
 
 registerAdjutant({
   id:'female',label:'女副官・夏凜（傲嬌）',name:'副官 夏凜',glyph:'凜',trait:'傲嬌',
@@ -3879,7 +3902,30 @@ if(d){u.x+=(p.x-u.x)/d*travel;u.y+=(p.y-u.y)/d*travel;}if(travel>=d)u.gridRoute.
 const originalSeparate=separateTroops;separateTroops=function(dt){if(!activeScenario)return originalSeparate(dt);const positions=game.units.map(u=>({x:u.x,y:u.y}));originalSeparate(dt);game.units.forEach((u,i)=>{if(!SCENARIO.speed(activeScenario,u))Object.assign(u,positions[i]);});};
 const originalRoadOrder=issueRoadOrder;issueRoadOrder=function(u,goal,task,known){return activeScenario?issue(u,goal,task||'移動'):originalRoadOrder(u,goal,task,known);};
 const originalIssue=issue;issue=function(u,target,task,routeMode){if(!u)return false;if(activeScenario){const known=game.own[u.side][u.id];const direct=u.side===0&&!u.scout&&['移動','固守'].includes(task)&&routeMode==='direct';const reachable=direct?SCENARIO.directPassable(activeScenario,known||u,target):SCENARIO.route(activeScenario,known||u,target);if(!reachable){if(u.side===0)toast(direct?'直線路徑受阻，請改用最佳路徑':'目標在水域或沒有可通行路線');return false;}}return originalIssue(u,target,task,routeMode);};
-const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
+// The scenario grid remains authoritative. AI artwork is only a decorative ground layer.
+let bohemianPaper=null;
+MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
+ background({ctx,w,h}){ctx.fillStyle='#dec79b';ctx.fillRect(0,0,w,h);if(bohemianPaper?.complete&&bohemianPaper.naturalWidth)ctx.drawImage(bohemianPaper,0,0,w,h);},
+ tile({ctx,rng},id,x,y,s,gx,gy){
+  const hues={forest:'#63714e',hill:'#947351',water:'#5b817f',village:'#945748',road:'#c3a777'};
+  if(!hues[id])return;
+  ctx.save();ctx.globalAlpha=id==='water'?.88:id==='road'?.86:.62;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
+  ctx.globalAlpha=.55;ctx.strokeStyle=id==='water'?'#e0d5ad':'#4f4930';ctx.lineWidth=Math.max(.6,s*.045);
+  const offset=(.27+rng(gx,gy,17)*.46)*s;
+  ctx.beginPath();
+  if(id==='forest'){ctx.moveTo(x+s*.23,y+s*.72);ctx.lineTo(x+offset,y+s*.2);ctx.lineTo(x+s*.79,y+s*.72);ctx.closePath();ctx.moveTo(x+offset,y+s*.48);ctx.lineTo(x+offset,y+s*.9);}
+  else if(id==='hill'||id==='water'){ctx.moveTo(x+s*.15,y+s*.56);ctx.quadraticCurveTo(x+offset,y+s*(id==='water'?.72:.22),x+s*.85,y+s*.55);}
+  else if(id==='village'){ctx.rect(x+s*.28,y+s*.42,s*.45,s*.33);ctx.moveTo(x+s*.2,y+s*.42);ctx.lineTo(x+s*.5,y+s*.2);ctx.lineTo(x+s*.8,y+s*.42);}
+  ctx.stroke();ctx.restore();
+ },
+ decor({ctx,w,h,cell}){ctx.strokeStyle='#735339';ctx.lineWidth=Math.max(1,cell*.10);ctx.strokeRect(cell*.17,cell*.17,w-cell*.34,h-cell*.34);}
+});
+function loadBohemianPaper(url){
+ bohemianPaper=null;scenarioTerrainCache.map=null;
+ if(!url)return;
+ const img=new Image();bohemianPaper=img;img.onload=()=>{if(bohemianPaper===img){scenarioTerrainCache.map=null;draw();}};img.src=url;
+}
+const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=activeScenario.style==='bohemian'?{frame:'#493227',outside:'#b29870'}:styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=m.style==='bohemian'?'bohemian':styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
 if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
 env.ctx.drawImage(cache.canvas,0,0,900,620);
   const c=env.ctx;
@@ -3915,12 +3961,12 @@ const originalRefresh=refresh;refresh=function(){originalRefresh();if(activeScen
 function scenarioBriefing(){const own=game.units.filter(u=>u.side===0&&!u.scout),enemy=game.units.filter(u=>u.side===1&&!u.scout);const total=list=>list.reduce((t,u)=>t+u.n,0);const report='戰場：'+activeScenario.name+'\n我軍 '+own.length+' 隊，共 '+total(own)+' 人；敵軍 '+enemy.length+' 隊，共 '+total(enemy)+' 人。';return makeEntry({kind:'開局探報',title:'戰場任務',important:true,observedAt:0,report,lines:campaignFieldOptions.adjutant==='nagakute'?['先派斥候去看看前面。等他們回來，再決定怎麼走。']:[report,'勝利（'+(activeScenario.scenario.victoryMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.victory.map(r=>SCENARIO.describe(activeScenario,r)).join('；'),'失敗（'+(activeScenario.scenario.defeatMode==='all'?'全部':'任一')+'）：'+activeScenario.scenario.defeat.map(r=>SCENARIO.describe(activeScenario,r)).join('；')],meta:'經過 00:00'});}
 function applyScenario(data){const m=MAP.fromJSON(data);m.scenario??=SCENARIO.defaults(m);const errors=MAP.validate(m).filter(p=>p.level==='error');if(errors.length)throw new Error(errors[0].msg);
 $('#scenario-error').textContent='';$('#start-scenario-error').textContent='';activeScenario=m;
-const uiStyle=campaignFieldOptions.uiStyle??(m.style==='ukiyo-e'?'ukiyo-e':null);
+const uiStyle=campaignFieldOptions.uiStyle??(['ukiyo-e','bohemian'].includes(m.style)?m.style:null);
 if(uiStyle)document.body.dataset.uiStyle=uiStyle;else delete document.body.dataset.uiStyle;
 for(const side of [0,1])Object.assign(bases[side],SCENARIO.world(m,m.objects.find(o=>o.type==='base'+side)));
 for(const key of Object.keys(places))delete places[key];for(const o of m.objects){const key=o.type==='base0'?'camp':o.type==='base1'?'enemy-camp':'point:'+o.id;places[key]={...SCENARIO.world(m,o),label:o.name};}
-roadPaths.splice(0);$('#start-card').hidden=true;setStyle((uiStyle||['ancient-japan','ukiyo-e'].includes(m.style))?'ancient-japan':'wargame',false);init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
-function restoreDefaultScenario(){activeScenario=null;delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
+roadPaths.splice(0);$('#start-card').hidden=true;setStyle(uiStyle==='bohemian'?'wargame':(uiStyle||['ancient-japan','ukiyo-e'].includes(m.style))?'ancient-japan':'wargame',false);init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
+function restoreDefaultScenario(){activeScenario=null;campaignFieldOptions={};loadBohemianPaper(null);delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
 function chooseScenario(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{if(!input.files[0])return;try{applyScenario(JSON.parse(await input.files[0].text()));closeSheet(false);}catch(e){const message='戰場匯入失敗：'+e.message;$('#scenario-error').textContent=message;$('#start-scenario-error').textContent=message;toast(message);}};input.click();}
 $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=chooseScenario;$('#reset-scenario').onclick=restoreDefaultScenario;
 
@@ -3928,6 +3974,7 @@ $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=cho
 window.DispatchBattle = {
   start(map, options={}) {
     campaignFieldOptions=options;
+    loadBohemianPaper(options.mapArt);
     document.body.dataset.campaign = '';
     closeSheet(false);
     if(options.adjutant)setAdjutant(options.adjutant,false);

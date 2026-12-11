@@ -13,7 +13,7 @@ function validateBundle(config){
 }
 function showError(message){$('#error').textContent=message;$('#error').hidden=false;$('#dismiss-error').hidden=false;}
 function cleanup(){clearTimeout(readyTimer);if(avgPlayer){avgPlayer.destroy();avgPlayer=null;}if(gameFrame){gameFrame.remove();gameFrame=null;}$('#content').replaceChildren();$('#skip').hidden=true;$('#replay-dialog').close();}
-function openCampaign(config){const errors=validateBundle(config);if(errors.length){showError(errors.join('\n'));return false;}cleanup();epoch++;campaign=new CampaignModel.Campaign(config);$('#error').hidden=true;$('#dismiss-error').hidden=true;$('#title').textContent=campaign.config.title;document.title=campaign.config.title;$('#export').hidden=false;$('#restart').hidden=false;$('#scenarios').hidden=false;lastResult=null;renderStage();return true;}
+function openCampaign(config){const errors=validateBundle(config);if(errors.length){showError(errors.join('\n'));return false;}cleanup();epoch++;campaign=new CampaignModel.Campaign(config);if(config.theme)document.body.dataset.campaignTheme=config.theme;else delete document.body.dataset.campaignTheme;$('#error').hidden=true;$('#dismiss-error').hidden=true;$('#title').textContent=campaign.config.title;document.title=campaign.config.title;$('#export').hidden=false;$('#restart').hidden=false;$('#scenarios').hidden=false;lastResult=null;renderStage();return true;}
 function renderStage(){
  cleanup();const stage=campaign.stage,currentEpoch=++epoch;$('#stage-name').textContent=stage.id;
  $('#skip').hidden=true;$('#replay-dialog').close();
@@ -47,7 +47,7 @@ function renderStage(){
     });
     battle.addEventListener('dispatch-battle-replay-complete',()=>{if(currentEpoch===epoch)continueStory();});
     const fieldOptions={...stage.fieldOptions};
-    if(fieldOptions.portrait)fieldOptions.portrait=new URL(fieldOptions.portrait,location.href).href;
+    for(const key of ['portrait','mapArt'])if(fieldOptions[key])fieldOptions[key]=new URL(fieldOptions[key],location.href).href;
     battle.DispatchBattle.start(map,fieldOptions);
     frame.style.visibility='';
     $('#phase').textContent='戰鬥';
@@ -93,6 +93,7 @@ let catalog;
 async function showScenarios() {
  cleanup();
  campaign=null;
+ delete document.body.dataset.campaignTheme;
  const menuEpoch=++epoch;
  document.body.dataset.phase='select';
  document.title='戰役試玩';

@@ -1,6 +1,6 @@
 // Versioned scenario rules and grid routing, shared by map editor and index6. No DOM.
 (function(root){'use strict';
-const TYPES={eliminate_all:'殲滅全部部隊',eliminate_unit:'殲滅指定部隊',capture:'奪取據點',protect:'保護據點',delay:'拖住敵軍／存活至時限'};
+const TYPES={eliminate_all:'殲滅全部部隊',eliminate_unit:'殲滅指定部隊',capture:'奪取據點',protect:'保護據點',delay:'拖住敵軍／存活至時限',strength_at_most:'剩餘兵力降至上限'};
 const speeds={'.':1,'=':1.3,f:.6,'^':.7,'~':0,v:.9};
 const copy=x=>JSON.parse(JSON.stringify(x));
 function defaults(m){const b=s=>m.objects.find(o=>o.type==='base'+s)||{x:s?m.cols-2:1,y:Math.floor(m.rows/2)};
@@ -21,6 +21,7 @@ if(!Number.isInteger(u.x)||!Number.isInteger(u.y)||u.x<0||u.y<0||u.x>=m.cols||u.
 for(const side of [0,1])if(!s.units.some(u=>u&&u.side===side))err('雙方至少各一隊');
 for(const group of ['victory','defeat']){if(!['any','all'].includes(s[group+'Mode']))err('條件組合須為 any 或 all');const rules=s[group];if(!Array.isArray(rules)||!rules.length){err('勝敗條件不可為空');continue;}
 for(const r of rules){if(!r||typeof r!=='object'){err('任務項目不正確');continue;}if(!Object.hasOwn(TYPES,r.type)||![0,1].includes(r.side)){err('未知任務或陣營');continue;}
+if(r.type==='strength_at_most'&&(!Number.isFinite(r.ratio)||r.ratio<=0||r.ratio>=1))err('剩餘兵力比例須大於 0 且小於 1');
 if(r.type==='eliminate_unit'&&!s.units.some(u=>u&&u.id===r.target&&u.side===r.side))err('指定部隊不存在或陣營不符：'+r.target);
 if(['capture','protect'].includes(r.type)){const obj=m.objects.find(o=>o.id===r.target);if(!obj)err('指定據點不存在：'+r.target);else if(!speeds[m.terrain[obj.y]?.[obj.x]])err('指定據點位於不可通行地形：'+r.target);}
 if(['capture','protect','delay'].includes(r.type)&&(!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>s.timeLimit))err('任務秒數須大於零且不超過時限');}}
@@ -70,6 +71,11 @@ for(const side of [0,1]){q.progress[side]=strength[side]>0&&strength[side]>stren
 const limits=[...s.victory,...s.defeat].filter(r=>r.type==='capture'&&r.target===id&&r.side===side).map(r=>r.seconds);const threshold=limits.length?Math.min(...limits):35;
 if(q.progress[side]>=threshold){q.owner=side;q.lost[1-side]=true;q.captured[side]=Math.max(q.captured[side],q.progress[side]);q.captured[1-side]=0;}}}
 function done(r){if(r.type==='eliminate_all')return units.filter(u=>u.side===r.side).every(u=>u.n<=0);if(r.type==='eliminate_unit')return units.find(u=>u.id===r.target)?.n<=0;
+if(r.type==='strength_at_most'){
+  const initial=s.units.filter(u=>u.side===r.side).reduce((sum,u)=>sum+u.n,0);
+  const remaining=units.filter(u=>u.side===r.side).reduce((sum,u)=>sum+Math.max(0,u.n),0);
+  return initial>0&&remaining<=initial*r.ratio;
+}
 if(r.type==='capture')return state.points[r.target].owner===r.side&&state.points[r.target].captured[r.side]>=r.seconds;
 if(r.type==='protect')return !state.points[r.target].lost[r.side]&&game.time>=r.seconds;
 return game.time>=r.seconds&&units.some(u=>u.side===r.side&&u.n>0);}
@@ -78,6 +84,6 @@ const protectedLost=s.victory.some(r=>r.type==='protect'&&state.points[r.target]
 const combine=(rules,mode)=>mode==='all'?rules.every(done):rules.some(done);
 const win=combine(s.victory,s.victoryMode),lose=protectedLost||combine(s.defeat,s.defeatMode);
 if(win&&lose)return'draw';if(lose)return'lose';if(win)return'win';if(game.time>=s.timeLimit)return s.timeout;return null;}
-function describe(m,r){const target=m.objects.find(o=>o.id===r.target)?.name||r.target||'',side=r.side===0?'我軍':'敵軍';return TYPES[r.type]+'：'+side+(target?'／'+target:'')+(['capture','protect','delay'].includes(r.type)?'／'+r.seconds+' 秒':'');}
+function describe(m,r){if(r.type==='strength_at_most')return (r.side?'敵軍':'我軍')+'剩餘兵力 ≤ 開局 '+Number((r.ratio*100).toFixed(2))+'%';const target=m.objects.find(o=>o.id===r.target)?.name||r.target||'',side=r.side===0?'我軍':'敵軍';return TYPES[r.type]+'：'+side+(target?'／'+target:'')+(['capture','protect','delay'].includes(r.type)?'／'+r.seconds+' 秒':'');}
 const api={TYPES,defaults,validate,world,cell,speed,directPassable,route,evaluate,copy,describe,captureRadius};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SCENARIO=api;
 })(typeof self!=='undefined'?self:this);
