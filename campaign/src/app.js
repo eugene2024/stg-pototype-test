@@ -47,7 +47,7 @@ function renderStage(){
     });
     battle.addEventListener('dispatch-battle-replay-complete',()=>{if(currentEpoch===epoch)continueStory();});
     const fieldOptions={...stage.fieldOptions};
-    for(const key of ['portrait','mapArt'])if(fieldOptions[key])fieldOptions[key]=new URL(fieldOptions[key],location.href).href;
+    for(const key of ['portrait','mapArt','mapSprites','moveHand'])if(fieldOptions[key])fieldOptions[key]=new URL(fieldOptions[key],location.href).href;
     battle.DispatchBattle.start(map,fieldOptions);
     frame.style.visibility='';
     $('#phase').textContent='戰鬥';

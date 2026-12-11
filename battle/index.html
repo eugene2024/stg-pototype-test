@@ -519,6 +519,15 @@ body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command
 body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay) {background-color:#793e33;border-color:#d2ad76}
 body[data-ui-style="bohemian"] :is(#rep-list .rep,#adj-sugg,.card-pt,#mission-status){border-color:#b6925d}
 body[data-ui-style="bohemian"] #adj-pt{background-size:cover;background-position:center 25%}
+/* Text contrast must survive the shared wargame palette and state chips. */
+body[data-ui-style="bohemian"] #rail .chip{background:#493228;color:#fff2d5;border-color:#ad8054}
+body[data-ui-style="bohemian"] #rail .chip.scout{background:#344536;color:#fff2d5}
+body[data-ui-style="bohemian"] #rail .chip.active{background:#713e2f;color:#fff2d5;border-color:#f4c783}
+body[data-ui-style="bohemian"] #rail .chip :is(.cn,.commander,.ci){color:#fff2d5}
+body[data-ui-style="bohemian"] #rail .chip .cm{color:#fff2d5;font-weight:700;font-variant-numeric:tabular-nums}
+body[data-ui-style="bohemian"] #rail .chip:focus-visible{outline:2px solid #ffe0a6;outline-offset:2px}
+body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#39281f;color:#fff2d5;border-color:#b79163}
+body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
 </style>
 <body data-replay="">
 <div id="safe-probe"></div>
@@ -752,8 +761,12 @@ let adjShown = null, histOpen = false;   // the telegram the adjutant is speakin
 const SPEECH_CPS = 10;   // characters per second
 const SPEECH_GAP = 1.8;   // seconds of silence between two telegrams, so each can be taken in
 function speechReset() {speech.wait=0;adjShown=null;histOpen=false;speech.queue=[];speech.cur=null;speech.chars=0;speech.body=null;speech.routine.clear();speech.chatsSinceReport=0;}
+function scenarioTalkEnabled(){return activeScenario&&(campaignFieldOptions.adjutant==='nagakute'||!!campaignFieldOptions.talk?.knowledge?.length);}
 function campTalkAvailable() {
-  return campaignFieldOptions.adjutant==='nagakute'&&!game.paused&&!game.over&&!game.reveal&&
+  const historical=campaignFieldOptions.talk?.knowledge?.length;
+  return scenarioTalkEnabled()&&(!historical||(
+    game.time-(game.lastImportantAt??-1e9)>=18&&!Object.values(game.own[0]).some(u=>u.engaged)
+  ))&&!game.paused&&!game.over&&!game.reveal&&
     $('#start-card').hidden&&$('#sheet').hidden&&!$('#feed').hidden;
 }
 function nextCampTalk() {
@@ -803,7 +816,7 @@ function speechSkip() {   // show everything now (used by tests and by tapping t
 }
 function tickSpeech(elapsed) {
   const e=speech.cur;
-  if(campaignFieldOptions.adjutant==='nagakute'&&game.paused){
+  if(scenarioTalkEnabled()&&game.paused){
     // An event that stopped the clock stays readable. Ordinary talk waits for the player.
     if(e?.important){speechFinishCurrent();speech.wait=SPEECH_GAP;renderFeed();}
     return;
@@ -1027,6 +1040,7 @@ function nextScenarioComment(talk) {
     game.scenarioIntelMentioned=true;
     return '上一次有人在'+whereIs(last)+'望見'+name(last.id)+'。那是回報當時的位置，先想想他們有沒有時間走到別處。';
   }
+  if(talk.knowledge?.length&&turn%5!==1)return drawScenarioLine(talk,'knowledge');
   return drawScenarioLine(talk,'briefing');
 }
 function chatLine() {
@@ -1044,7 +1058,7 @@ function chatLine() {
   return C.pool[(n*5+3)%C.pool.length];
 }
 function maybeChat() {
-  if(!game||game.over||game.reveal||game.time<45||campaignFieldOptions.adjutant==='nagakute')return;
+  if(!game||game.over||game.reveal||game.time<45||scenarioTalkEnabled())return;
   // Routine reports do not silence it; only recent important news or a recent chat does.
   if(game.time-(game.lastImportantAt??-1e9)<20||game.time-(game.lastChatAt??-1e9)<35)return;
   if(Object.values(game.own[0]).some(u=>u.engaged))return;
@@ -3435,7 +3449,12 @@ function drawTableOperator(env){
   else{p=(t-.72)/.28;p=p*p*(3-2*p);x=target.x;y=target.y+(690-target.y)*p;}
   const c=env.ctx;c.save();c.translate(x,y);
   c.shadowColor='#20140955';c.shadowBlur=12;c.shadowOffsetX=7;c.shadowOffsetY=8;
-  if(styleId==='ancient-japan'&&sengokuHand.complete&&sengokuHand.naturalWidth){
+  if(activeScenario?.style==='bohemian'&&bohemianHand?.complete&&bohemianHand.naturalWidth){
+    const [ax,ay]=campaignFieldOptions.moveHandAnchor||[.18,.12];
+    const width=145,height=width*bohemianHand.naturalHeight/bohemianHand.naturalWidth;
+    c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0;
+    c.drawImage(bohemianHand,-ax*width,-ay*height,width,height);
+  }else if(styleId==='ancient-japan'&&sengokuHand.complete&&sengokuHand.naturalWidth){
     c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0;
     // Fingertip is the anchor, so the painted hand still touches the moving counter.
     c.drawImage(sengokuHand,-88,-4,160,240);
@@ -3903,13 +3922,36 @@ const originalSeparate=separateTroops;separateTroops=function(dt){if(!activeScen
 const originalRoadOrder=issueRoadOrder;issueRoadOrder=function(u,goal,task,known){return activeScenario?issue(u,goal,task||'移動'):originalRoadOrder(u,goal,task,known);};
 const originalIssue=issue;issue=function(u,target,task,routeMode){if(!u)return false;if(activeScenario){const known=game.own[u.side][u.id];const direct=u.side===0&&!u.scout&&['移動','固守'].includes(task)&&routeMode==='direct';const reachable=direct?SCENARIO.directPassable(activeScenario,known||u,target):SCENARIO.route(activeScenario,known||u,target);if(!reachable){if(u.side===0)toast(direct?'直線路徑受阻，請改用最佳路徑':'目標在水域或沒有可通行路線');return false;}}return originalIssue(u,target,task,routeMode);};
 // The scenario grid remains authoritative. AI artwork is only a decorative ground layer.
-let bohemianPaper=null;
+let bohemianPaper=null,bohemianSprites=null,bohemianHand=null;
+const BOHEMIAN_TERRAIN_SPRITES={village:0,hill:1,water:2,road:3,forest:4,landmark:5};
+function bohemianSprite(ctx,id,x,y,w,h,angle=0){
+ const img=bohemianSprites;
+ if(!img?.complete||!img.naturalWidth||!Object.hasOwn(BOHEMIAN_TERRAIN_SPRITES,id))return false;
+ const n=BOHEMIAN_TERRAIN_SPRITES[id],sw=img.naturalWidth/3,sh=img.naturalHeight/2;
+ ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(angle);
+ ctx.drawImage(img,(n%3)*sw,Math.floor(n/3)*sh,sw,sh,-w/2,-h/2,w,h);
+ ctx.restore();return true;
+}
 MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
  background({ctx,w,h}){ctx.fillStyle='#dec79b';ctx.fillRect(0,0,w,h);if(bohemianPaper?.complete&&bohemianPaper.naturalWidth)ctx.drawImage(bohemianPaper,0,0,w,h);},
- tile({ctx,rng},id,x,y,s,gx,gy){
+ tile({ctx,rng,near},id,x,y,s,gx,gy){
   const hues={forest:'#63714e',hill:'#947351',water:'#5b817f',village:'#945748',road:'#c3a777'};
   if(!hues[id])return;
   ctx.save();ctx.globalAlpha=id==='water'?.88:id==='road'?.86:.62;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
+  // Clip artwork to its actual terrain cell. The route network and impassable water stay legible below it.
+  ctx.beginPath();ctx.rect(x,y,s,s);ctx.clip();
+  ctx.globalAlpha=id==='water'?.84:.97;
+  let painted=false;
+  if(id==='road'){
+   const h=near(gx,gy,1,0)==='road'||near(gx,gy,-1,0)==='road';
+   const v=near(gx,gy,0,1)==='road'||near(gx,gy,0,-1)==='road';
+   if(h||!v)painted=bohemianSprite(ctx,id,x-s*.26,y-s*.17,s*1.52,s*1.34)||painted;
+   if(v)painted=bohemianSprite(ctx,id,x-s*.26,y-s*.17,s*1.52,s*1.34,Math.PI/2)||painted;
+  }else if((id==='water'||id==='hill'||id==='forest')&&rng(gx,gy,83)<.29&&bohemianSprites?.naturalWidth){
+   // Leave breathing room rather than stamping every cell uniformly.
+   painted=true;
+  }else painted=bohemianSprite(ctx,id,x,y,s,s);
+  if(painted){ctx.restore();return;}
   ctx.globalAlpha=.55;ctx.strokeStyle=id==='water'?'#e0d5ad':'#4f4930';ctx.lineWidth=Math.max(.6,s*.045);
   const offset=(.27+rng(gx,gy,17)*.46)*s;
   ctx.beginPath();
@@ -3920,10 +3962,15 @@ MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
  },
  decor({ctx,w,h,cell}){ctx.strokeStyle='#735339';ctx.lineWidth=Math.max(1,cell*.10);ctx.strokeRect(cell*.17,cell*.17,w-cell*.34,h-cell*.34);}
 });
-function loadBohemianPaper(url){
- bohemianPaper=null;scenarioTerrainCache.map=null;
- if(!url)return;
- const img=new Image();bohemianPaper=img;img.onload=()=>{if(bohemianPaper===img){scenarioTerrainCache.map=null;draw();}};img.src=url;
+function loadScenarioArtwork(options={}){
+ function imageFor(url,stillCurrent){
+  if(!url)return null;
+  const img=new Image();img.onload=()=>{if(stillCurrent(img)){scenarioTerrainCache.map=null;draw();}};img.src=url;return img;
+ }
+ bohemianPaper=imageFor(options.mapArt,img=>bohemianPaper===img);
+ bohemianSprites=imageFor(options.mapSprites,img=>bohemianSprites===img);
+ bohemianHand=imageFor(options.moveHand,img=>bohemianHand===img);
+ scenarioTerrainCache.map=null;
 }
 const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=activeScenario.style==='bohemian'?{frame:'#493227',outside:'#b29870'}:styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=m.style==='bohemian'?'bohemian':styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
 if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
@@ -3966,7 +4013,7 @@ if(uiStyle)document.body.dataset.uiStyle=uiStyle;else delete document.body.datas
 for(const side of [0,1])Object.assign(bases[side],SCENARIO.world(m,m.objects.find(o=>o.type==='base'+side)));
 for(const key of Object.keys(places))delete places[key];for(const o of m.objects){const key=o.type==='base0'?'camp':o.type==='base1'?'enemy-camp':'point:'+o.id;places[key]={...SCENARIO.world(m,o),label:o.name};}
 roadPaths.splice(0);$('#start-card').hidden=true;setStyle(uiStyle==='bohemian'?'wargame':(uiStyle||['ancient-japan','ukiyo-e'].includes(m.style))?'ancient-japan':'wargame',false);init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
-function restoreDefaultScenario(){activeScenario=null;campaignFieldOptions={};loadBohemianPaper(null);delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
+function restoreDefaultScenario(){activeScenario=null;campaignFieldOptions={};loadScenarioArtwork();delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
 function chooseScenario(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{if(!input.files[0])return;try{applyScenario(JSON.parse(await input.files[0].text()));closeSheet(false);}catch(e){const message='戰場匯入失敗：'+e.message;$('#scenario-error').textContent=message;$('#start-scenario-error').textContent=message;toast(message);}};input.click();}
 $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=chooseScenario;$('#reset-scenario').onclick=restoreDefaultScenario;
 
@@ -3974,7 +4021,7 @@ $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=cho
 window.DispatchBattle = {
   start(map, options={}) {
     campaignFieldOptions=options;
-    loadBohemianPaper(options.mapArt);
+    loadScenarioArtwork(options);
     document.body.dataset.campaign = '';
     closeSheet(false);
     if(options.adjutant)setAdjutant(options.adjutant,false);

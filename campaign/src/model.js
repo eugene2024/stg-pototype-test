@@ -16,15 +16,20 @@ function validate(c){
    if(!Object.hasOwn(c.battlefields,s.battlefield))add(id+' 找不到戰場');
    for(const r of ['win','lose','draw'])link(s.onResult?.[r],id+'.'+r);
    const field=s.fieldOptions;
+   const assetPath=value=>typeof value==='string'&&/^scenarios\/[a-z0-9/-]+\.webp$/i.test(value);
    const lines=value=>Array.isArray(value)&&value.length>0&&value.every(line=>typeof line==='string'&&line.trim());
    if(field!==undefined&&(!plain(field)||
       (field.uiStyle!==undefined&&!['ancient-japan','ukiyo-e','bohemian'].includes(field.uiStyle))||
       (field.speed!==undefined&&![1,3,6,12,24].includes(field.speed))||
       (field.initialEnemyIntel!==undefined&&typeof field.initialEnemyIntel!=='boolean')||
       (field.showObjective!==undefined&&typeof field.showObjective!=='boolean')||
-      (field.talk!==undefined&&(!plain(field.talk)||!lines(field.talk.briefing)||!lines(field.talk.asides)))||
+      (field.talk!==undefined&&(!plain(field.talk)||!lines(field.talk.briefing)||!lines(field.talk.asides)||
+        (field.talk.knowledge!==undefined&&!lines(field.talk.knowledge))||
+        (field.talk.personality!==undefined&&(typeof field.talk.personality!=='string'||!field.talk.personality.trim()))))||
       (field.adjutantName!==undefined&&(typeof field.adjutantName!=='string'||field.adjutantName.length>48||!field.adjutantName.endsWith(' (夏凜)')))||
       (field.mapArt!==undefined&&(typeof field.mapArt!=='string'||!/^scenarios\/[a-z0-9/-]+\.webp$/i.test(field.mapArt)))||
+      (['mapSprites','moveHand'].some(key=>field[key]!==undefined&&!assetPath(field[key])))||
+      (field.moveHandAnchor!==undefined&&(!Array.isArray(field.moveHandAnchor)||field.moveHandAnchor.length!==2||field.moveHandAnchor.some(x=>!Number.isFinite(x)||x<0||x>1)))||
       (field.adjutant!==undefined&&!['female','male','nagakute'].includes(field.adjutant))||
       (field.portrait!==undefined&&(typeof field.portrait!=='string'||!(/^scenarios\/[a-z0-9/-]+\.webp$/i.test(field.portrait)||field.portrait==='../shared/assets/sengoku-adjutant.webp')))))
      add(id+' 的戰場顯示設定無效');
