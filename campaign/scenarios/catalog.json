@@ -18,5 +18,13 @@
     "battlefields": {
       "hachimanbara": "scenarios/kawanakajima/battlefield.json"
     }
+  },
+  {
+    "id": "sudomer-1420",
+    "title": "蘇多梅日之戰",
+    "subtitle": "1420 · 雙塘間的信",
+    "summary": "在南波希米亞兩座魚塘間等候軍報，守住堤道，護住車隊集合地。",
+    "config": "scenarios/sudomer-1420/campaign.json",
+    "battlefields": {}
   }
 ]
