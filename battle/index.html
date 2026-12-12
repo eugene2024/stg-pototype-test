@@ -226,7 +226,7 @@ body[data-style=wargame] #rotate{background:#23281d;font-family:inherit}
 .card-foot{font-size:11px;color:#6b6652}
 #cmdbar{position:absolute;left:8px;top:260px;width:300px;height:76px;z-index:3;padding:5px 8px;display:flex;flex-direction:column;gap:4px;border-radius:2px;overflow:hidden}
 #cmdbar .cap,.route-cap{font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cmdbar .row{display:flex;gap:6px}
+#cmdbar .row{display:flex;gap:6px}body:not([data-desktop="1"]) #cmdbar .row:has([data-task="蹲點"]){gap:4px}body:not([data-desktop="1"]) #cmdbar .row:has([data-task="蹲點"]) button{padding-inline:5px}
 .route-cap{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .route-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .route-cap .route-toggle{min-width:max-content;min-height:24px;padding:1px 6px;font-size:11px}
@@ -539,7 +539,7 @@ body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
 
 <div id="clock"><button id="pause-pill" type="button"></button><button id="advance" class="primary" type="button"></button><button id="await" type="button" aria-label="等候下一封軍報">⏭ 等報</button><button id="mapmode" type="button">⤢ 大地圖</button><div id="hint" role="status"><span id="hint-text"></span><button id="reform" type="button" hidden>♻ 整隊（保留80%）</button><button id="end-chip" type="button" hidden>⚑ 戰事結束・開啟結果</button></div></div>
 
-<div id="desktop-tools"><button id="board-layout" type="button" aria-pressed="false">地圖下方對話</button><small id="desktop-shortcuts">1–7 選隊 · Enter 排入 · Space 推進／暫停 · Esc 取消</small></div><div id="desktop-help">1–7 選部隊 · Enter 排入前往／探查 · Space 繼續／暫停 · Esc 取消 · 右鍵取消草案</div>
+<div id="desktop-tools"><button id="board-layout" type="button" aria-pressed="false">地圖下方對話</button><small id="desktop-shortcuts">1–7 選隊 · Enter 排入 · Space 推進／暫停 · Esc 取消</small></div><div id="desktop-help">1–7 選部隊 · Enter 排入前往／循環偵查 · Space 繼續／暫停 · Esc 取消 · 右鍵取消草案</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="gear" type="button" aria-label="設定">⚙</button>
 <div id="rail" role="group" aria-label="選擇部隊或探子"></div>
@@ -697,6 +697,8 @@ function toast(text) {
 // Draft -> sealed order. Tapping the map only fills the draft; the bubble button seals it.
 function setDraft(target) {game.draft=target?{x:target.x,y:target.y,label:target.label||describePoint(target).label}:null;refresh();draw();}
 // Orders are drafted into a plan. Paused: sealed when time resumes. Running: sealed at once.
+const SCOUT_ORDERS=[['↻ 循環偵查','循環偵查'],['① 單次偵查','觀察'],['⌖ 蹲點','蹲點']];
+const DEFAULT_SCOUT_ORDER=SCOUT_ORDERS[0][1];
 function sendDraft(task='移動') {
   if(!game.draft||game.over||game.reveal)return false;
   const known=game.own[0][selected];
@@ -705,7 +707,7 @@ function sendDraft(task='移動') {
   if(routeMode==='direct'&&activeScenario&&known&&!SCENARIO.directPassable(activeScenario,known,game.draft)){
     toast('直線路徑受阻，請改用最佳路徑或另選目的地');return false;
   }
-  plans[selected]={target:{x:game.draft.x,y:game.draft.y},label:game.draft.label,task:selected.startsWith('ps')?'觀察':task,routeMode};
+  plans[selected]={target:{x:game.draft.x,y:game.draft.y},label:game.draft.label,task:selected.startsWith('ps')?(SCOUT_ORDERS.some(([,id])=>id===task)?task:DEFAULT_SCOUT_ORDER):task,routeMode};
   game.draft=null;
   if(game.paused)toast('已排入計畫：'+short(selected)+' → '+plans[selected].label+'（按「▶ 繼續」封發）');else commitPlans();
   if(preciseFlow){preciseFlow=false;setMapMode('mini');}
@@ -935,7 +937,7 @@ function renderSugg() {
 function speechFor(own,acceptedOwn,previous,arrival,accepted,contacts,urgent,routingEvents=new Set()) {
   const A=adj();
   let speaker=A.name,role='adj',glyph=A.glyph,portrait=A.id,title='前線例行回報',kw='';
-  const nothingFound0=!!acceptedOwn&&!!own&&own.scout&&own.task==='已返營'&&!contacts.length&&!accepted.length;
+  const nothingFound0=!!acceptedOwn&&!!own&&own.scout&&own.task==='已返營'&&!own.scoutSighted&&!contacts.length&&!accepted.length;
   let compactFollowup=false;
   const lines=[],rep=[],loc=own?whereIs(own):'';
   const say=(kind,v)=>{
@@ -960,7 +962,8 @@ function speechFor(own,acceptedOwn,previous,arrival,accepted,contacts,urgent,rou
     }else if(own.scout){
       title='探子帶報返營';
       if(own.task==='已返營'){
-        if(!contacts.length){lines.push(whereIs(own.arrival?own.arrival.target:own)+'：沒有看到敵軍。');rep.push(s+' 返營：'+whereIs(own.arrival?own.arrival.target:own)+'未見敵軍');}
+        if(!contacts.length&&!own.scoutSighted){lines.push(whereIs(own.arrival?own.arrival.target:own)+'：沒有看到敵軍。');rep.push(s+' 返營：'+whereIs(own.arrival?own.arrival.target:own)+'未見敵軍');}
+        else if(!contacts.length&&own.scoutSighted){lines.push('已返營。看見敵情，與上次回報相同。');rep.push(s+' 返營：敵情無新變化');}
         else if(!own.arrival){lines.push('途中遇敵折返，尚未抵達目標。');rep.push(s+' 途中遇敵折返');}
       }else{lines.push(s+'在'+loc+'，狀態：'+own.task+'。');rep.push(s+' '+loc+'：'+own.task);}
     }else if(arrival){
@@ -1089,6 +1092,14 @@ function scoutStatus(id){
   if(game.own[0][id]?.n<=0)return{icon:'✖',label:'最後回報：已無兵力',state:'inactive'};
   const latest=game.dispatches.filter(d=>d.unitId===id).at(-1);
   if(latest?.status==='無法執行')return{icon:'⚠',label:'上次指令未能執行',state:'failed'};
+  const phase=scoutLoop(id)?.phase;
+  if(phase==='returned')return{icon:'↩',marker:'↩ 返營待發',label:'循環偵查：已返營回報，準備再出發',state:'repeat'};
+  if(phase==='redeparted')return{icon:'↻',marker:'↻ 再出發',label:'循環偵查：已再次出發',state:'repeat'};
+  if(phase)return{icon:'↻',marker:'↻ 循環',label:'循環偵查：指定同一地點往返',state:'repeat'};
+  if(latest?.task==='蹲點'&&!latest.confirmedAt&&!['已取代','已返報・未抵達'].includes(latest.status))
+    return{icon:'⌖',marker:'⌖ 蹲點',label:'已封發蹲點命令，等候返營回報',state:'pending'};
+  if(latest?.task==='觀察'&&!latest.confirmedAt&&!['已取代','已返報・未抵達'].includes(latest.status))
+    return{icon:'①',marker:'① 單次',label:'已封發單次偵查，等候返營回報',state:'pending'};
   if(latest&&!latest.confirmedAt&&!['已取代','已返報・未抵達'].includes(latest.status))return{icon:'⌛',label:'已封發，等待回報',state:'pending'};
   return{icon:'🏕',label:'本陣待命',state:'ready'};
 }
@@ -1121,7 +1132,7 @@ function updateDispatches(own){
 
 function unit(id,side,x,y,n,scout=false) {
   return {id,side,x,y,n,initialN:n,scout,target:null,task:'待命',reportAt:0,
-    seen:new Set(),returning:false,payload:null,orderSeq:0,observationTarget:null,
+    seen:new Set(),returning:false,payload:null,orderSeq:0,observationTarget:null,scoutRepeat:null,scoutTrips:0,scoutWatch:false,
     engaged:false,routing:false,escaped:false,morale:100,stance:'移動',attackId:null,resumeOrder:null,waypoints:[],planGoal:null,withdrawing:false,avoidCombat:false,withdrawUntil:0,activeOrderSeq:0,returnSeq:0,arrival:null,receipt:null,pendingScoutOrder:null,battleResume:null};
 }
 function fresh() {
@@ -1134,7 +1145,7 @@ function fresh() {
       ...[0,1].flatMap(s=>[0,1,2].map(i=>unit((s?'es':'ps')+i,s,bases[s].x,bases[s].y+i*24,1,true)))]};
 }
 function snapshot(u) {
-  return {id:u.id,x:u.x,y:u.y,n:u.n,scout:u.scout,task:u.task,at:game.time,
+  return {id:u.id,x:u.x,y:u.y,n:u.n,scout:u.scout,task:u.task,at:game.time,scoutTrips:u.scoutTrips,scoutSighted:u.scout&&u.task==='已返營'&&!!u.payload?.length,
     receipt:u.receipt?{...u.receipt}:null,arrival:u.arrival?{seq:u.arrival.seq,at:u.arrival.at,target:{...u.arrival.target}}:null,engaged:u.engaged,withdrawing:u.withdrawing,routing:u.routing,escaped:u.escaped,morale:u.morale};
 }
 
@@ -1161,7 +1172,7 @@ function name(id) {
 // Compact, immutable frames of the real battlefield, independent of received intel.
 // Fixed 0.1-second simulation ticks bound a 45-minute recording to ~27,001 frames.
 const REPLAY_STRIDE = 9;
-const REPLAY_TASKS = ['待命','移動','固守','觀察','返陣回報','混戰','潰逃','已撤離','接敵攻擊','脫離戰鬥','撤離移動','已抵達','已返營','待整隊','已整隊','全滅'];
+const REPLAY_TASKS = ['待命','移動','固守','觀察','返陣回報','混戰','潰逃','已撤離','接敵攻擊','脫離戰鬥','撤離移動','已抵達','已返營','待整隊','已整隊','全滅','蹲點'];
 function recordHistory() {
   const history = game.history;
   const previous = history[history.length-1];
@@ -1226,16 +1237,26 @@ function advanceReplay(elapsed) {
   updateReplayUI();
 }
 
+// This is the player's own standing order, not live scout intelligence.
+function scoutLoop(id){return game.units.find(u=>u.id===id)?.scoutRepeat;}
+function stopScoutLoop(id){
+  const u=game.units.find(u=>u.id===id&&u.side===0&&u.scout);
+  if(!u||!u.scoutRepeat||game.over||game.reveal)return;
+  u.scoutRepeat=null;
+  game.orders=game.orders.filter(o=>o.id!==id||!o.autoScout);
+  toast('已停止循環；本趟偵查仍會回報');refresh();draw();
+}
 // Single-destination orders: a replacement cancels that unit's undelivered order.
 function issue(u,target,task,routeMode='best'){
-  if(game.over||!u||u.scout&&task!=='觀察')return false;
+  if(game.over||!u||(u.scout?task!=='觀察'&&(u.side!==0||!SCOUT_ORDERS.some(([,id])=>id===task)):task==='循環偵查'||task==='蹲點'))return false;
   const known=game.own[u.side][u.id];
   if(known&&(known.routing||known.escaped||known.n<=0)){
     log(name(u.id)+' 最後回報已無法接受指揮，請改派其他部隊。',{toast:short(u.id)+' 已無法接受指揮，請改派其他部隊。'});return false;
   }
   const delay=dist(bases[u.side],u)/5+4;
   game.orders=game.orders.filter(o=>o.id!==u.id);
-  const seq=++u.orderSeq;game.orders.push({id:u.id,target:{...target},task,routeMode,due:game.time+delay,seq});
+  if(u.scout)u.scoutRepeat=task===DEFAULT_SCOUT_ORDER?{target:{...target},phase:'first'}:null;
+  const seq=++u.orderSeq;game.orders.push({id:u.id,target:{...target},task:u.scout?'觀察':task,scoutWatch:task==='蹲點',routeMode,due:game.time+delay,seq});
   if(u.side===0){
     for(const d of game.dispatches.filter(d=>d.unitId===u.id&&!d.confirmedAt&&!['無法執行','已返報・未抵達'].includes(d.status)))d.status='已取代';
     const dispatch={number:game.nextDispatch++,unitId:u.id,seq,target:{...target},task,routeMode,sentAt:game.time,status:'未確認・等待接令或抵達軍報',confirmedAt:null};game.dispatches.push(dispatch);
@@ -1285,12 +1306,19 @@ function togglePause() {
   game.paused=!game.paused;game.pauseReason='';simulationRemainder=0;refresh();
 }
 
+function startScoutOrder(u,o){
+  u.gridGoal=null;u.activeOrderSeq=o.seq;u.receipt={seq:o.seq,ok:true};
+  u.scoutWatch=!!o.scoutWatch;u.observationTarget={...o.target};u.arrival=null;
+  u.target={...o.target};u.task='觀察';u.seen.clear();
+  // A repeat leaves from HQ; the marker never exposes the scout's position in the field.
+  if(o.autoScout&&u.scoutRepeat)u.scoutRepeat.phase='redeparted';
+}
 function applyOrders(){
   const arrived=game.orders.filter(o=>o.due<=game.time);game.orders=game.orders.filter(o=>o.due>game.time);
   for(const o of arrived){const u=game.units.find(u=>u.id===o.id);if(!u||o.seq!==u.orderSeq)continue;
     const invalid=u.n<=0||u.routing||u.escaped||u.withdrawing||(u.engaged&&o.task!=='脫離戰鬥');
     if(invalid){u.receipt={seq:o.seq,ok:false,reason:u.engaged?'部隊正在混戰，未能轉向':'部隊目前無法執行'};sendReport(u,[]);continue;}
-    if(u.scout&&u.returning){u.pendingScoutOrder={seq:o.seq,target:{...o.target}};continue;}
+    if(u.scout){if(u.returning)u.pendingScoutOrder=o;else startScoutOrder(u,o);continue;}
     const playerMovement=u.side===0&&!u.scout&&['移動','固守'].includes(o.task);
     const direct=playerMovement&&o.routeMode==='direct';
     if(direct&&activeScenario&&!SCENARIO.directPassable(activeScenario,u,o.target)){
@@ -1300,8 +1328,7 @@ function applyOrders(){
     u.gridGoal=null;
     u.receipt={seq:o.seq,ok:true};u.activeOrderSeq=o.seq;u.battleResume=null;
     if(o.task==='脫離戰鬥'&&!u.scout){u.planGoal={...o.target};u.arrival=null;beginWithdrawal(u,o.target);continue;}
-    if(u.scout){u.observationTarget={...o.target};if(!u.returning){u.arrival=null;u.target={...o.target};u.task='觀察';u.seen.clear();}}
-    else{u.arrival=null;u.attackId=null;u.resumeOrder=null;u.waypoints=playerMovement&&!activeScenario&&!direct?roadRoute(u,o.target):(o.waypoints||[]).map(p=>({...p}));u.planGoal={...o.target};u.avoidCombat=false;u.target=u.waypoints.length?u.waypoints.shift():{...o.target};u.task=o.task;u.stance=o.task;sendReport(u,[]);}
+    {u.arrival=null;u.attackId=null;u.resumeOrder=null;u.waypoints=playerMovement&&!activeScenario&&!direct?roadRoute(u,o.target):(o.waypoints||[]).map(p=>({...p}));u.planGoal={...o.target};u.avoidCombat=false;u.target=u.waypoints.length?u.waypoints.shift():{...o.target};u.task=o.task;u.stance=o.task;sendReport(u,[]);}
   }
 }
 function activeTroops() {
@@ -1366,7 +1393,7 @@ function destroyUnit(u){
   if(u.task==='全滅')return;
   u.n=0;u.morale=0;u.task='全滅';u.engaged=false;u.routing=false;u.withdrawing=false;u.escaped=true;
   u.target=null;u.planGoal=null;u.waypoints=[];u.battleResume=null;u.resumeOrder=null;u.attackId=null;
-  u.arrival=null;u.pendingScoutOrder=null;u.observationTarget=null;u.returning=false;u.payload=null;
+  u.arrival=null;u.pendingScoutOrder=null;u.observationTarget=null;u.returning=false;u.payload=null;u.scoutRepeat=null;
   game.orders=game.orders.filter(o=>o.id!==u.id);
   sendReport(u,[]); // Confirmation travels to HQ; do not expose the loss immediately.
   for(const witness of game.units.filter(v=>v.side!==u.side&&!v.scout&&v.n>0&&!v.escaped&&dist(v,u)<=32))sendReport(witness,[u]);
@@ -1434,18 +1461,31 @@ function moveUnit(u,dt){
   if(u.routing){u.routing=false;u.escaped=true;u.engaged=false;u.waypoints=[];u.planGoal=null;u.task='待整隊';deliver(u.side,snapshot(u),[]);return;}
   if(u.scout){
     if(u.returning){
-      const payload=u.payload||[];u.task='已返營';deliver(u.side,snapshot(u),payload);u.returning=false;u.payload=null;
       const next=u.pendingScoutOrder;u.pendingScoutOrder=null;
-      if(next){u.activeOrderSeq=next.seq;u.receipt={seq:next.seq,ok:true};u.observationTarget={...next.target};u.arrival=null;u.target={...next.target};u.task='觀察';u.seen.clear();}
-    }else{u.arrival={seq:u.activeOrderSeq,target,at:game.time};u.payload=visibleEnemies(u).map(snapshot);u.returnSeq=u.activeOrderSeq;u.returning=true;u.observationTarget=null;u.target={...bases[u.side]};u.task='返陣回報';}
+      if(u.scoutRepeat&&u.orderSeq===u.activeOrderSeq){
+        u.scoutRepeat.phase='returned';
+        game.orders.push({id:u.id,target:{...u.scoutRepeat.target},task:'觀察',routeMode:'best',due:game.time+4,seq:u.orderSeq,autoScout:true});
+      }
+      u.task='已返營';u.scoutTrips++;deliver(u.side,snapshot(u),u.payload||[]);
+      u.returning=false;u.payload=null;u.scoutWatch=false;
+      if(next?.seq===u.orderSeq)startScoutOrder(u,next);
+    }else{
+      u.arrival={seq:u.activeOrderSeq,target,at:game.time};
+      if(u.scoutWatch){u.observationTarget=null;u.task='蹲點';}
+      else returnScout(u,visibleEnemies(u));
+    }
     return;
   }
   if(u.planGoal&&dist(u,u.planGoal)<.01){u.arrival={seq:u.activeOrderSeq,target:{...u.planGoal},at:game.time};u.task='已抵達';sendReport(u,visibleEnemies(u));}
 }
+function returnScout(u,contacts){
+  u.payload=contacts.map(snapshot);u.returnSeq=u.activeOrderSeq;u.returning=true;
+  u.observationTarget=null;u.target={...bases[u.side]};u.task='返陣回報';
+}
 function observe(u){
   if(u.n<=0||u.escaped)return;
   const contacts=visibleEnemies(u);
-  if(u.scout){if(!u.returning&&u.task==='觀察'&&contacts.length){u.payload=contacts.map(snapshot);u.returnSeq=u.activeOrderSeq;u.returning=true;u.target={...bases[u.side]};u.task='返陣回報';u.observationTarget=null;}}
+  if(u.scout){if(!u.returning&&contacts.length&&(u.task==='蹲點'||u.task==='觀察'&&!u.scoutWatch))returnScout(u,contacts);}
   else if(game.time-u.reportAt>=90)sendReport(u,contacts);
 }
 // Friendly troops keep their distance (a sprite is ~40 units wide). Overlap is pushed apart a
@@ -1708,7 +1748,7 @@ function deliver(side,own,contacts) {
   if(silenced.length){accepted=accepted.filter(c=>!silenced.includes(c));contacts=contacts.filter(c=>!silenced.includes(c));}
   if(!acceptedOwn&&!accepted.length)return;
   // A courier's unchanged timestamp/strength snapshot is not a new spoken event.
-  const changedOwn=acceptedOwn&&(!previous||own.task!==previous.task||own.routing!==previous.routing||own.engaged!==previous.engaged||own.escaped!==previous.escaped||own.receipt?.seq!==previous.receipt?.seq||own.arrival?.seq!==previous.arrival?.seq||dist(own,previous)>=50||Math.abs(own.n-previous.n)>=Math.max(20,previous.n*.2));
+  const changedOwn=acceptedOwn&&(!previous||own.task!==previous.task||own.routing!==previous.routing||own.engaged!==previous.engaged||own.escaped!==previous.escaped||own.receipt?.seq!==previous.receipt?.seq||own.arrival?.seq!==previous.arrival?.seq||own.scoutTrips!==previous.scoutTrips||dist(own,previous)>=50||Math.abs(own.n-previous.n)>=Math.max(20,previous.n*.2));
   if(!changedOwn&&!accepted.length)return;
   const routingEvents=new Set(accepted.filter(c=>c.routing&&!game.contactNotices[c.id]?.routing).map(c=>c.id));
   let urgent=false,arrival=false,shouldPause=false;
@@ -3150,14 +3190,14 @@ function refresh() {
   for(const b of rail.children){
     const id=b.dataset.unit,u=game.own[0][id],isScout=id.startsWith('ps'),active=id===selected;
     let st=isScout?scoutStatus(id):troopStatus(id);
-    if(plans[id])st={icon:'✎',label:'已擬定計畫，按「推進」封發',state:'planned'};
+    if(plans[id])st={icon:'✎',label:'已擬定計畫，按「推進」封發',state:'planned',marker:isScout?{循環偵查:'↻ 循環',觀察:'① 單次',蹲點:'⌖ 蹲點'}[plans[id].task]:null};
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.dataset.state=st.state;
     const label=isScout?'探'+(Number(id.slice(2))+1):id.slice(1)+'隊';
     const commander=activeScenario&&!isScout?activeScenario.scenario.units.find(unit=>unit.id===id)?.name:null;
     setTxt(b.children[0].children[0],label);
     setTxt(b.children[0].children[1],commander?' '+commander:'');
     const ic=theme().icon(st),bg=ic.img?'url('+ic.img+')':'';setTxt(b.children[1],ic.text||'');if(b.children[1].dataset.bg!==bg){b.children[1].dataset.bg=bg;b.children[1].style.backgroundImage=bg;}b.children[1].classList.toggle('px',!!ic.img);
-    setTxt(b.children[2],isScout?'斥候':u&&u.n>0?(theme().strengthText?theme().strengthText(u,strengthKnown(u)):(strengthKnown(u)?Math.ceil(u.n)+'人':'？')):'—');
+    setTxt(b.children[2],isScout?(st.marker||'斥候'):u&&u.n>0?(theme().strengthText?theme().strengthText(u,strengthKnown(u)):(strengthKnown(u)?Math.ceil(u.n)+'人':'？')):'—');
     b.title=st.label;b.setAttribute('aria-label',name(id)+'，'+st.label);
   }
   refreshPill();
@@ -3226,20 +3266,21 @@ function renderCmdbar() {
   if((mapMode!=='mini'&&!dialogueBoard())||game.over||game.reveal){bar.hidden=true;return;}
   bar.hidden=false;
   const scout=selected.startsWith('ps'),d=game.draft,plan=plans[selected],known=game.own[0][selected],reform=!scout&&known?.task==='待整隊';
-  const key=[dialogueBoard(),selected,d?d.label+(d.routeMode||''):'-',plan?plan.label+plan.task+plan.routeMode:'-',reform,game.paused].join('|');
+  const key=[dialogueBoard(),selected,d?d.label+(d.routeMode||''):'-',plan?plan.label+plan.task+plan.routeMode:'-',reform,game.paused,scout&&!!scoutLoop(selected)].join('|');
   if(bar.dataset.key===key)return;
   bar.dataset.key=key;bar.replaceChildren();
   const cap=document.createElement('div'),row=document.createElement('div');cap.className='cap';row.className='row';
   const add=(text,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=text;if(cls)b.className=cls;b.onclick=fn;row.append(b);return b;};
   if(d){
     renderRouteCaption(cap,short(selected)+' → '+d.label,!scout&&(!isDesktop()||dialogueBoard()));
-    if(scout)add('👁 派去探查',()=>sendDraft('觀察'),'primary');
+    if(scout){for(const [label,task] of SCOUT_ORDERS)add(label,()=>sendDraft(task),task===DEFAULT_SCOUT_ORDER?'primary':'').dataset.task=task;}
     else{add('➜ 前往',()=>sendDraft('移動'),'primary').dataset.task='移動';add('🛡 固守',()=>sendDraft('固守')).dataset.task='固守';add('↩ 脫戰',()=>sendDraft('脫離戰鬥')).dataset.task='脫離戰鬥';}
     add('🎯 精確',startPrecise).id='precise';add('✕',()=>setDraft(null),'x');
   }else{
     cap.textContent=plan?'計畫：'+short(selected)+' → '+plan.label+'（'+plan.task+(plan.routeMode==='direct'?'・直線':'')+'）':short(selected)+'：點右上小圖選目的地（自動靠近地標＋方位）';
     if(reform)add('♻ 整隊',()=>reformUnit(selected),'primary');
     if(plan)add('撤銷計畫',()=>{delete plans[selected];refresh();draw();});
+    if(scout&&scoutLoop(selected))add('停止循環',()=>stopScoutLoop(selected));
     add('🎯 精確位置',startPrecise).id='precise';
   }
   bar.append(cap);bar.append(row);
@@ -3254,7 +3295,7 @@ function renderBubble() {
   if(b.dataset.kind!==kind||!b.children.length){
     b.dataset.kind=kind;b.replaceChildren();
     const cap=document.createElement('div'),row=document.createElement('div');cap.className='cap';row.className='row';
-    const defs=scout?[['👁 派去探查','觀察',true]]:[['➜ 前往','移動',true],['🛡 固守','固守'],['↩ 脫戰','脫離戰鬥']];
+    const defs=scout?SCOUT_ORDERS.map(([label,task])=>[label,task,task===DEFAULT_SCOUT_ORDER]):[['➜ 前往','移動',true],['🛡 固守','固守'],['↩ 脫戰','脫離戰鬥']];
     for(const [text,task,primary] of defs){
       const x=document.createElement('button');x.type='button';x.textContent=text;x.dataset.task=task;x.className=primary?'primary':'';
       if(task==='脫離戰鬥')x.title='脫戰需要傳令；若屆時仍在混戰，會損失約15%兵力';
@@ -3815,14 +3856,15 @@ renderBubble=function(){
   const target=draft||(game.paused&&pending?pending.target:null);
   if(!target||game.over||game.reveal||!$('#start-card').hidden||!$('#sheet').hidden){bubble.hidden=true;return;}
   const scout=selected.startsWith('ps');
-  const key=JSON.stringify([selected,draft,pending,game.paused,mapMode]);
+  const key=JSON.stringify([selected,draft,pending,game.paused,mapMode,scout&&!!scoutLoop(selected)]);
   if(bubble.dataset.desktopKey!==key){
     bubble.dataset.desktopKey=key;bubble.dataset.kind='desktop';bubble.replaceChildren();
     const cap=document.createElement('div'),row=document.createElement('div');cap.className='cap';row.className='row';
     renderRouteCaption(cap,draft?short(selected)+' → '+draft.label:'計畫已擬：'+short(selected)+' → '+pending.label+(pending.routeMode==='direct'?'（直線）':''),!!draft&&!scout);
     const add=(label,fn,primary,task)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';if(task)b.dataset.task=task;b.onclick=e=>{e.stopPropagation();fn();};row.append(b);};
     if(draft){
-      for(const [label,task] of scout?[['👁 排入探查','觀察']]:[['➜ 排入前往','移動'],['🛡 固守','固守'],['↩ 脫戰','脫離戰鬥']])add(label,()=>sendDraft(task),task===(scout?'觀察':'移動'),task);
+      for(const [label,task] of scout?SCOUT_ORDERS:[['➜ 排入前往','移動'],['🛡 固守','固守'],['↩ 脫戰','脫離戰鬥']])add(label,()=>sendDraft(task),task===(scout?DEFAULT_SCOUT_ORDER:'移動'),task);
+      if(scout&&scoutLoop(selected))add('停止循環',()=>{stopScoutLoop(selected);setDraft(null);});
       add('✕ 取消',()=>setDraft(null));
     }else{
       add('▶ 封發並繼續',togglePlay,true);
@@ -3850,7 +3892,7 @@ refresh=function(){
   if(isDesktop()){
     const cap=$('#cmdbar .cap');
     if(cap&&!game.draft&&!plans[selected])cap.textContent=short(selected)+(dialogueBoard()?'：點地圖選目的地。':'：點右側地圖選目的地；也可使用精確模式。');
-    $('#cmdbar').title='1–7 選隊伍；Enter 排入前往／探查；Space 繼續／暫停；Esc 取消。';
+    $('#cmdbar').title='1–7 選隊伍；Enter 排入前往／循環偵查；Space 繼續／暫停；Esc 取消。';
   }
 };
 canvas.addEventListener('contextmenu',e=>{
@@ -3875,7 +3917,7 @@ if(typeof addEventListener==='function')addEventListener('keydown',e=>{
   // Space/Enter on a focused button retain native activation (no double action).
   if(tag==='BUTTON')return;
   if(e.code==='Space'){e.preventDefault();togglePlay();}
-  else if(e.key==='Enter'&&game.draft){e.preventDefault();if(sendDraft(selected.startsWith('ps')?'觀察':'移動')&&e.shiftKey&&game.paused)togglePlay();}
+  else if(e.key==='Enter'&&game.draft){e.preventDefault();if(sendDraft(selected.startsWith('ps')?DEFAULT_SCOUT_ORDER:'移動')&&e.shiftKey&&game.paused)togglePlay();}
 });
 
 try{const reaction=localStorage.getItem('dispatch-i6-reaction');if(reaction!==null&&Number.isInteger(Number(reaction))&&Number(reaction)>=0&&Number(reaction)<=10)pendingEnemyReaction=Number(reaction);}catch(e){}
