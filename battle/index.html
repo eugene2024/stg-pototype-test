@@ -1137,7 +1137,7 @@ function unit(id,side,x,y,n,scout=false) {
 }
 function fresh() {
   return {time:0,paused:true,speed:6,over:false,reveal:false,capture:[0,0],next:10,
-    draft:null,dispatches:[],nextDispatch:1,lastReportAt:0,reportVersion:0,briefings:[],pauseReason:'',contactNotices:{},encounterAlerts:[],
+    draft:null,dispatches:[],scoutRedispatches:{},nextDispatch:1,lastReportAt:0,reportVersion:0,briefings:[],pauseReason:'',contactNotices:{},encounterAlerts:[],
     history:[],events:[],playback:{time:0,playing:false,speed:8},
     orders:[],reports:[],intel:[{},{}],own:[{},{}],aiNext:0,enemyAI:{},enemyReaction:pendingEnemyReaction,selectedScout:'ps0',engageNoticeAt:{},startN:{},enemyChoice:pendingEnemyProfile,enemyProfile:resolveEnemyProfile(pendingEnemyProfile),
     units:[...Array.from({length:pendingUnitCount},(_,i)=>unit('p'+(i+1),0,100,310+(i-(pendingUnitCount-1)/2)*60,Math.floor(1000/pendingUnitCount)+(i===pendingUnitCount-1?1000%pendingUnitCount:0))),
@@ -1310,8 +1310,12 @@ function startScoutOrder(u,o){
   u.gridGoal=null;u.activeOrderSeq=o.seq;u.receipt={seq:o.seq,ok:true};
   u.scoutWatch=!!o.scoutWatch;u.observationTarget={...o.target};u.arrival=null;
   u.target={...o.target};u.task='觀察';u.seen.clear();
-  // A repeat leaves from HQ; the marker never exposes the scout's position in the field.
-  if(o.autoScout&&u.scoutRepeat)u.scoutRepeat.phase='redeparted';
+  // HQ can see a repeat leave camp, but does not know where the scout is in the field.
+  if(o.autoScout&&u.scoutRepeat){
+    u.scoutRepeat.phase='redeparted';
+    if(u.side===0)game.scoutRedispatches[u.id]={unitId:u.id,target:{...o.target},
+      trips:game.own[0][u.id].scoutTrips,startedAt:performance.now()};
+  }
 }
 function applyOrders(){
   const arrived=game.orders.filter(o=>o.due<=game.time);game.orders=game.orders.filter(o=>o.due>game.time);
@@ -3588,6 +3592,35 @@ function replayScoutMarkers(markers, px) {
   }
   return markers.map(unit=>positions.get(unit.id)||unit);
 }
+// The map shows assigned destinations, never a live friendly scout position.
+function scoutMapOrders(){
+  const pending=pendingDispatches().filter(d=>d.unitId.startsWith('ps'));
+  const repeats=Object.values(game.scoutRedispatches).filter(d=>{
+    const known=game.own[0][d.unitId];
+    return known?.n>0&&known.scoutTrips===d.trips&&!pending.some(p=>p.unitId===d.unitId);
+  });
+  return [...pending,...repeats];
+}
+function drawScoutMapOrder(T,env,d){
+  const {ctx,px}=env;
+  const repeat=d.startedAt!==undefined;
+  T.ghost(env,d,ghostBadge(d));
+  const p=toScreen(d.target),clip=view.clip;
+  if(p.x>=clip.x&&p.x<=clip.x+clip.w&&p.y>=clip.y&&p.y<=clip.y+clip.h){
+    const y=d.target.y+(p.y+35>clip.y+clip.h?-22:32)*px;
+    const x=clamp(p.x,clip.x+55,clip.x+clip.w-55);
+    env.text((repeat?'↻ ':d.task==='蹲點'?'⌖ ':'')+'斥候'+ghostBadge(d).num+'目的地',
+      d.target.x+(x-p.x)*px,y,11,'#173f43',true);
+  }
+  // One short camp pulse on re-departure. Keep the persistent label even with reduced motion.
+  if(!repeat||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const age=(performance.now()-d.startedAt)/850;
+  if(age<0||age>=1)return;
+  ctx.save();ctx.lineWidth=2*px;
+  ctx.strokeStyle='#28796c';ctx.globalAlpha=1-age;
+  ctx.beginPath();ctx.arc(bases[0].x,bases[0].y,(12+25*age)*px,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+}
 // The map is painted entirely through the active style's hooks (see THEME_HOOKS).
 function draw() {
   if(!game||!view.w)return;
@@ -3609,7 +3642,7 @@ function draw() {
     // Where a scout set to go will be able to see (static terrain rule; shown for the draft and
     // for every unconfirmed scout order).
     if(game.draft&&selected.startsWith('ps'))T.range(env,game.draft,scoutRange(game.draft));
-    for(const d of pendingDispatches())if(d.unitId.startsWith('ps'))T.range(env,d.target,scoutRange(d.target));
+    for(const d of scoutMapOrders())T.range(env,d.target,scoutRange(d.target));
   }
   const visibleReplay=game.reveal?replayMarkers.filter(u=>u.n>0&&!(u.scout&&u.escaped)):null;
   if(visibleReplay){
@@ -3631,7 +3664,8 @@ function draw() {
   }
   drawUnitNamePlates(markers,env);
   if(!game.reveal){
-    for(const d of pendingDispatches())T.ghost(env,d,ghostBadge(d));
+    for(const d of pendingDispatches())if(!d.unitId.startsWith('ps'))T.ghost(env,d,ghostBadge(d));
+    for(const d of scoutMapOrders())drawScoutMapOrder(T,env,d);
     if(game.draft)T.draft(env,game.draft);
   }
   drawTableOperator(env);
