@@ -530,6 +530,18 @@ body[data-ui-style="bohemian"] #rail .chip:focus-visible{outline:2px solid #ffe0
 body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
 body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#39281f;color:#fff2d5;border-color:#b79163}
 body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
+/* Illuminated folio skin: scoped to Sudomer. */
+body[data-ui-style="bohemian"]{--folio-gold:#d3ad58;--command-backdrop:#263140;background:#263140}
+body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#log,#bubble,#ledger,#start-card){background-color:#293344;border-color:#b48d4b;box-shadow:inset 0 0 0 1px #af894888}
+body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card) :is(button,select){color:#fff2d5;background-color:#344654;border-color:var(--folio-gold)}
+body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay){background-color:#74383f;border-color:#dfbf69}
+body[data-ui-style="bohemian"] :is(#rail .chip,#desktop-tools button,#gear){background-color:#344655;color:#fff2d5;border-color:#b89352}
+body[data-ui-style="bohemian"] #rail .chip.scout{background:#324534}
+body[data-ui-style="bohemian"] #rail .chip.active{background:#74383f;border-color:#eed279}
+body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#263140;color:#fff2d5;border-color:#d1ac62}
+body[data-ui-style="bohemian"] :is(#adj-pt,.portrait){border-color:#d8b75c;outline:1px solid #382822}
+body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
+body[data-ui-style="bohemian"] :is(#adj-name,.rep-t){color:#efd592;text-shadow:none}
 </style>
 <body data-replay="">
 <div id="safe-probe"></div>
@@ -2200,7 +2212,21 @@ registerTheme({
     ctx.lineJoin='miter';ctx.lineWidth=Math.max(1.2,2*k)*px;ctx.strokeStyle=WG.ink;
     const medieval=document.body.dataset.uiStyle==='bohemian';
     ctx.fillStyle=r.routing?(medieval?'#b4a58e':'#bdbab0'):hostile?(medieval?'#ce8a74':'#f4a7a1'):(medieval?'#a4b28a':'#a9d1f2');
-    wgCounter(env,r.x,r.y,w,h,hostile);ctx.fill();ctx.stroke();
+    if(medieval&&!r.scout){
+      const x=r.x,y=r.y;
+      ctx.beginPath();
+      if(hostile){
+        ctx.moveTo(x,y-h*.9);ctx.lineTo(x+w*.6,y-h*.15);ctx.lineTo(x+w*.35,y+h*.63);
+        ctx.lineTo(x-w*.35,y+h*.63);ctx.lineTo(x-w*.6,y-h*.15);
+      }else{
+        ctx.moveTo(x-w/2,y-h/2);ctx.lineTo(x+w/2,y-h/2);
+        ctx.lineTo(x+w*.43,y+h*.1);ctx.quadraticCurveTo(x+w*.32,y+h*.44,x,y+h*.68);
+        ctx.quadraticCurveTo(x-w*.32,y+h*.44,x-w*.43,y+h*.1);
+      }
+      ctx.closePath();
+      ctx.fill();ctx.stroke();ctx.strokeStyle='#dfc16c';ctx.lineWidth=px*k;ctx.stroke();
+      ctx.strokeStyle=WG.ink;ctx.lineWidth=Math.max(1.2,2*k)*px;
+    }else{wgCounter(env,r.x,r.y,w,h,hostile);ctx.fill();ctx.stroke();}
     ctx.beginPath();                                   // branch mark: X = infantry, one slash = reconnaissance
     const ix=hostile?w*.3:w/2,iy=hostile?h*.5:h/2;
     if(r.scout){ctx.moveTo(r.x-ix,r.y+iy);ctx.lineTo(r.x+ix,r.y-iy);}
@@ -4013,9 +4039,9 @@ function bohemianSprite(ctx,id,x,y,w,h,angle=0){
 MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
  background({ctx,w,h}){ctx.fillStyle='#dec79b';ctx.fillRect(0,0,w,h);if(bohemianPaper?.complete&&bohemianPaper.naturalWidth)ctx.drawImage(bohemianPaper,0,0,w,h);},
  tile({ctx,rng,near},id,x,y,s,gx,gy){
-  const hues={forest:'#63714e',hill:'#947351',water:'#5b817f',village:'#945748',road:'#c3a777'};
+  const hues={forest:'#647755',hill:'#ac8859',water:'#527891',village:'#945748',road:'#c3a777'};
   if(!hues[id])return;
-  ctx.save();ctx.globalAlpha=id==='water'?.88:id==='road'?.86:.62;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
+  ctx.save();ctx.globalAlpha=id==='water'?.83:id==='road'?.80:.48;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
   // Clip artwork to its actual terrain cell. The route network and impassable water stay legible below it.
   ctx.beginPath();ctx.rect(x,y,s,s);ctx.clip();
   ctx.globalAlpha=id==='water'?.84:.97;
@@ -4025,10 +4051,14 @@ MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
    const v=near(gx,gy,0,1)==='road'||near(gx,gy,0,-1)==='road';
    if(h||!v)painted=bohemianSprite(ctx,id,x-s*.26,y-s*.17,s*1.52,s*1.34)||painted;
    if(v)painted=bohemianSprite(ctx,id,x-s*.26,y-s*.17,s*1.52,s*1.34,Math.PI/2)||painted;
-  }else if((id==='water'||id==='hill'||id==='forest')&&rng(gx,gy,83)<.29&&bohemianSprites?.naturalWidth){
+  }else if((id==='water'||id==='hill'||id==='forest')&&rng(gx,gy,83)<.48&&bohemianSprites?.naturalWidth){
    // Leave breathing room rather than stamping every cell uniformly.
    painted=true;
-  }else painted=bohemianSprite(ctx,id,x,y,s,s);
+  }else{
+   const scale=id==='village'?1.28:.82+rng(gx,gy,37)*.34;
+   const dx=(rng(gx,gy,17)-.5)*s*.23,dy=(rng(gx,gy,41)-.5)*s*.20;
+   painted=bohemianSprite(ctx,id,x+(1-scale)*s/2+dx,y+(1-scale)*s/2+dy,s*scale,s*scale);
+  }
   if(painted){ctx.restore();return;}
   ctx.globalAlpha=.55;ctx.strokeStyle=id==='water'?'#e0d5ad':'#4f4930';ctx.lineWidth=Math.max(.6,s*.045);
   const offset=(.27+rng(gx,gy,17)*.46)*s;
