@@ -19,7 +19,7 @@
         }
       ],
       "adaptation": "瑪爾凱塔、帕維爾、所有對話、開場選擇與玩家結局都是虛構。地圖以雙塘為靈感，不按史料比例或精確方位重建；部隊、座標、兵力、地形分類、目標與時限皆是遊戲化設定。 敵軍兵力門檻 60% 是遊戲平衡數值，不是史實戰損。",
-      "art": "原創 AI 生成 WebP：以 15 世紀波希米亞泥金手抄本的細墨線、礦物色和金箔邊飾為方向。人物、雙塘敘事插圖、羊皮紙、地形圖集、移動手勢與花飾同系列；未收錄或描摹商用遊戲原圖。AVG 示意圖由正式格網與新畫材輸出，標記按正式地圖座標，玩法、通行和勝敗條件未改。",
+      "art": "2026-12-13 重製：原創 AI 生成的平塗淡彩人物、整幅手繪地圖、雙塘背景、羊皮紙介面及指路手勢，採赭墨細線與灰綠、灰藍和赭色。整幅地圖按正式道路與魚塘對位；AVG 與戰場共用底圖，格網、通行、軍報及勝敗規則不變。參考圖只用於定調，未收錄於遊戲。",
       "knowledgeSources": [
         {
           "lines": [
@@ -99,11 +99,11 @@
         }
       },
       "images": {
-        "ponds": "scenarios/sudomer-1420/art/ponds.webp",
-        "chart": "scenarios/sudomer-1420/art/chart.webp",
-        "z": "scenarios/sudomer-1420/art/portrait-0.webp",
-        "m": "scenarios/sudomer-1420/art/portrait-1.webp",
-        "p": "scenarios/sudomer-1420/art/portrait-2.webp"
+        "ponds": "scenarios/sudomer-1420/art/ponds-ink.webp",
+        "chart": "scenarios/sudomer-1420/art/board-ink.webp",
+        "z": "scenarios/sudomer-1420/art/figure-0.webp",
+        "m": "scenarios/sudomer-1420/art/figure-1.webp",
+        "p": "scenarios/sudomer-1420/art/figure-2.webp"
       },
       "scenes": {
         "arrival": {
@@ -283,9 +283,9 @@
         }
       },
       "images": {
-        "ponds": "scenarios/sudomer-1420/art/ponds.webp",
-        "m": "scenarios/sudomer-1420/art/portrait-1.webp",
-        "p": "scenarios/sudomer-1420/art/portrait-2.webp"
+        "ponds": "scenarios/sudomer-1420/art/ponds-ink.webp",
+        "m": "scenarios/sudomer-1420/art/figure-1.webp",
+        "p": "scenarios/sudomer-1420/art/figure-2.webp"
       },
       "scenes": {
         "main": {
@@ -367,9 +367,9 @@
         }
       },
       "images": {
-        "ponds": "scenarios/sudomer-1420/art/ponds.webp",
-        "m": "scenarios/sudomer-1420/art/portrait-1.webp",
-        "p": "scenarios/sudomer-1420/art/portrait-2.webp"
+        "ponds": "scenarios/sudomer-1420/art/ponds-ink.webp",
+        "m": "scenarios/sudomer-1420/art/figure-1.webp",
+        "p": "scenarios/sudomer-1420/art/figure-2.webp"
       },
       "scenes": {
         "main": {
@@ -451,9 +451,9 @@
         }
       },
       "images": {
-        "ponds": "scenarios/sudomer-1420/art/ponds.webp",
-        "m": "scenarios/sudomer-1420/art/portrait-1.webp",
-        "p": "scenarios/sudomer-1420/art/portrait-2.webp"
+        "ponds": "scenarios/sudomer-1420/art/ponds-ink.webp",
+        "m": "scenarios/sudomer-1420/art/figure-1.webp",
+        "p": "scenarios/sudomer-1420/art/figure-2.webp"
       },
       "scenes": {
         "main": {
@@ -746,14 +746,15 @@
         "uiStyle": "bohemian",
         "adjutant": "female",
         "adjutantName": "車隊書記 瑪爾凱塔 (夏凜)",
-        "portrait": "scenarios/sudomer-1420/art/portrait-1.webp",
-        "mapArt": "scenarios/sudomer-1420/art/parchment.webp",
+        "portrait": "scenarios/sudomer-1420/art/figure-adjutant.webp",
+        "mapArt": "scenarios/sudomer-1420/art/board-ink.webp",
         "mapSprites": "scenarios/sudomer-1420/art/map-sprites.webp",
-        "moveHand": "scenarios/sudomer-1420/art/move-hand.webp",
+        "moveHand": "scenarios/sudomer-1420/art/hand-ink.webp",
         "moveHandAnchor": [
-          0.0315,
-          0.0297
-        ]
+          0.0717,
+          0.0677
+        ],
+        "mapArtMode": "illustration"
       }
     },
     {

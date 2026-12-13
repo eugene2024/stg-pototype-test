@@ -124,7 +124,6 @@ async function showScenarios() {
   for(const item of catalog){
    const card=document.createElement('button');
    card.className='scenario-card';
-   card.dataset.scenarioId=item.id;
    card.type='button';
    for(const [tag,value] of [['strong',item.title],['small',item.subtitle],['span',item.summary]]){
     const text=document.createElement(tag);

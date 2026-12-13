@@ -20,32 +20,21 @@ dialog{width:min(420px,calc(100vw - 32px));padding:28px;border:2px solid #b9a570
 .scenario-card span {font-size:14px;line-height:1.6}
 body[data-phase="select"] #content {overflow:auto}
 @media(max-width:700px){body{grid-template-rows:auto minmax(0,1fr)}nav{flex-wrap:wrap}}
-/* AVG, campaign header and transition screens share the battle palette. */
-body[data-campaign-theme="bohemian"]{background:#39281f;color:#f2e3bb;font-family:"Noto Serif TC",Georgia,serif}
-body[data-campaign-theme="bohemian"] :is(header,dialog){background:#4e392c;border-color:#aa8456}
-body[data-campaign-theme="bohemian"] :is(button,.file-button,#phase){background:#654735;color:#f9e9c5;border-color:#bd975f}
-body[data-campaign-theme="bohemian"] :is(#start-replay,.avg-name){background:#793e33!important;color:#fff1d3}
-body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg-choices,.avg-map-cap){
- background:#eddbad;color:#372319;border:2px solid #8b6241;box-shadow:0 5px 18px #2b1a14aa;
-}
-body[data-campaign-theme="bohemian"] .avg :is(.avg-text,.avg-text.narr,.avg-prompt){color:#372319}
-body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn,.avg-mark span){background:#654735;color:#fff2d7;border-color:#ac8556}
-body[data-campaign-theme="bohemian"] .avg-ch img{border:1px solid #ad8a56;box-shadow:0 3px 14px #2b1a1477}
-/* Illuminated folio skin: scoped to Sudomer. */
-body[data-campaign-theme="bohemian"]{background:#263140;color:#fff2d5}
-body[data-campaign-theme="bohemian"] :is(header,dialog){background-color:#293344;color:#fff2d5;border-color:#d9b861;box-shadow:inset 0 -2px #95743f}
-body[data-campaign-theme="bohemian"] :is(button,.file-button,#phase){background-color:#344654;color:#fff2d5;border-color:#d3ad58}
-body[data-campaign-theme="bohemian"] :is(#start-replay,.avg-name){background:#74383f!important;color:#fff2d5}
-body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg-map-cap){background:#f0dfb9;border-color:#98723d;color:#302219;box-shadow:inset 0 0 0 2px #c19a4c65}
-body[data-campaign-theme="bohemian"] .avg .avg-choices{background:#293344dc;border-color:#d3ad58;color:#fff2d5}
-body[data-campaign-theme="bohemian"] .avg .avg-choices .avg-prompt{color:#fff2d5}
-body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn,.avg-mark span){background:#344654;color:#fff2d5;border-color:#d3ad58}
-body[data-campaign-theme="bohemian"] .avg-ch img{border:2px solid #d0ab54;box-shadow:0 0 0 1px #573c2e,0 4px 14px #221a26a0}
-body[data-campaign-theme="bohemian"] #title::before{content:"";display:inline-block;width:20px;height:20px;vertical-align:middle;margin-inline-end:.4em;background:url("scenarios/sudomer-1420/art/ornament.webp") center/contain no-repeat}
-body[data-campaign-theme="bohemian"] .finish{background:linear-gradient(#263140e5,#263140f2),url("scenarios/sudomer-1420/art/parchment.webp") center/cover}
-.scenario-card[data-scenario-id="sudomer-1420"]{color:#fff2d5;border-color:#b88b45;box-shadow:inset 0 0 0 2px #d9b86170;background:linear-gradient(90deg,#263140fa,#263140d9),url("scenarios/sudomer-1420/art/ponds.webp") center/cover}
-.scenario-card[data-scenario-id="sudomer-1420"] :is(small,span){color:#fff2d5}
-.scenario-card[data-scenario-id="sudomer-1420"]:is(:hover,:focus-visible){border-color:#b4863e;background:linear-gradient(90deg,#2b3547fa,#303b47d9),url("scenarios/sudomer-1420/art/ponds.webp") center/cover}
+/* Sudomer ink and tempera. The scenario picker remains shared. */
+body[data-campaign-theme="bohemian"]{--boh-paper:#eadfc0;--boh-ink:#352c22;--boh-rule:#766147;--boh-vellum:url("scenarios/sudomer-1420/art/panel-vellum.webp");font-family:"Noto Serif TC",Georgia,serif;background:#444932;color:var(--boh-ink)}
+body[data-campaign-theme="bohemian"] :is(header,dialog){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;border-color:var(--boh-rule);color:var(--boh-ink)}
+body[data-campaign-theme="bohemian"] :is(#stage-name,.avg-text,.avg-text.narr,.avg-prompt){color:#392d22}
+body[data-campaign-theme="bohemian"] :is(button,.file-button,#phase,.avg-mark span){background:#e3d4ad;color:#392c22;border-color:#79654a}
+body[data-campaign-theme="bohemian"] :is(#start-replay,.avg-name){background:#744b3c!important;color:#fff1d2;border-color:#4d3825}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg-map-cap){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;color:var(--boh-ink);border:2px solid var(--boh-rule);box-shadow:0 2px 0 #312b2677}
+body[data-campaign-theme="bohemian"] .avg .avg-choices{background:#e2d6b889}
+body[data-campaign-theme="bohemian"] .avg .avg-prompt{background:#ebe0c4e8;padding:.35em .65em;border:1px solid #79654a}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;color:#392c22;border-color:#79654a}
+body[data-campaign-theme="bohemian"] .avg .avg-ch img{border:0;box-shadow:none;filter:drop-shadow(1px 2px 0 #322b225e)}
+body[data-campaign-theme="bohemian"] .avg .avg-ch.dim{filter:brightness(.84) saturate(.83)}
+body[data-campaign-theme="bohemian"] .avg-map-wrap{border-color:#786047;background:#bcbb90}
+body[data-campaign-theme="bohemian"] .avg-mark i{background:#a25f40;border-color:#eaddb7}
+body[data-campaign-theme="bohemian"] .finish{background:var(--boh-paper) var(--boh-vellum) center/cover;color:var(--boh-ink)}
 </style>
 <body><header><strong id="title">戰役試玩</strong><span id="phase"></span><small id="stage-name"></small><nav><button id="scenarios" hidden>選擇劇本</button><button id="skip" hidden>進入後續劇情</button><label class="file-button" tabindex="0">載入設定<input id="load" type="file" accept=".json,application/json"></label><button id="export" hidden>匯出設定</button><button id="restart" hidden>重新開始</button></nav></header><main id="content"></main><dialog id="replay-dialog" aria-labelledby="replay-heading"><h2 id="replay-heading">會戰結束</h2><p id="replay-result"></p><p>準備好後，重現這場會戰的真實行動。</p><button id="start-replay">戰場重現</button></dialog><div id="error-box"><div id="error" role="alert" hidden></div></div><button id="dismiss-error" hidden>關閉錯誤</button>
 <script src="../avg/runtime.js"></script>

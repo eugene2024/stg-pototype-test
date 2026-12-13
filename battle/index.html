@@ -505,43 +505,22 @@ body[data-board="dialogue"] #clock > #mission-status::before{content:"勝利條�
 
 #scenario-summary{white-space:pre-line;line-height:1.7}
 body[data-campaign] :is(#end-card,#restart,#load-scenario,#reset-scenario,#reveal,#replay-exit){display:none!important}
-/* Scenario-specific skin. Other campaigns keep their original palettes. */
-body[data-ui-style="bohemian"]{
- --command-backdrop:#4d3629;color:#f2e3bb;background:#39281f;
- font-family:"Noto Serif TC",Georgia,serif;
-}
-body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#log,#bubble,#ledger,#start-card){
- color:#f4e5c3;background-color:#4e392c;border-color:#aa8456;box-shadow:inset 0 0 0 1px #a37a4c33;
-}
-body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card) :is(button,select){
- color:#fff1cd;background:#654735;border-color:#bd975f;
-}
-body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay) {background-color:#793e33;border-color:#d2ad76}
-body[data-ui-style="bohemian"] :is(#rep-list .rep,#adj-sugg,.card-pt,#mission-status){border-color:#b6925d}
-body[data-ui-style="bohemian"] #adj-pt{background-size:cover;background-position:center 25%}
-/* Text contrast must survive the shared wargame palette and state chips. */
-body[data-ui-style="bohemian"] #rail .chip{background:#493228;color:#fff2d5;border-color:#ad8054}
-body[data-ui-style="bohemian"] #rail .chip.scout{background:#344536;color:#fff2d5}
-body[data-ui-style="bohemian"] #rail .chip.active{background:#713e2f;color:#fff2d5;border-color:#f4c783}
-body[data-ui-style="bohemian"] #rail .chip :is(.cn,.commander,.ci){color:#fff2d5}
-body[data-ui-style="bohemian"] #rail .chip .cm{color:#fff2d5;font-weight:700;font-variant-numeric:tabular-nums}
-body[data-ui-style="bohemian"] #rail .chip:focus-visible{outline:2px solid #ffe0a6;outline-offset:2px}
-/* The full-stage replay wrapper must stay transparent; only its controls are panels. */
+/* Sudomer ink and tempera. The replay stage must remain transparent. */
+body[data-ui-style="bohemian"]{--command-backdrop:#454935;--boh-ink:#352c22;--boh-rule:#766147;--boh-vellum:url("../campaign/scenarios/sudomer-1420/art/panel-vellum.webp");font-family:"Noto Serif TC",Georgia,serif;background:#454935;color:var(--boh-ink)}
+body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#log,#bubble,#ledger,#start-card,#replay-top,#replay-events){background:#e9dfc5 var(--boh-vellum) center/100% 100%;color:var(--boh-ink);border-color:#917b56;box-shadow:none}
+body[data-ui-style="bohemian"] :is(button,select){color:#392e22;background:#dfd0ad;border-color:#79654a}
+body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay){color:#fff3d7;background:#754d3e;border-color:#473525}
+body[data-ui-style="bohemian"] #rail .chip{color:#332b21;background:#ddd2b5;border-color:#8b7753}
+body[data-ui-style="bohemian"] #rail .chip.scout{background:#ccd0b3}
+body[data-ui-style="bohemian"] #rail .chip.active{color:#fff2d5;background:#516045;border-color:#342e23}
+body[data-ui-style="bohemian"] #rail .chip :is(.cn,.commander,.ci,.cm){color:inherit}
+body[data-ui-style="bohemian"] #rail .chip .cm{font-weight:700;font-variant-numeric:tabular-nums}
+body[data-ui-style="bohemian"] #rail .chip:focus-visible{outline:2px solid #583f2f;outline-offset:2px}
+body[data-ui-style="bohemian"] :is(#hint-text,#toast,#mission-status){background:#e9dfc5;color:var(--boh-ink);border-color:#917b56}
+body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b,#replay-time,#replay-scouts){color:var(--boh-ink)}
+body[data-ui-style="bohemian"] :is(#adj-name,.rep-t){color:#684532;text-shadow:none}
+body[data-ui-style="bohemian"] #adj-pt{background-size:cover;background-position:50% 15%;background-color:#b9ad89;border-color:#81684d}
 body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
-body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#39281f;color:#fff2d5;border-color:#b79163}
-body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
-/* Illuminated folio skin: scoped to Sudomer. */
-body[data-ui-style="bohemian"]{--folio-gold:#d3ad58;--command-backdrop:#263140;background:#263140}
-body[data-ui-style="bohemian"] :is(#rail,#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#log,#bubble,#ledger,#start-card){background-color:#293344;border-color:#b48d4b;box-shadow:inset 0 0 0 1px #af894888}
-body[data-ui-style="bohemian"] :is(#reports,#feed,#adjbox,#sheet,#clock,#command-dock,#replay-bar,#log,#bubble,#ledger,#start-card) :is(button,select){color:#fff2d5;background-color:#344654;border-color:var(--folio-gold)}
-body[data-ui-style="bohemian"] :is(#advance,.sheet-close,#end,#replay){background-color:#74383f;border-color:#dfbf69}
-body[data-ui-style="bohemian"] :is(#rail .chip,#desktop-tools button,#gear){background-color:#344655;color:#fff2d5;border-color:#b89352}
-body[data-ui-style="bohemian"] #rail .chip.scout{background:#324534}
-body[data-ui-style="bohemian"] #rail .chip.active{background:#74383f;border-color:#eed279}
-body[data-ui-style="bohemian"] :is(#hint-text,#toast,#replay-top,#replay-events,#mission-status){background:#263140;color:#fff2d5;border-color:#d1ac62}
-body[data-ui-style="bohemian"] :is(#adj-pt,.portrait){border-color:#d8b75c;outline:1px solid #382822}
-body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
-body[data-ui-style="bohemian"] :is(#adj-name,.rep-t){color:#efd592;text-shadow:none}
 </style>
 <body data-replay="">
 <div id="safe-probe"></div>
@@ -2224,7 +2203,7 @@ registerTheme({
         ctx.quadraticCurveTo(x-w*.32,y+h*.44,x-w*.43,y+h*.1);
       }
       ctx.closePath();
-      ctx.fill();ctx.stroke();ctx.strokeStyle='#dfc16c';ctx.lineWidth=px*k;ctx.stroke();
+      ctx.fill();ctx.stroke();ctx.strokeStyle='#c2aa79';ctx.lineWidth=px*k;ctx.stroke();
       ctx.strokeStyle=WG.ink;ctx.lineWidth=Math.max(1.2,2*k)*px;
     }else{wgCounter(env,r.x,r.y,w,h,hostile);ctx.fill();ctx.stroke();}
     ctx.beginPath();                                   // branch mark: X = infantry, one slash = reconnaissance
@@ -4027,6 +4006,7 @@ const originalRoadOrder=issueRoadOrder;issueRoadOrder=function(u,goal,task,known
 const originalIssue=issue;issue=function(u,target,task,routeMode){if(!u)return false;if(activeScenario){const known=game.own[u.side][u.id];const direct=u.side===0&&!u.scout&&['移動','固守'].includes(task)&&routeMode==='direct';const reachable=direct?SCENARIO.directPassable(activeScenario,known||u,target):SCENARIO.route(activeScenario,known||u,target);if(!reachable){if(u.side===0)toast(direct?'直線路徑受阻，請改用最佳路徑':'目標在水域或沒有可通行路線');return false;}}return originalIssue(u,target,task,routeMode);};
 // The scenario grid remains authoritative. AI artwork is only a decorative ground layer.
 let bohemianPaper=null,bohemianSprites=null,bohemianHand=null;
+const paintedBohemianBoard=()=>campaignFieldOptions.mapArtMode==='illustration'&&bohemianPaper?.complete&&bohemianPaper.naturalWidth>0;
 const BOHEMIAN_TERRAIN_SPRITES={village:0,hill:1,water:2,road:3,forest:4,landmark:5};
 function bohemianSprite(ctx,id,x,y,w,h,angle=0){
  const img=bohemianSprites;
@@ -4039,6 +4019,7 @@ function bohemianSprite(ctx,id,x,y,w,h,angle=0){
 MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
  background({ctx,w,h}){ctx.fillStyle='#dec79b';ctx.fillRect(0,0,w,h);if(bohemianPaper?.complete&&bohemianPaper.naturalWidth)ctx.drawImage(bohemianPaper,0,0,w,h);},
  tile({ctx,rng,near},id,x,y,s,gx,gy){
+  if(paintedBohemianBoard())return; // This folio already paints all zones; the grid still handles terrain and orders.
   const hues={forest:'#647755',hill:'#ac8859',water:'#527891',village:'#945748',road:'#c3a777'};
   if(!hues[id])return;
   ctx.save();ctx.globalAlpha=id==='water'?.83:id==='road'?.80:.48;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
@@ -4080,7 +4061,7 @@ function loadScenarioArtwork(options={}){
  bohemianHand=imageFor(options.moveHand,img=>bohemianHand===img);
  scenarioTerrainCache.map=null;
 }
-const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=activeScenario.style==='bohemian'?{frame:'#493227',outside:'#b29870'}:styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=m.style==='bohemian'?'bohemian':styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
+const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=activeScenario.style==='bohemian'?{frame:'#454935',outside:'#b0aa86'}:styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=m.style==='bohemian'?'bohemian':styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
 if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
 env.ctx.drawImage(cache.canvas,0,0,900,620);
   const c=env.ctx;
