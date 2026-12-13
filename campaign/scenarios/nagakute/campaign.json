@@ -227,6 +227,8 @@
         "draw": "draw"
       },
       "fieldOptions": {
+        "mapArt": "scenarios/nagakute/art/battle-map.webp",
+        "mapArtMode": "illustration",
         "adjutant": "nagakute",
         "speed": 6,
         "portrait": "../shared/assets/sengoku-adjutant.webp",

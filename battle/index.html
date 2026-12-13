@@ -4006,7 +4006,6 @@ const originalRoadOrder=issueRoadOrder;issueRoadOrder=function(u,goal,task,known
 const originalIssue=issue;issue=function(u,target,task,routeMode){if(!u)return false;if(activeScenario){const known=game.own[u.side][u.id];const direct=u.side===0&&!u.scout&&['移動','固守'].includes(task)&&routeMode==='direct';const reachable=direct?SCENARIO.directPassable(activeScenario,known||u,target):SCENARIO.route(activeScenario,known||u,target);if(!reachable){if(u.side===0)toast(direct?'直線路徑受阻，請改用最佳路徑':'目標在水域或沒有可通行路線');return false;}}return originalIssue(u,target,task,routeMode);};
 // The scenario grid remains authoritative. AI artwork is only a decorative ground layer.
 let bohemianPaper=null,bohemianSprites=null,bohemianHand=null;
-const paintedBohemianBoard=()=>campaignFieldOptions.mapArtMode==='illustration'&&bohemianPaper?.complete&&bohemianPaper.naturalWidth>0;
 const BOHEMIAN_TERRAIN_SPRITES={village:0,hill:1,water:2,road:3,forest:4,landmark:5};
 function bohemianSprite(ctx,id,x,y,w,h,angle=0){
  const img=bohemianSprites;
@@ -4019,7 +4018,6 @@ function bohemianSprite(ctx,id,x,y,w,h,angle=0){
 MAPSTYLE.register({id:'bohemian',label:'波希米亞手抄本',extends:'basic',
  background({ctx,w,h}){ctx.fillStyle='#dec79b';ctx.fillRect(0,0,w,h);if(bohemianPaper?.complete&&bohemianPaper.naturalWidth)ctx.drawImage(bohemianPaper,0,0,w,h);},
  tile({ctx,rng,near},id,x,y,s,gx,gy){
-  if(paintedBohemianBoard())return; // This folio already paints all zones; the grid still handles terrain and orders.
   const hues={forest:'#647755',hill:'#ac8859',water:'#527891',village:'#945748',road:'#c3a777'};
   if(!hues[id])return;
   ctx.save();ctx.globalAlpha=id==='water'?.83:id==='road'?.80:.48;ctx.fillStyle=hues[id];ctx.fillRect(x,y,s+.35,s+.35);
@@ -4061,8 +4059,16 @@ function loadScenarioArtwork(options={}){
  bohemianHand=imageFor(options.moveHand,img=>bohemianHand===img);
  scenarioTerrainCache.map=null;
 }
+// Whole-map artwork renders in place of terrain tiles; object and unit layers keep their real positions.
+const illustratedMapStyles=['basic','ancient-japan','ukiyo-e','bohemian'];
+for(const id of illustratedMapStyles)MAPSTYLE.register({id:id+'-illustration',extends:id,
+ background({ctx,w,h}){ctx.drawImage(bohemianPaper,0,0,w,h);},
+ tile(){},
+ decor: id==='bohemian'?MAPSTYLE.hook(id,'decor'):()=>{}
+});
+const hasMapIllustration=()=>campaignFieldOptions.mapArtMode==='illustration'&&bohemianPaper?.complete&&bohemianPaper.naturalWidth>0;
 const originalTheme=theme;theme=function(){const t=originalTheme();if(!activeScenario)return t;const paper=activeScenario.style==='bohemian'?{frame:'#454935',outside:'#b0aa86'}:styleId==='ancient-japan'&&document.body.dataset.uiStyle==='ukiyo-e'?{frame:'#243b47',outside:'#cbb888'}:null;return{...t,...paper,terrain(env){const m=activeScenario,mapStyle=m.style==='bohemian'?'bohemian':styleId==='ancient-japan'&&m.style==='ukiyo-e'?'ukiyo-e':styleId==='ancient-japan'?'ancient-japan':'basic',cache=scenarioTerrainCache;
-if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
+if(cache.map!==m||cache.style!==mapStyle){const image=document.createElement('canvas');image.width=1800;image.height=1240;const c=image.getContext('2d');c.scale(1800/(m.cols*m.cell),1240/(m.rows*m.cell));MAPSTYLE.render(c,m,hasMapIllustration()?mapStyle+'-illustration':mapStyle,{cell:m.cell});cache.map=m;cache.style=mapStyle;cache.canvas=image;}
 env.ctx.drawImage(cache.canvas,0,0,900,620);
   const c=env.ctx;
   for(const rule of m.scenario.victory){

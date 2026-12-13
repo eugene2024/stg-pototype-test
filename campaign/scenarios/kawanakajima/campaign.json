@@ -273,6 +273,8 @@
         "draw": "draw"
       },
       "fieldOptions": {
+        "mapArt": "scenarios/kawanakajima/art/battle-map.webp",
+        "mapArtMode": "illustration",
         "adjutant": "nagakute",
         "speed": 3,
         "uiStyle": "ukiyo-e",
