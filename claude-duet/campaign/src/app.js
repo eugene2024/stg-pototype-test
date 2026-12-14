@@ -109,6 +109,10 @@ async function showScenarios() {
  const heading=document.createElement('h1');
  heading.tabIndex=-1;
  heading.textContent='選擇戰役劇本';
+ const previewLabel=document.createElement('span');
+ previewLabel.className='scenario-preview-label';
+ previewLabel.textContent='（功能開發測試用）';
+ heading.append(' ',previewLabel);
  const list=document.createElement('div');
  list.className='scenario-list';
  menu.append(heading,list);
