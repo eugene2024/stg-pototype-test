@@ -1,0 +1,14 @@
+#karin-launch[hidden],#karin-avg[hidden]{display:none!important}
+#karin-launch,#karin-avg{position:fixed;color:#282016;z-index:14}
+#karin-launch{left:12px;bottom:12px;min-height:42px;background:#ead9a9;border:1px solid #87623c;border-radius:18px;font-weight:700;box-shadow:0 4px 16px #1c160d70}
+#karin-avg{display:grid;grid-template-columns:minmax(68px,27%) 1fr;align-items:end;gap:12px;left:12px;bottom:62px;width:min(520px,54vw);max-height:55vh;box-sizing:border-box;overflow:auto;padding:12px;border:1px solid #82633e;border-radius:12px;box-shadow:0 5px 20px #1c160d77;background:#eadcb3 url('../../shared/assets/aged-washi.png') center/cover}
+#karin-avg img{width:100%;height:min(208px,31vh);object-fit:contain;object-position:bottom}
+#karin-avg header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#karin-avg header strong{color:#6f3027;font-size:1.15rem}
+#karin-avg header span{color:#4e402d;font-size:.8rem}
+#karin-avg header button{margin-left:auto}
+#karin-avg p{margin:.55em 0;line-height:1.45;font-size:clamp(13px,1.5vw,18px)}
+#karin-avg button{background:#f6eacb;border:1px solid #8a693f;color:#33251b;border-radius:6px;padding:5px 8px;min-height:32px}
+.karin-choices{display:flex;gap:5px;flex-wrap:wrap}
+@media(max-height:520px){#karin-launch{bottom:7px;min-height:36px}#karin-avg{bottom:48px;width:min(430px,58vw);max-height:52vh;padding:8px;gap:7px}#karin-avg img{height:min(132px,28vh)}}
+@media(orientation:portrait){#karin-avg{width:calc(100vw - 24px);max-height:44vh}}
