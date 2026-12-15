@@ -531,7 +531,7 @@ function mount(container, story, opts = {}) {
     clearOverlay();
     overlay = el('div', 'avg-card');
     overlay.append(el('h2', null, '⚔ ' + (ev.label || '戰鬥')), el('p', null, '出動部隊：' + ev.units + ' 隊（兵力均分）'));
-    const url = (opts.battleUrl || '../battle/preview.html') + '?units=' + ev.units;
+    const url = (opts.battleUrl || '../battle/index.html') + '?units=' + ev.units;
     const a = el('a', 'avg-btn primary', '進入戰鬥畫面（另開分頁）'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.onclick = e => e.stopPropagation();
     overlay.append(a, el('p', null, '戰鬥結束後，回到這裡回報結果：'));
     const row = el('div', 'avg-menu');

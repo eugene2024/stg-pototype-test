@@ -576,7 +576,6 @@ body[data-ui-style="bohemian"] :is(#adj-text,#rep-list .rep-b){color:#fff2d5}
   <div><h3>副官</h3><div class="seg" id="adjs"><button data-adj-id="female">夏凜（傲嬌）</button><button data-adj-id="male">嚴崢（嚴肅）</button></div><small>只換說話的口吻，之後的新電報才會改變。</small></div>
   <div><h3>時間倍率</h3><div class="seg" id="speeds"><button data-speed="1">×1</button><button data-speed="3">×3</button><button data-speed="6">×6</button><button data-speed="12">×12</button><button data-speed="24">×24</button></div><small>時間自己流動；重大事件（新敵情、開始接戰、潰逃、潰兵返營、抵達）會自動暫停。</small></div>
 
-  <div><h3>敵方個性</h3><div class="seg" id="enemies"><button data-enemy-id="random">隨機</button><button data-enemy-id="classic">標準</button><button data-enemy-id="ambush">伏擊</button></div><small id="enemy-note"></small></div>
   <div><h3>敵方反應速度</h3><input id="enemy-reaction" type="range" min="0" max="10" step="1" value="5" aria-label="敵方反應速度" style="width:100%"><output id="enemy-reaction-value"></output><small>10最快；0收到消息後多等60秒再判斷。傳令與回報仍需時間，設定立即生效。</small></div>
   <div><h3>自訂戰場</h3><p id="scenario-error" role="alert"></p><p id="scenario-summary">預設戰場</p><button id="load-scenario">匯入戰場 JSON</button><button id="reset-scenario">回到預設戰場</button></div>
   <div><h3>開局整編</h3><button id="split" type="button" style="width:100%">把目前選取的部隊分成兩隊</button><small id="split-note">只能在開局、經過時間 00:00 且時間尚未流動前使用。</small></div>
@@ -1649,7 +1648,7 @@ function ai() {
       const threat=intel.filter(c=>c.x>620).sort((a,b)=>dist(known,a)-dist(known,b))[0];
       const nearest=[...intel].sort((a,b)=>dist(known,a)-dist(known,b))[0];
       const entry=profile.units[known.id]||profile.units.e1;
-      plan=activeScenario?scenarioEnemyPlan(known,intel,game.time):ENEMY_STRATEGIES[entry.strategy].decide({...known},{time:game.time,known:intel,threat,nearest},entry);
+      plan=activeScenario?scenarioEnemyPlan(known,intel,game.time,game.enemyProfile):ENEMY_STRATEGIES[entry.strategy].decide({...known},{time:game.time,known:intel,threat,nearest},entry);
     }
     if(!plan)continue;
     const task=plan.task||'移動';
@@ -1682,7 +1681,6 @@ function init() {
   game=fresh();
   if(campaignFieldOptions.speed)game.speed=campaignFieldOptions.speed;
   setEnemyReaction(pendingEnemyReaction,false);game.adjR=(Date.now()&0xffff)+7;selected=activeScenario?game.units.find(u=>u.side===0&&!u.scout).id:'p1';entrySeq=0;speechReset();endMin=false;plans={};
-  if(typeof setEnemyProfile==='function')setEnemyProfile(pendingEnemyProfile,false);
   Object.assign(feed,{focus:0,seenId:0,pauseId:0});mapMode='mini';preciseFlow=false;
   $('#sheet').hidden=true;$('#sheet-back').hidden=true;sheetResume=false;
   document.body.dataset.replay='';
@@ -1856,7 +1854,6 @@ function finish(msg) {
   const lines=[...adj().say[msg.startsWith('我軍')?'win':msg.startsWith('敵軍')?'lose':'draw']()];
   lines.push(adj().say.replayPrompt());
   log(adj().name+'：'+lines.join(' '),{entry:makeEntry({lines,important:true,title:'戰事終了',kind:'戰報',report:msg})});
-  if(typeof setEnemyProfile==='function')setEnemyProfile(pendingEnemyProfile,false);   // reveals a random personality
   refresh();
   const outcome = game.scenarioOutcome || (msg.startsWith('我軍') ? 'win' : msg.startsWith('敵軍') ? 'lose' : 'draw');
   dispatchEvent(new CustomEvent('dispatch-battle-finished', {detail:{outcome, message:msg}}));
@@ -3222,7 +3219,7 @@ function refresh() {
   $('#hint-text').textContent=canReform?'':hint;
   $('#end-card').hidden=!game.over||game.reveal||endMin;
   $('#end-chip').hidden=!game.over||game.reveal||!endMin;
-  $('#end-text').textContent=(game.result||'')+(game.over&&game.enemyChoice==='random'?'　敵方個性：'+ENEMY_PROFILES[game.enemyProfile].label:'');
+  $('#end-text').textContent=(game.result||'')+(game.over?'　敵方個性：'+enemyProfileLabel(game.enemyProfile)+'　反應時間：'+game.enemyReaction+'／10（判斷等待 '+enemyReactionDelay()+' 秒）':'');
   for(const b of $('#speeds').children||[])b.classList.toggle('active',Number(b.dataset.speed)===game.speed);
   const known=game.own[0][selected];
   $('#split').disabled=game.over||selected.startsWith('ps')||game.time!==0||!known||known.n<100||troops.length>=6;
@@ -3713,16 +3710,6 @@ $('#await').onclick=()=>{
   openUnread();refresh();draw();
 };
 for(const b of document.querySelectorAll('[data-style-id]'))b.onclick=()=>setStyle(b.dataset.styleId);
-function setEnemyProfile(id,persist=true) {
-  if(id!=='random'&&!ENEMY_PROFILES[id])return;
-  pendingEnemyProfile=id;
-  if(persist){try{localStorage.setItem('dispatch-i6-enemy',id);}catch(e){}}
-  for(const b of document.querySelectorAll('[data-enemy-id]'))b.classList.toggle('active',b.dataset.enemyId===id);
-  const label=i=>i==='random'?'隨機':ENEMY_PROFILES[i].label;
-  $('#enemy-note').textContent=id==='random'?'每次開局隨機抽一種個性。'+(game.enemyChoice==='random'?(game.over?'本局敵方個性：'+label(game.enemyProfile)+'。':'本局個性不公開，戰後揭曉。'):'已選「隨機」，重新開局後生效。'):
-    game.enemyChoice===id?'目前這局使用「'+label(id)+'」。':'已選「'+label(id)+'」，重新開局後生效。';
-}
-for(const b of document.querySelectorAll('[data-enemy-id]'))b.onclick=()=>setEnemyProfile(b.dataset.enemyId);
 $('#rep-toggle').onclick=()=>{histOpen=!histOpen;renderReports();};
 $('#adjbox').onclick=e=>{if(e.target.closest('button'))return;if(speech.cur){speechFinishCurrent();speechNext();renderFeed();}};   // tap to skip the typing
 $('#enemy-reaction').oninput=e=>setEnemyReaction(e.target.value);
@@ -3957,7 +3944,6 @@ if(typeof addEventListener==='function')addEventListener('keydown',e=>{
 });
 
 try{const reaction=localStorage.getItem('dispatch-i6-reaction');if(reaction!==null&&Number.isInteger(Number(reaction))&&Number(reaction)>=0&&Number(reaction)<=10)pendingEnemyReaction=Number(reaction);}catch(e){}
-try{const e=localStorage.getItem('dispatch-i6-enemy');if(ENEMY_PROFILES[e])pendingEnemyProfile=e;}catch(e){}
 document.body.dataset.style=styleId=initialStyle();
 for(const b of document.querySelectorAll('[data-style-id]'))b.classList.toggle('active',b.dataset.styleId===styleId);
 try{const n=Number(localStorage.getItem('dispatch-i6-units'));if([2,3,4].includes(n))pendingUnitCount=n;}catch(e){}
@@ -3974,17 +3960,65 @@ const scenarioTerrainCache={map:null,style:null,canvas:null};
 addEventListener('sengoku-paper-ready',()=>{scenarioTerrainCache.map=null;});
 const originalWorld={bases:bases.map(b=>({...b})),places:JSON.parse(JSON.stringify(places)),roads:roadPaths.map(p=>p.map(v=>({...v})))};
 function scenarioContact(a,b){if(!activeScenario)return true;const m=activeScenario,n=Math.ceil(dist(a,b)/4);for(let i=1;i<n;i++)if(!SCENARIO.speed(m,{x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n}))return false;return true;}
-function scenarioEnemyPlan(known,intel,time){const m=activeScenario,s=m.scenario,threat=intel.filter(c=>dist(c,bases[1])<220).sort((a,b)=>dist(known,a)-dist(known,b))[0];
-// With no contact and no scouted intel yet, stand by rather than beeline for the defeat/victory
-// rule's raw target (often our own base0) blind — that target is a judging condition, not a
-// scouted destination. Advancing starts once a scout or a sighting brings in intel, or after a
-// grace period long enough for a first scout round trip, so the battle still progresses even if
-// nothing was ever sighted (mirrors the non-scenario strategies' own time-gated fallback). No
-// plan is returned (rather than an explicit hold order) so standing by never arms the normal
-// arrival/order machinery or disturbs the regular AI reaction-delay cadence.
-if(!threat&&!intel.length&&time<120)return null;
-const missions=[...s.defeat.filter(r=>r.type==='capture'&&r.side===1),...s.victory.filter(r=>r.type==='protect'&&r.side===0)];const chosen=missions[(Number(known.id.slice(1))-1)%Math.max(1,missions.length)];const obj=chosen&&m.objects.find(o=>o.id===chosen.target);
-const goal=threat||(obj?SCENARIO.world(m,obj):intel.slice().sort((a,b)=>dist(known,a)-dist(known,b))[0]||bases[0]);return{goal:{x:goal.x,y:goal.y},task:'移動'};}
+// ---- Enemy personalities for scenario battles (single definition; battle/index.html gets this via shared/build-sengoku.py) ----
+// A personality only decides WHERE a unit goes from what the enemy HQ already knows (`intel`) plus the
+// scenario's own published objectives. It never reads live player positions. Reaction speed stays a separate global setting.
+const ENEMY_PERSONALITIES={
+  steady:{label:'穩健',wait:120},
+  rush:{label:'猛攻',wait:30},
+  hold:{label:'固守',wait:0,alert:250,advanceAt:1200},
+  grab:{label:'搶點',wait:30}
+};
+// Strategic points = non-base objects the scenario's win/lose rules care about (our capture/protect targets and
+// any non-base the enemy must take). `hq` = what the enemy must capture to defeat the player.
+function scenarioObjectives(m){
+  const s=m.scenario,pt=id=>{const o=m.objects.find(o=>o.id===id);return o&&!/^base/.test(o.type)?{id,...SCENARIO.world(m,o)}:null;},seen=new Set(),points=[];
+  for(const r of [...s.victory.filter(r=>r.side===0&&(r.type==='capture'||r.type==='protect')),...s.defeat.filter(r=>r.side===1&&r.type==='capture')]){
+    const p=r.target&&!seen.has(r.target)&&pt(r.target);if(p){seen.add(r.target);points.push(p);}
+  }
+  const hq=s.defeat.find(r=>r.type==='capture'&&r.side===1),hqObj=hq&&m.objects.find(o=>o.id===hq.target);
+  return{points,hq:hqObj?SCENARIO.world(m,hqObj):{x:bases[0].x,y:bases[0].y},needsPoint:s.victory.some(r=>r.type==='capture'),limit:s.timeLimit||1500};
+}
+function scenarioEnemyPlan(known,intel,time,personality='steady'){
+  const m=activeScenario,s=m.scenario,P=ENEMY_PERSONALITIES[personality]||ENEMY_PERSONALITIES.steady,o=scenarioObjectives(m),idx=(Number(known.id.slice(1))||1)-1,
+    byDist=(a,b)=>dist(known,a)-dist(known,b),nearest=[...intel].sort(byDist)[0],
+    threat=intel.filter(c=>dist(c,bases[1])<220).sort(byDist)[0],
+    go=(g,task='移動')=>({goal:{x:g.x,y:g.y},task});
+  // Standing by (no plan returned) never arms the order/arrival machinery or disturbs the AI reaction cadence.
+  if(!threat&&!intel.length&&time<P.wait)return null;
+  if(personality==='rush'){
+    // Everything toward the nearest known enemy; with none known, go for the point the player must hold (else the player's base). Ignores base defence.
+    const target=nearest||(o.needsPoint&&o.points[idx%Math.max(1,o.points.length)])||o.hq;
+    return go(target);
+  }
+  if(personality==='hold'){
+    // Sit on own base (or, for the first unit, the point the player must capture) and strike only what comes within `alert`.
+    const post=idx===0&&o.needsPoint&&o.points[0]?o.points[0]:bases[1];
+    const prey=intel.filter(c=>dist(c,post)<P.alert).sort((a,b)=>dist(post,a)-dist(post,b))[0];
+    if(prey)return go(prey);
+    if(time>=Math.min(P.advanceAt,o.limit*.8))return go(nearest||o.hq);
+    return go(post,'固守');
+  }
+  if(personality==='grab'){
+    // Strategic objectives first, one per unit; a base threat pulls the last unit home. No objectives: nearest non-base place, then behave like rush.
+    if(threat&&idx>=2)return go(threat);
+    if(o.points.length)return go(o.points[idx%o.points.length]);
+    const places=m.objects.filter(x=>!/^base/.test(x.type)).map(x=>SCENARIO.world(m,x)).filter(p=>SCENARIO.speed(m,p)>0).sort(byDist);
+    return go(places[0]||nearest||o.hq);
+  }
+  // steady (previous behaviour): defend the base against a close threat, else advance on the mission targets.
+  const missions=[...s.defeat.filter(r=>r.type==='capture'&&r.side===1),...s.victory.filter(r=>r.type==='protect'&&r.side===0)],
+    chosen=missions[idx%Math.max(1,missions.length)],obj=chosen&&m.objects.find(x=>x.id===chosen.target);
+  return go(threat||(obj?SCENARIO.world(m,obj):nearest||bases[0]));
+}
+// In a scenario the random draw covers these personalities; elsewhere the original profiles.
+const originalResolveEnemyProfile=resolveEnemyProfile;
+resolveEnemyProfile=function(choice,rng=Math.random){
+  if(!activeScenario)return originalResolveEnemyProfile(choice,rng);
+  if(ENEMY_PERSONALITIES[choice])return choice;
+  const ids=Object.keys(ENEMY_PERSONALITIES);return ids[Math.min(ids.length-1,Math.floor(rng()*ids.length))];
+};
+function enemyProfileLabel(id){return(activeScenario&&ENEMY_PERSONALITIES[id]?.label)||ENEMY_PROFILES[id]?.label||id;}
 function checkScenario(dt){const result=SCENARIO.evaluate(activeScenario,game,dt,game.scenarioState??={});if(result){game.scenarioOutcome=result;finish(result==='win'?'我軍完成戰場任務！':result==='lose'?'敵軍達成目標，我軍任務失敗。':'戰場時限或同時勝敗，和局。');}}
 const originalFresh=fresh;fresh=function(){const g=originalFresh();if(!activeScenario)return g;const m=activeScenario;g.units=m.scenario.units.map(u=>{const p=SCENARIO.world(m,u);return unit(u.id,u.side,p.x,p.y,u.n);});
 g.units.push(...[0,1].flatMap(side=>[0,1,2].map(i=>unit((side?'es':'ps')+i,side,bases[side].x,bases[side].y,1,true))));g.next=Math.max(...g.units.filter(u=>u.side===0&&!u.scout).map(u=>Number(u.id.slice(1))))+1;g.scenarioState={};return g;};
@@ -4131,5 +4165,5 @@ window.DispatchBattle = {
 };
 
 // END SCENARIO ADAPTER
-layout();init();setEnemyProfile(pendingEnemyProfile,false);setAdjutant(adjutantId,false);layout();showStart();requestAnimationFrame(frame);
+layout();init();setAdjutant(adjutantId,false);layout();showStart();requestAnimationFrame(frame);
 </script></html>
