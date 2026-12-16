@@ -4016,6 +4016,8 @@ const originalResolveEnemyProfile=resolveEnemyProfile;
 resolveEnemyProfile=function(choice,rng=Math.random){
   if(!activeScenario)return originalResolveEnemyProfile(choice,rng);
   if(ENEMY_PERSONALITIES[choice])return choice;
+  // Test aid: ?enemy=steady|rush|hold|grab on the campaign (or battle) page forces a personality.
+  for(const w of [window,window.parent]){try{const f=new URLSearchParams(w.location.search).get('enemy');if(ENEMY_PERSONALITIES[f])return f;}catch(e){}}
   const ids=Object.keys(ENEMY_PERSONALITIES);return ids[Math.min(ids.length-1,Math.floor(rng()*ids.length))];
 };
 function enemyProfileLabel(id){return(activeScenario&&ENEMY_PERSONALITIES[id]?.label)||ENEMY_PROFILES[id]?.label||id;}
