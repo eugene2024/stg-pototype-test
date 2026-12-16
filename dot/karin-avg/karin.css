@@ -31,9 +31,8 @@
 .karin-reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 body[data-desktop="1"][data-board="dialogue"] #karin-launch{left:12px;bottom:12px;width:min(222px,18vw);height:132px}
 body[data-desktop="1"][data-board="dialogue"] #karin-launch span{padding:7px 10px;font-size:14px}
-body[data-desktop="1"][data-board="dialogue"] #feed{margin-left:30px;width:auto!important;right:12px!important}
-body[data-desktop="1"][data-board="dialogue"] #feed #reports{left:calc(-1 * var(--report-offset) - 35px)!important;height:calc(var(--report-height) - 144px)!important}
-body[data-desktop="1"][data-board="dialogue"] #command-dock{height:calc(100% - 88px - clamp(154px,26vh,205px))!important}
+body[data-desktop="1"][data-board="dialogue"] #feed{margin-inline:34px;width:auto!important;right:calc(clamp(208px,19vw,250px) + 24px)!important}
+body[data-desktop="1"][data-board="dialogue"] #feed #reports{left:calc(-1 * var(--report-offset) - 39px)!important;height:calc(var(--report-height) - 144px)!important}
 body[data-desktop="1"][data-board="dialogue"] #command-dock #desktop-tools{grid-template-columns:minmax(0,1fr) auto auto}
 body[data-desktop="1"][data-board="dialogue"] #command-dock #advance{grid-column:1/-1;grid-row:1;min-height:80px;font-size:20px}
 body[data-desktop="1"][data-board="dialogue"] #command-dock #board-layout{grid-column:1;grid-row:2}

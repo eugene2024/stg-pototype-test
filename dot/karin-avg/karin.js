@@ -9,13 +9,13 @@
  const previewPortrait=launch.querySelector('img'), reader=panel.querySelector('.karin-reader'), skipLine=panel.querySelector('[data-line-skip]');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let turn=0, answer=null, interrupt=null, anim=null, typing=null, finishLine=null;
- function reveal(line,then){
+ function reveal(line,then,pace=66){
    clearTimeout(typing); const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}).segment(line),x=>x.segment):Array.from(line);
    reader.textContent=line; msg.textContent=''; skipLine.hidden=false;
    let cursor=0;
    finishLine=()=>{clearTimeout(typing);typing=null;finishLine=null;msg.textContent=line;skipLine.hidden=true;then?.();};
-   const next=()=>{msg.textContent+=chars[cursor++];if(cursor>=chars.length){finishLine();return;}typing=setTimeout(next,/[。，！？、]/.test(chars[cursor-1])?90:32);};
-   if(reduced.matches||!chars.length)finishLine();else next();
+   const next=()=>{msg.textContent+=chars[cursor++];if(cursor>=chars.length){finishLine();return;}typing=setTimeout(next,/[。，！？、]/.test(chars[cursor-1])?110:pace);};
+   if(!chars.length)finishLine();else next();
  }
  skipLine.onclick=()=>{const activate=!panel.dataset.handoff;finishLine?.();if(activate)choices.firstElementChild?.focus({preventScroll:true});else handoff.focus({preventScroll:true});};
  function syncClock(){if(panel.hidden)return;panel.dataset.paused=String(game.paused);const label=(game.paused?'Ⅱ 戰役已暫停':'▶ 戰役仍在進行')+' · '+clock(game.time);if(status.textContent!==label)status.textContent=label;}
@@ -32,7 +32,7 @@
    if(anim||panel.hidden)return;
    clearTimeout(interrupt);interrupt=null;
    const done=()=>{hide();document.querySelector('#advance').focus({preventScroll:true});};
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
+   if(reduced.matches){done();return;}
    const a=panel.getBoundingClientRect(),b=launch.getBoundingClientRect(), dx=b.x+b.width/2-a.x-a.width/2,dy=b.y+b.height/2-a.y-a.height/2;
    anim=panel.animate([{transform:'translate(-50%, -50%)',opacity:1},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.1)',opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'});
    anim.onfinish=done;
@@ -41,7 +41,7 @@
  addEventListener('karin-decision-pause',()=>{
    if(panel.hidden||panel.dataset.handoff)return;
    panel.dataset.handoff='true';syncClock();
-   reveal('戰役那邊有變化。先回去看看吧，我在這裡等你。',()=>{interrupt=setTimeout(shrink,1350);});
+   reveal('戰役那邊有變化。先回去看看吧，我在這裡等你。',()=>{interrupt=setTimeout(shrink,1350);},44);
    choices.hidden=true;handoff.hidden=false;handoff.focus({preventScroll:true});
  });
  addEventListener('dispatch-battle-finished',()=>{hide();launch.hidden=true;});
