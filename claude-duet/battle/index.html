@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#192021"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>本陣軍報 · 戰場引擎</title>
-<style>
+<link rel="stylesheet" href="interlude.css"><style>
 :root{--ink:#e6dcc6;--gold:#edca86;--line:#72694f;--panel:rgba(24,31,30,.93)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -1031,7 +1031,7 @@ function drawScenarioLine(talk,kind) {
 }
 function nextScenarioComment(talk) {
   const turn=game.scenarioTalkCount=(game.scenarioTalkCount||0)+1;
-  if(turn%4===0)return drawScenarioLine(talk,'asides');
+  if(!campaignFieldOptions.interlude&&talk.asides?.length&&turn%4===0)return drawScenarioLine(talk,'asides');
   if(!game.scenarioDeadlineMentioned&&game.time>=activeScenario.scenario.timeLimit*.75){
     game.scenarioDeadlineMentioned=true;
     const goal=activeScenario.scenario.victory[0]?.target;
@@ -1062,7 +1062,7 @@ function chatLine() {
   return C.pool[(n*5+3)%C.pool.length];
 }
 function maybeChat() {
-  if(!game||game.over||game.reveal||game.time<45||scenarioTalkEnabled())return;
+  if(!game||game.over||game.reveal||game.time<45||scenarioTalkEnabled()||campaignFieldOptions.interlude)return;
   // Routine reports do not silence it; only recent important news or a recent chat does.
   if(game.time-(game.lastImportantAt??-1e9)<20||game.time-(game.lastChatAt??-1e9)<35)return;
   if(Object.values(game.own[0]).some(u=>u.engaged))return;
@@ -1154,6 +1154,7 @@ function pauseForReport(reason) {
   game.pauseReason=reason;
   simulationRemainder=0;
   if(typeof openUnread==='function')openUnread();   // read the build-up in order, ending on what stopped the clock
+  dispatchEvent(new Event('battle-interlude-pause'));
 }
 
 function clock(t) {
@@ -3822,7 +3823,9 @@ layout=function(){
     const pad=12,top=64,side=Math.min(222,Math.floor(w*.18)),roster=Math.min(250,Math.max(208,Math.floor(w*.19)));
     const center=side+2*pad,width=w-center-roster-2*pad;
     const speech=Math.min(205,Math.max(154,Math.round(h*.26)));
-    const reportsH=h-top-pad;
+    const hasInterlude=!!campaignFieldOptions.interlude;
+    const speechInset=hasInterlude?34:0;
+    const reportsH=h-top-pad-(hasInterlude?144:0);
     const speechY=h-speech-pad,mapH=Math.max(40,speechY-top-pad);
     const scale=Math.min(width/900,mapH/620),mw=900*scale,mh=620*scale;
     const ox=center+(width-mw)/2,oy=top+(mapH-mh)/2;
@@ -3830,10 +3833,10 @@ layout=function(){
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     const feed=$('#feed');
     feed.style.setProperty('--report-top',(top-speechY-feed.clientTop)+'px');
-    feed.style.setProperty('--report-offset',(center-pad)+'px');
+    feed.style.setProperty('--report-offset',(center+speechInset-pad)+'px');
     feed.style.setProperty('--report-width',side+'px');
     feed.style.setProperty('--report-height',reportsH+'px');
-    applyBox(feed,{left:center,top:speechY,width,height:speech});
+    applyBox(feed,{left:center+speechInset,top:speechY,width:width-2*speechInset,height:speech});
     applyBox($('#command-dock'),{left:w-pad-roster,top,width:roster,height:h-top-pad});
     $('#rail').style.flexDirection='column';$('#rail').style.flexWrap='nowrap';
     if(game){renderBubble();draw();}
@@ -4145,7 +4148,7 @@ if(uiStyle)document.body.dataset.uiStyle=uiStyle;else delete document.body.datas
 for(const side of [0,1])Object.assign(bases[side],SCENARIO.world(m,m.objects.find(o=>o.type==='base'+side)));
 for(const key of Object.keys(places))delete places[key];for(const o of m.objects){const key=o.type==='base0'?'camp':o.type==='base1'?'enemy-camp':'point:'+o.id;places[key]={...SCENARIO.world(m,o),label:o.name};}
 roadPaths.splice(0);$('#start-card').hidden=true;setStyle(uiStyle==='bohemian'?'wargame':(uiStyle||['ancient-japan','ukiyo-e'].includes(m.style))?'ancient-japan':'wargame',false);init();setMapMode('big');$('#scenario-summary').textContent='已載入：'+m.name+'\n勝利：'+m.scenario.victory.map(r=>SCENARIO.describe(m,r)).join('；')+'\n失敗：'+m.scenario.defeat.map(r=>SCENARIO.describe(m,r)).join('；')+'\n時限：'+m.scenario.timeLimit+' 秒；超時：'+({win:'勝利',lose:'失敗',draw:'平局'}[m.scenario.timeout]);for(const b of document.querySelectorAll('[data-units]'))b.disabled=true;}
-function restoreDefaultScenario(){activeScenario=null;campaignFieldOptions={};loadScenarioArtwork();delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
+function restoreDefaultScenario(){activeScenario=null;campaignFieldOptions={};dispatchEvent(new Event('battle-interlude-ready'));loadScenarioArtwork();delete document.body.dataset.uiStyle;originalWorld.bases.forEach((b,i)=>Object.assign(bases[i],b));for(const key of Object.keys(places))delete places[key];Object.assign(places,JSON.parse(JSON.stringify(originalWorld.places)));roadPaths.splice(0,roadPaths.length,...originalWorld.roads.map(p=>p.map(v=>({...v}))));for(const b of document.querySelectorAll('[data-units]'))b.disabled=false;$('#scenario-summary').textContent='預設戰場';$('#split-note').textContent='只能在開局、經過時間 00:00 且時間尚未流動前使用。';init();}
 function chooseScenario(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{if(!input.files[0])return;try{applyScenario(JSON.parse(await input.files[0].text()));closeSheet(false);}catch(e){const message='戰場匯入失敗：'+e.message;$('#scenario-error').textContent=message;$('#start-scenario-error').textContent=message;toast(message);}};input.click();}
 $('#load-scenario').onclick=chooseScenario;$('#start-load-scenario').onclick=chooseScenario;$('#reset-scenario').onclick=restoreDefaultScenario;
 
@@ -4160,6 +4163,7 @@ window.DispatchBattle = {
     applyScenario(map);
     if(options.showObjective)setMapMode('mini');
     closeSheet(false);
+    dispatchEvent(new Event('battle-interlude-ready'));
   },
   startReplay() {
     if (game.over && !game.reveal) toggleReplay();
@@ -4168,4 +4172,5 @@ window.DispatchBattle = {
 
 // END SCENARIO ADAPTER
 layout();init();setAdjutant(adjutantId,false);layout();showStart();requestAnimationFrame(frame);
-</script></html>
+</script>
+<script src="interlude.js"></script></html>

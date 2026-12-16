@@ -11,7 +11,6 @@ dialog{width:min(420px,calc(100vw - 32px));padding:28px;border:2px solid #b9a570
   background:linear-gradient(#f7ead2d9,#ddc8a6ed),url("../shared/assets/aged-washi.webp") center/cover;
 }
 .scenario-menu h1 {margin:0 0 32px;padding-bottom:12px;border-bottom:1px solid #9f8b6d;font:700 clamp(32px,6vw,60px)/1.2 Georgia,"Noto Serif CJK TC",serif}
-.scenario-menu .scenario-preview-label {display:inline-block;margin-inline-start:.35em;color:#604329;font:700 clamp(14px,2.4vw,20px)/1.4 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
 .scenario-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
 .scenario-card {display:grid;align-content:start;gap:10px;text-align:left;padding:22px;color:var(--ink);background:#faeed9;border:1px solid #9f8b6d;border-left:4px solid #823b2f;border-radius:0}
 .scenario-card:hover,.scenario-card:focus-visible {background:#fff6e4;outline:2px solid #823b2f;outline-offset:2px}
@@ -31,11 +30,13 @@ body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg
 body[data-campaign-theme="bohemian"] .avg :is(.avg-text,.avg-text.narr,.avg-prompt){color:#372319}
 body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn,.avg-mark span){background:#654735;color:#fff2d7;border-color:#ac8556}
 body[data-campaign-theme="bohemian"] .avg-ch img{border:1px solid #ad8a56;box-shadow:0 3px 14px #2b1a1477}
+.scenario-menu .scenario-preview-label {display:inline-block;margin-inline-start:.35em;color:#604329;font:700 clamp(14px,2.4vw,20px)/1.4 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
 </style>
 <body><header><strong id="title">戰役試玩</strong><span id="phase"></span><small id="stage-name"></small><nav><button id="scenarios" hidden>選擇劇本</button><button id="skip" hidden>進入後續劇情</button><label class="file-button" tabindex="0">載入設定<input id="load" type="file" accept=".json,application/json"></label><button id="export" hidden>匯出設定</button><button id="restart" hidden>重新開始</button></nav></header><main id="content"></main><dialog id="replay-dialog" aria-labelledby="replay-heading"><h2 id="replay-heading">會戰結束</h2><p id="replay-result"></p><p>準備好後，重現這場會戰的真實行動。</p><button id="start-replay">戰場重現</button></dialog><div id="error-box"><div id="error" role="alert" hidden></div></div><button id="dismiss-error" hidden>關閉錯誤</button>
 <script src="../avg/runtime.js"></script>
 <script src="../shared/mapmodel.js"></script>
 <script src="../shared/scenario.js"></script>
+<script src="src/interlude.js"></script>
 <script src="src/model.js"></script>
 <script src="src/app.js"></script>
 </body></html>

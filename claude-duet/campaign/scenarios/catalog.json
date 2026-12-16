@@ -7,7 +7,8 @@
     "config": "scenarios/nagakute/campaign.json",
     "battlefields": {
       "hotokegane": "scenarios/nagakute/battlefield.json"
-    }
+    },
+    "interludes": "scenarios/nagakute/interlude.json"
   },
   {
     "id": "kawanakajima",
@@ -17,7 +18,8 @@
     "config": "scenarios/kawanakajima/campaign.json",
     "battlefields": {
       "hachimanbara": "scenarios/kawanakajima/battlefield.json"
-    }
+    },
+    "interludes": "scenarios/kawanakajima/interlude.json"
   },
   {
     "id": "sudomer-1420",
@@ -25,6 +27,7 @@
     "subtitle": "1420 · 雙塘間的信",
     "summary": "在南波希米亞兩座魚塘間等候軍報，守住堤道，護住車隊集合地。",
     "config": "scenarios/sudomer-1420/campaign.json",
-    "battlefields": {}
+    "battlefields": {},
+    "interludes": "scenarios/sudomer-1420/interlude.json"
   }
 ]

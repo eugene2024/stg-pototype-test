@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const MAP = typeof module === 'object' && module.exports ? require('../../shared/mapmodel.js') : root.MAP;
+const INTERLUDE = typeof module === 'object' && module.exports ? require('./interlude.js') : root.BattleInterlude;
 function validate(c){
  const errors=[],add=s=>errors.push(s),plain=o=>o&&typeof o==='object'&&!Array.isArray(o);
  if(!plain(c)||c.format!=='dispatch-campaign'||c.version!==2)return ['需要 dispatch-campaign v2 設定'];
@@ -8,6 +9,7 @@ function validate(c){
  for(const k of ['stories','battlefields'])if(!plain(c[k]))add('缺少 '+k);
  if(errors.length)return errors;
  if(!Array.isArray(c.stages)||!c.stages.length)return ['缺少 stages'];
+ errors.push(...INTERLUDE.validate(c.interludes,c.stages));
  const stages=new Map();for(const s of c.stages){if(!plain(s)||typeof s.id!=='string'||!s.id){add('章節缺少 id');continue;}if(stages.has(s.id))add('重複章節 '+s.id);stages.set(s.id,s);}
  const link=(id,from)=>{if(typeof id!=='string'||!stages.has(id))add(from+' 指向不存在的章節 '+id);};link(c.start,'start');
  for(const [id,s] of stages){
@@ -23,7 +25,7 @@ function validate(c){
       (field.speed!==undefined&&![1,3,6,12,24].includes(field.speed))||
       (field.initialEnemyIntel!==undefined&&typeof field.initialEnemyIntel!=='boolean')||
       (field.showObjective!==undefined&&typeof field.showObjective!=='boolean')||
-      (field.talk!==undefined&&(!plain(field.talk)||!lines(field.talk.briefing)||!lines(field.talk.asides)||
+      (field.talk!==undefined&&(!plain(field.talk)||!lines(field.talk.briefing)||(field.talk.asides!==undefined&&!lines(field.talk.asides))||
         (field.talk.knowledge!==undefined&&!lines(field.talk.knowledge))||
         (field.talk.personality!==undefined&&(typeof field.talk.personality!=='string'||!field.talk.personality.trim()))))||
       (field.adjutantName!==undefined&&(typeof field.adjutantName!=='string'||field.adjutantName.length>48||!field.adjutantName.endsWith(' (夏凜)')))||
