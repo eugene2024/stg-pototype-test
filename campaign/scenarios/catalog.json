@@ -28,6 +28,6 @@
     "summary": "在南波希米亞兩座魚塘間等候軍報，守住堤道，護住車隊集合地。",
     "config": "scenarios/sudomer-1420/campaign.json",
     "battlefields": {},
-    "interludes": "scenarios/sudomer-1420/interlude.json"
+    "interludes": "scenarios/sudomer-1420/interlude.json?v=portrait2"
   }
 ]
