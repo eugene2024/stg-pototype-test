@@ -1,14 +1,20 @@
-#karin-launch[hidden],#karin-avg[hidden]{display:none!important}
-#karin-launch,#karin-avg{position:fixed;color:#282016;z-index:14}
-#karin-launch{left:12px;bottom:12px;min-height:42px;background:#ead9a9;border:1px solid #87623c;border-radius:18px;font-weight:700;box-shadow:0 4px 16px #1c160d70}
-#karin-avg{display:grid;grid-template-columns:minmax(68px,27%) 1fr;align-items:end;gap:12px;left:12px;bottom:62px;width:min(520px,54vw);max-height:55vh;box-sizing:border-box;overflow:auto;padding:12px;border:1px solid #82633e;border-radius:12px;box-shadow:0 5px 20px #1c160d77;background:#eadcb3 url('../../shared/assets/aged-washi.png') center/cover}
-#karin-avg img{width:100%;height:min(208px,31vh);object-fit:contain;object-position:bottom}
-#karin-avg header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#karin-avg header strong{color:#6f3027;font-size:1.15rem}
-#karin-avg header span{color:#4e402d;font-size:.8rem}
-#karin-avg header button{margin-left:auto}
-#karin-avg p{margin:.55em 0;line-height:1.45;font-size:clamp(13px,1.5vw,18px)}
-#karin-avg button{background:#f6eacb;border:1px solid #8a693f;color:#33251b;border-radius:6px;padding:5px 8px;min-height:32px}
-.karin-choices{display:flex;gap:5px;flex-wrap:wrap}
-@media(max-height:520px){#karin-launch{bottom:7px;min-height:36px}#karin-avg{bottom:48px;width:min(430px,58vw);max-height:52vh;padding:8px;gap:7px}#karin-avg img{height:min(132px,28vh)}}
-@media(orientation:portrait){#karin-avg{width:calc(100vw - 24px);max-height:44vh}}
+#karin-launch[hidden],#karin-avg[hidden],#karin-handoff[hidden]{display:none!important}
+#karin-launch,#karin-avg{position:fixed;z-index:14}
+#karin-launch{left:12px;bottom:12px;min-height:42px;color:#282016;background:#ead9a9;border:1px solid #87623c;border-radius:18px;font-weight:700;box-shadow:0 4px 16px #1c160d70}
+#karin-avg{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(1050px,88vw);height:min(700px,87vh);box-sizing:border-box;isolation:isolate;overflow:hidden;border:1px solid #c5a97e;border-radius:12px;color:#fff3d9;background:#45372c url('pavilion.webp') center/cover;box-shadow:0 12px 48px #17120de0}
+#karin-avg::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#1719128c,transparent 32%,transparent 56%,#171912b0)}
+#karin-avg img{position:absolute;right:11%;bottom:13%;height:79%;width:38%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 12px #130e0980);pointer-events:none}
+#karin-avg header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:absolute;inset:12px 14px auto}
+#karin-avg [data-status]{font-size:clamp(12px,2vw,16px);font-weight:700;background:#26352aeb;border:1px solid #b8d2a4;border-radius:16px;padding:6px 12px;font-variant-numeric:tabular-nums}
+#karin-avg[data-paused=true] [data-status]{background:#6e3c23;border-color:#f6cd87}
+#karin-avg .karin-script{position:absolute;inset:auto 4% 5%;border:1px solid #aa8e5b;border-radius:6px;background:#221711ef;box-shadow:0 5px 24px #140c076f;padding:10px 16px}
+#karin-avg .karin-name{color:#f1d5a4;font-weight:700;letter-spacing:.14em}
+#karin-avg p{margin:.4em 0 .55em;line-height:1.4;font-size:clamp(14px,2.35vw,24px)}
+#karin-avg button{color:#33251b;background:#f6eacb;border:1px solid #a98a60;border-radius:5px;padding:5px 11px;min-height:35px}
+#karin-avg button:focus-visible{outline:2px solid #d7b06b;outline-offset:2px}
+.karin-choices{display:flex;gap:6px;flex-wrap:wrap}
+#karin-avg[data-handoff=true] .karin-script{border-color:#ffcb73}
+@media(max-height:520px){#karin-launch{bottom:7px;min-height:36px}#karin-avg header{inset:7px 9px auto}#karin-avg img{bottom:16%;right:10%;height:75%}#karin-avg .karin-script{bottom:4%;padding:7px 10px}#karin-avg button{min-height:30px}}
+@media(orientation:portrait){#karin-avg{width:92vw;height:73vh}#karin-avg img{right:16%;bottom:25%;width:64%;height:68%}}
+
+.karin-choices[hidden]{display:none}
