@@ -18,3 +18,31 @@
 @media(orientation:portrait){#karin-avg{width:92vw;height:73vh}#karin-avg img{right:16%;bottom:25%;width:64%;height:68%}}
 
 .karin-choices[hidden]{display:none}
+
+/* Isolated playtest: reserve real desk space for the AVG thumbnail. */
+#karin-launch{padding:0;border-radius:7px;overflow:hidden;isolation:isolate;color:#fff3df;background:#45372c url('pavilion.webp') center/cover;width:112px;height:64px;text-align:left}
+#karin-launch img{position:absolute;inset:3% auto 22% 50%;transform:translateX(-50%);height:75%;width:54%;object-fit:contain}
+#karin-launch span{position:absolute;inset:auto 0 0;padding:3px 7px;color:#fff3df;background:#221711eb;border-top:1px solid #b99560;white-space:nowrap;font-size:12px;line-height:1.25}
+#karin-launch:focus-visible{outline:2px solid #f1cd8d;outline-offset:2px}
+#karin-avg .karin-cast{position:absolute;inset:8% 4% 13%;display:flex;justify-content:center;align-items:end;gap:3%}
+#karin-avg .karin-cast img{position:static;width:44%;height:100%;min-width:0;object-fit:contain}
+#karin-avg p{min-height:2.8em}
+#karin-avg [data-line-skip][hidden],#karin-avg .karin-choices[hidden]{display:none!important}
+.karin-reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+body[data-desktop="1"][data-board="dialogue"] #karin-launch{left:12px;bottom:12px;width:min(222px,18vw);height:132px}
+body[data-desktop="1"][data-board="dialogue"] #karin-launch span{padding:7px 10px;font-size:14px}
+body[data-desktop="1"][data-board="dialogue"] #feed{margin-left:30px;width:auto!important;right:12px!important}
+body[data-desktop="1"][data-board="dialogue"] #feed #reports{left:calc(-1 * var(--report-offset) - 35px)!important;height:calc(var(--report-height) - 144px)!important}
+body[data-desktop="1"][data-board="dialogue"] #command-dock{height:calc(100% - 88px - clamp(154px,26vh,205px))!important}
+body[data-desktop="1"][data-board="dialogue"] #command-dock #desktop-tools{grid-template-columns:minmax(0,1fr) auto auto}
+body[data-desktop="1"][data-board="dialogue"] #command-dock #advance{grid-column:1/-1;grid-row:1;min-height:80px;font-size:20px}
+body[data-desktop="1"][data-board="dialogue"] #command-dock #board-layout{grid-column:1;grid-row:2}
+body[data-desktop="1"][data-board="dialogue"] #command-dock #await{grid-column:2;grid-row:2}
+body[data-desktop="1"][data-board="dialogue"] #command-dock #gear{grid-column:3;grid-row:2}
+@media(max-width:999px) and (orientation:landscape){
+ body[data-desktop="0"] #karin-launch{left:8px;bottom:8px;width:108px}
+ body[data-desktop="0"][data-view="mini"] #cmdbar{left:122px!important;width:max(118px,calc(100vw - clamp(220px,40vw,340px) - 139px))!important;overflow-y:auto}
+ body[data-desktop="0"] #cmdbar .row{flex-wrap:wrap}
+ body[data-desktop="0"] #feed:not([data-hist="1"]) #reports{max-height:56%;overflow:hidden}
+ body[data-desktop="0"] #adjbox{min-height:64px}
+}
