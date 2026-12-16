@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "scenes": {
+    "field": {
+      "title": "夏凜・軍帳",
+      "background": "scenarios/nagakute/art/avg-pavilion.webp",
+      "lead": "karin",
+      "characters": {
+        "karin": {
+          "name": "夏凜",
+          "image": "../shared/assets/sengoku-adjutant.webp"
+        }
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "茶又泡濃了。嫌苦的話，我先喝一口。",
+          "choices": [
+            {
+              "label": "一人一半？",
+              "to": "reply-1"
+            },
+            {
+              "label": "等你有空，再一起喝。",
+              "to": "reply-2"
+            },
+            {
+              "label": "聊聊別的",
+              "to": "aside-1"
+            }
+          ]
+        },
+        "reply-1": {
+          "text": "那你先喝。你每次都把茶放到涼。"
+        },
+        "reply-2": {
+          "text": "好。這回我把杯子留在這裡。"
+        },
+        "aside-1": {
+          "text": "茶放在御旗山麓那份回報旁邊。你先喝吧，有人回來我會叫你。",
+          "next": "aside-2"
+        },
+        "aside-2": {
+          "text": "這份回報還沒同步到圖上……我是說，墨還沒乾。先別把舊的位置當成新的。",
+          "next": "aside-3"
+        },
+        "aside-3": {
+          "text": "到池邊的人鞋都濕了。我在帳口放了塊乾布，誰回來就先擦一下，免得在圖上踩出另一條河。",
+          "next": "aside-4"
+        },
+        "aside-4": {
+          "text": "我以前替人練過……我是說，陪人演練過報信。第一趟能說清楚何時、何地、看見誰，就很不錯了。",
+          "next": "aside-5"
+        },
+        "aside-5": {
+          "text": "茶又泡濃了。等仗打完我就練習少放一點茶葉；現在你要是嫌苦，我可以先幫你喝一口。"
+        }
+      }
+    }
+  }
+}

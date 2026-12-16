@@ -30,7 +30,7 @@ function renderStage(){
   frame.id='battle-frame';
   frame.title='戰場：'+map.name;
   frame.style.visibility='hidden';
-  frame.src='../battle/index.html';
+  frame.src='../battle/index.html?v=avg1';
   readyTimer=setTimeout(()=>{if(currentEpoch===epoch)showError('戰場載入逾時，請重新開始。');},15000);
   frame.addEventListener('load',()=>{
    if(currentEpoch!==epoch)return;
@@ -47,6 +47,13 @@ function renderStage(){
     });
     battle.addEventListener('dispatch-battle-replay-complete',()=>{if(currentEpoch===epoch)continueStory();});
     const fieldOptions={...stage.fieldOptions};
+    const scene=campaign.config.interludes?.scenes[stage.id];
+    if(scene){
+     const url=p=>new URL(p,location.href).href;
+     fieldOptions.interlude={...scene,background:url(scene.background),
+      characters:Object.fromEntries(Object.entries(scene.characters).map(([id,c])=>[id,{...c,image:url(c.image)}])),
+      nodes:Object.fromEntries(Object.entries(scene.nodes).map(([id,n])=>[id,n.background?{...n,background:url(n.background)}:n]))};
+    }
     for(const key of ['portrait','mapArt','mapSprites','moveHand'])if(fieldOptions[key])fieldOptions[key]=new URL(fieldOptions[key],location.href).href;
     battle.DispatchBattle.start(map,fieldOptions);
     frame.style.visibility='';
@@ -119,7 +126,7 @@ async function showScenarios() {
  $('#content').append(menu);
  heading.focus();
  try {
-  catalog??=await readJSON('scenarios/catalog.json');
+  catalog??=await readJSON('scenarios/catalog.json?v=avg1');
   if(menuEpoch!==epoch)return;
   for(const item of catalog){
    const card=document.createElement('button');
@@ -141,12 +148,14 @@ async function loadScenario(item,list,menuEpoch,selected) {
  cards.forEach(card=>{card.disabled=true;});
  $('#phase').textContent='讀取劇本';
  try {
-  const [config,maps]=await Promise.all([
+  const [config,maps,interludes]=await Promise.all([
    readJSON(item.config),
-   Promise.all(Object.entries(item.battlefields).map(async ([id,url])=>[id,await readJSON(url)]))
+   Promise.all(Object.entries(item.battlefields).map(async ([id,url])=>[id,await readJSON(url)])),
+   item.interludes ? readJSON(item.interludes) : undefined
   ]);
   if(menuEpoch!==epoch)return;
   config.battlefields={...config.battlefields,...Object.fromEntries(maps)};
+  if(interludes!==undefined)config.interludes=interludes;
   openCampaign(config);
  }catch(error){if(menuEpoch===epoch)showError('劇本載入失敗：'+error.message);}
  finally{

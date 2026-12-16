@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "scenes": {
+    "field": {
+      "title": "瑪爾凱塔（夏凜）・車旁",
+      "background": "scenarios/sudomer-1420/art/ponds.webp",
+      "lead": "karin",
+      "characters": {
+        "karin": {
+          "name": "瑪爾凱塔 (夏凜)",
+          "image": "scenarios/sudomer-1420/art/portrait-1.webp"
+        }
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "這是最後一張乾紙。到塔博爾之後，你想先寫給誰？",
+          "choices": [
+            {
+              "label": "寫給家裡，說我到了。",
+              "to": "reply-1"
+            },
+            {
+              "label": "先留給你。",
+              "to": "reply-2"
+            },
+            {
+              "label": "聊聊別的",
+              "to": "aside-1"
+            }
+          ]
+        },
+        "reply-1": {
+          "text": "那第一句就寫「我到了」。剩下的，等你喝口熱湯再慢慢寫。"
+        },
+        "reply-2": {
+          "text": "那我可要寫一張買墨壺的單子。還得註明：蓋子真的能蓋緊。"
+        },
+        "aside-1": {
+          "text": "我的筆常被帕維爾借走。他每次都說只借一下，回來時卻比人還晚。",
+          "next": "aside-2"
+        },
+        "aside-2": {
+          "text": "我把乾紙藏在斗篷裡。要是我不脫斗篷，不是怕冷，是怕紙先濕。",
+          "next": "aside-3"
+        },
+        "aside-3": {
+          "text": "等到了塔博爾，我想買一把有蓋的墨壺。車一顛，我的字就能比前線還亂。",
+          "next": "aside-4"
+        },
+        "aside-4": {
+          "text": "我會把最難辨認的地名抄兩遍。要是第二遍還寫錯，那張紙就歸我，不算在你頭上。",
+          "next": "aside-5"
+        },
+        "aside-5": {
+          "text": "有空提醒我把晚飯吃掉。上回我把麵包當鎮紙，等價的好處只有那張紙沒被吹走。",
+          "next": "aside-6"
+        },
+        "aside-6": {
+          "text": "我不擅長算誰會贏，倒擅長算還有幾張乾紙。別問後者，數起來比我希望的少。"
+        }
+      }
+    }
+  }
+}

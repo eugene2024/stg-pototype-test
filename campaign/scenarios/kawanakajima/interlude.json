@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "scenes": {
+    "field": {
+      "title": "夏凜・霧中片刻",
+      "background": "scenarios/kawanakajima/art/hachimanbara.webp",
+      "lead": "karin",
+      "characters": {
+        "karin": {
+          "name": "夏凜",
+          "image": "scenarios/kawanakajima/portraits/rin.webp"
+        }
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "霧這麼重，我剛才還把河聲聽成雨。你喜歡下雨嗎？",
+          "choices": [
+            {
+              "label": "喜歡。雨聲讓人睡得著。",
+              "to": "reply-1"
+            },
+            {
+              "label": "只喜歡有屋簷的時候。",
+              "to": "reply-2"
+            },
+            {
+              "label": "聊聊別的",
+              "to": "aside-1"
+            }
+          ]
+        },
+        "reply-1": {
+          "text": "我也是。雨一落下來，才覺得今天的事可以先放一放。"
+        },
+        "reply-2": {
+          "text": "那等霧散了，我們去找個漏雨少一點的屋簷。"
+        },
+        "aside-1": {
+          "text": "茶先放著吧，霧裡聽聲音反而比較清楚。",
+          "next": "aside-2"
+        },
+        "aside-2": {
+          "text": "我把信紙夾在袖子裡，省得霧一重就沾水。就是一抬手會沙沙響，總有人以為我又收到新消息。",
+          "next": "aside-3"
+        },
+        "aside-3": {
+          "text": "這霧真想調高一點對比……我是說，換張淺一點的紙。你剛才有聽見前半句嗎？",
+          "next": "aside-4"
+        },
+        "aside-4": {
+          "text": "我緊張的時候會把筆排得很整齊。你要是看到它們歪了，大概是我終於有空喝茶了。",
+          "next": "aside-5"
+        },
+        "aside-5": {
+          "text": "河聲聽久了有點像雨。我小時候怕打雷，遇到下雨反倒睡得很好。今天就先別叫我睡了。"
+        }
+      }
+    }
+  }
+}
