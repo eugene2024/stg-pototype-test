@@ -3290,9 +3290,29 @@ function renderCmdbar() {
     if(reform)add('♻ 整隊',()=>reformUnit(selected),'primary');
     if(plan)add('撤銷計畫',()=>{delete plans[selected];refresh();draw();});
     if(scout&&scoutLoop(selected))add('停止循環',()=>stopScoutLoop(selected));
+    if(scout&&!plan)add('💡 建議選點',suggestScout).id='suggest-scout';
     add('🎯 精確位置',startPrecise).id='precise';
   }
   bar.append(cap);bar.append(row);
+}
+// Suggest a scouting spot from what the player already knows (stale enemy reports, landmarks). Never reads hidden enemy state; the player still confirms.
+function suggestScoutSpot(id) {
+  const known=game.own[0][id];if(!known)return null;
+  const ok=p=>!activeScenario||!!SCENARIO.route(activeScenario,known,p);
+  const stale=Object.values(game.intel[0]).filter(r=>r.side!==0&&r.id.startsWith('e')&&!r.id.startsWith('es')&&r.n>0&&!r.routing&&!r.escaped&&game.time-r.at>=15&&ok(r))
+    .sort((a,b)=>a.at-b.at)[0];
+  if(stale){const age=Math.round(game.time-stale.at);return{x:stale.x,y:stale.y,label:describePoint(stale).label,reason:'最後敵情已過 '+age+' 秒，建議再確認'};}
+  game.suggested=game.suggested||{};
+  const troops=Object.values(game.own[0]).filter(r=>!r.scout&&r.n>0);
+  const near=p=>Math.min(...troops.map(r=>dist(r,p)),Infinity);
+  const spot=Object.values(places).filter(pl=>!game.suggested[pl.label]&&near(pl)>=100&&ok(pl)).sort((a,b)=>near(a)-near(b))[0];
+  return spot?{x:spot.x,y:spot.y,label:spot.label,reason:'尚未建議過的地標，離本隊最近'}:null;
+}
+function suggestScout() {
+  const sp=suggestScoutSpot(selected);
+  if(!sp){toast('目前沒有合適的建議，請自行選點');return;}
+  game.suggested=game.suggested||{};game.suggested[sp.label]=1;
+  setDraft({x:sp.x,y:sp.y,label:sp.label});toast('建議：'+sp.label+'（'+sp.reason+'）。確認請選偵查方式，不要可按 ✕');
 }
 function startPrecise() {preciseFlow=true;setMapMode('big');}
 
