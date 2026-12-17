@@ -78,7 +78,7 @@
             {
               "t": "say",
               "who": "rin",
-              "text": "我們有二十分鐘。要拿下佛ヶ根，附近的兵力得比對方多，而且進到佛ヶ根附近後連續守住兩分鐘。敵人追上來、把我們的優勢打掉，時間就要重算。敵軍也得削減到開局兵力的六成以下（含六成），才算勝利。"
+              "text": "我們有四十分鐘。要拿下佛ヶ根，附近的兵力得比對方多，而且進到佛ヶ根附近後連續守住兩分鐘。敵人追上來、把我們的優勢打掉，時間就要重算。敵軍也得削減到開局兵力的六成以下（含六成），才算勝利。"
             },
             {
               "t": "say",
@@ -230,7 +230,7 @@
         "mapArt": "scenarios/nagakute/art/battle-map.webp",
         "mapArtMode": "illustration",
         "adjutant": "nagakute",
-        "speed": 6,
+        "speed": 3,
         "portrait": "../shared/assets/sengoku-adjutant.webp",
         "initialEnemyIntel": false,
         "showObjective": true,

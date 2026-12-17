@@ -4,9 +4,9 @@
     "title": "長久手之戰",
     "subtitle": "1584 · 佛ヶ根",
     "summary": "由御旗山麓出發，先查明林後動向，再決定從哪條路奪取佛ヶ根。",
-    "config": "scenarios/nagakute/campaign.json",
+    "config": "scenarios/nagakute/campaign.json?v=pace2",
     "battlefields": {
-      "hotokegane": "scenarios/nagakute/battlefield.json"
+      "hotokegane": "scenarios/nagakute/battlefield.json?v=pace2"
     },
     "interludes": "scenarios/nagakute/interlude.json"
   },
@@ -15,9 +15,9 @@
     "title": "第四次川中島之戰",
     "subtitle": "1561 · 八幡原晨霧",
     "summary": "偵查霧中的兩處渡點，搶下土堤，同時守住通往雨宮渡口的退路。",
-    "config": "scenarios/kawanakajima/campaign.json",
+    "config": "scenarios/kawanakajima/campaign.json?v=pace2",
     "battlefields": {
-      "hachimanbara": "scenarios/kawanakajima/battlefield.json"
+      "hachimanbara": "scenarios/kawanakajima/battlefield.json?v=pace2"
     },
     "interludes": "scenarios/kawanakajima/interlude.json"
   },
@@ -26,7 +26,7 @@
     "title": "蘇多梅日之戰",
     "subtitle": "1420 · 雙塘間的信",
     "summary": "在南波希米亞兩座魚塘間等候軍報，守住堤道，護住車隊集合地。",
-    "config": "scenarios/sudomer-1420/campaign.json",
+    "config": "scenarios/sudomer-1420/campaign.json?v=pace2",
     "battlefields": {},
     "interludes": "scenarios/sudomer-1420/interlude.json?v=portrait2"
   }

@@ -86,7 +86,7 @@
   ],
   "scenario": {
     "version": 1,
-    "timeLimit": 1440,
+    "timeLimit": 2880,
     "timeout": "draw",
     "victoryMode": "all",
     "defeatMode": "any",

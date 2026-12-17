@@ -255,7 +255,7 @@
             {
               "t": "say",
               "who": "marketa",
-              "text": "車隊集合地失守或我方部隊全滅就敗。九分半還沒做到，算和局。戰後我會把簿上的時間，和回放裡真正發生的事對在一起。"
+              "text": "車隊集合地失守或我方部隊全滅就敗。十九分鐘還沒做到，算和局。戰後我會把簿上的時間，和回放裡真正發生的事對在一起。"
             },
             {
               "t": "end"
@@ -599,7 +599,7 @@
       ],
       "scenario": {
         "version": 1,
-        "timeLimit": 570,
+        "timeLimit": 1140,
         "timeout": "draw",
         "victoryMode": "all",
         "defeatMode": "any",
