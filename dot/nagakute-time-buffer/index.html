@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰役試玩</title>
+<base href="../../campaign/">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;background:#0b1330;color:#f3e8cf;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:48px minmax(0,1fr)}header{display:flex;gap:12px;align-items:center;padding:6px 12px;border-bottom:1px solid #66614f;background:#172336}header strong{font-size:15px}#stage-name{color:#b6bed2;font-size:11px}nav{margin-left:auto;display:flex;gap:6px;align-items:center}button,.file-button{font:inherit;background:#273b59;color:#f3e8cf;border:1px solid #7c8ca6;border-radius:4px;padding:5px 10px;cursor:pointer;min-height:32px}#load{display:none}#content{position:relative;min-height:0;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}.finish{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;text-align:center}#error-box{position:fixed;top:58px;left:10%;right:10%;z-index:100;pointer-events:none}#error{background:#622f2f;color:#fff1e8;padding:16px;border:1px solid #ffb9a1;white-space:pre-line;max-height:65vh;overflow:auto;pointer-events:auto}#dismiss-error{position:fixed;right:12px;bottom:12px;z-index:101}#phase{background:#35412f;border-radius:3px;padding:4px 8px;white-space:nowrap}button:focus-visible,.file-button:focus-within{outline:3px solid #ffda70}@media(max-width:700px){body{grid-template-rows:84px minmax(0,1fr)}header{flex-wrap:wrap;gap:5px;padding:4px 8px}header strong{font-size:12px}nav{width:100%;justify-content:flex-end}nav button,.file-button{font-size:11px;min-height:30px;padding:4px 7px}#stage-name{display:none}}
+dialog{width:min(420px,calc(100vw - 32px));padding:28px;border:2px solid #b9a570;border-radius:10px;background:#172336;color:#f3e8cf;text-align:center;box-shadow:0 16px 60px #0009}dialog::backdrop{background:#050914b8}dialog h2{margin:0 0 16px}dialog p{line-height:1.7}#start-replay{margin-top:10px;min-width:180px;min-height:48px;font-size:18px;background:#925936;border-color:#e6bb78}
+
+.scenario-menu {
+  --ink:#312a22;
+  min-height:100%;
+  padding:clamp(24px,7vw,90px) max(22px,calc((100% - 64rem)/2));
+  color:var(--ink);
+  background:linear-gradient(#f7ead2d9,#ddc8a6ed),url("../shared/assets/aged-washi.webp") center/cover;
+}
+.scenario-menu h1 {margin:0 0 32px;padding-bottom:12px;border-bottom:1px solid #9f8b6d;font:700 clamp(32px,6vw,60px)/1.2 Georgia,"Noto Serif CJK TC",serif}
+.scenario-menu .scenario-preview-label {display:inline-block;margin-inline-start:.35em;color:#604329;font:700 clamp(14px,2.4vw,20px)/1.4 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
+.scenario-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.scenario-card {display:grid;align-content:start;gap:10px;text-align:left;padding:22px;color:var(--ink);background:#faeed9;border:1px solid #9f8b6d;border-left:4px solid #823b2f;border-radius:0}
+.scenario-card:hover,.scenario-card:focus-visible {background:#fff6e4;outline:2px solid #823b2f;outline-offset:2px}
+.scenario-card strong {font:700 26px/1.25 Georgia,"Noto Serif CJK TC",serif}
+.scenario-card small {font-size:13px;color:#743c32}
+.scenario-card span {font-size:14px;line-height:1.6}
+body[data-phase="select"] #content {overflow:auto}
+@media(max-width:700px){body{grid-template-rows:auto minmax(0,1fr)}nav{flex-wrap:wrap}}
+/* Sudomer ink and tempera. The scenario picker remains shared. */
+body[data-campaign-theme="bohemian"]{--boh-paper:#eadfc0;--boh-ink:#352c22;--boh-rule:#766147;--boh-vellum:url("scenarios/sudomer-1420/art/panel-vellum.webp");font-family:"Noto Serif TC",Georgia,serif;background:#444932;color:var(--boh-ink)}
+body[data-campaign-theme="bohemian"] :is(header,dialog){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;border-color:var(--boh-rule);color:var(--boh-ink)}
+body[data-campaign-theme="bohemian"] :is(#stage-name,.avg-text,.avg-text.narr,.avg-prompt){color:#392d22}
+body[data-campaign-theme="bohemian"] :is(button,.file-button,#phase,.avg-mark span){background:#e3d4ad;color:#392c22;border-color:#79654a}
+body[data-campaign-theme="bohemian"] :is(#start-replay,.avg-name){background:#744b3c!important;color:#fff1d2;border-color:#4d3825}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-box,.avg-panel,.avg-card,.avg-map-cap){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;color:var(--boh-ink);border:2px solid var(--boh-rule);box-shadow:0 2px 0 #312b2677}
+body[data-campaign-theme="bohemian"] .avg .avg-choices{background:#e2d6b889}
+body[data-campaign-theme="bohemian"] .avg .avg-prompt{background:#ebe0c4e8;padding:.35em .65em;border:1px solid #79654a}
+body[data-campaign-theme="bohemian"] .avg :is(.avg-btn,.avg-menu-btn){background:var(--boh-paper) var(--boh-vellum) center/100% 100%;color:#392c22;border-color:#79654a}
+body[data-campaign-theme="bohemian"] .avg .avg-ch img{border:0;box-shadow:none;filter:drop-shadow(1px 2px 0 #322b225e)}
+body[data-campaign-theme="bohemian"] .avg .avg-ch.dim{filter:brightness(.84) saturate(.83)}
+body[data-campaign-theme="bohemian"] .avg-map-wrap{border-color:#786047;background:#bcbb90}
+body[data-campaign-theme="bohemian"] .avg-mark i{background:#a25f40;border-color:#eaddb7}
+body[data-campaign-theme="bohemian"] .finish{background:var(--boh-paper) var(--boh-vellum) center/cover;color:var(--boh-ink)}
+</style>
+<body><header><strong id="title">戰役試玩</strong><span id="phase"></span><small id="stage-name"></small><nav><button id="scenarios" hidden>選擇劇本</button><button id="skip" hidden>進入後續劇情</button><label class="file-button" tabindex="0">載入設定<input id="load" type="file" accept=".json,application/json"></label><button id="export" hidden>匯出設定</button><button id="restart" hidden>重新開始</button></nav></header><main id="content"></main><dialog id="replay-dialog" aria-labelledby="replay-heading"><h2 id="replay-heading">會戰結束</h2><p id="replay-result"></p><p>準備好後，重現這場會戰的真實行動。</p><button id="start-replay">戰場重現</button></dialog><div id="error-box"><div id="error" role="alert" hidden></div></div><button id="dismiss-error" hidden>關閉錯誤</button>
+<script src="../avg/runtime.js"></script>
+<script src="../shared/mapmodel.js"></script>
+<script src="../shared/scenario.js"></script>
+<script src="src/interlude.js?v=avg1"></script>
+<script src="src/model.js?v=avg1"></script>
+<script src="../dot/nagakute-time-buffer/app.js"></script>
+</body></html>

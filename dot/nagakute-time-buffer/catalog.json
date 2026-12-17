@@ -1,0 +1,13 @@
+[
+  {
+    "id": "nagakute",
+    "title": "長久手之戰",
+    "subtitle": "1584 · 佛ヶ根｜25 分鐘試玩",
+    "summary": "多 5 分鐘留給夏凜與戰場。守住佛ヶ根兩分鐘且敵軍剩餘兵力不超過六成，仍須同時成立。",
+    "config": "../dot/nagakute-time-buffer/campaign.json",
+    "battlefields": {
+      "hotokegane": "../dot/nagakute-time-buffer/battlefield.json"
+    },
+    "interludes": "scenarios/nagakute/interlude.json"
+  }
+]
