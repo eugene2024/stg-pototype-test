@@ -24,6 +24,7 @@ button.active{background:#77582b;border-color:#c0a069}
 #pause-pill[data-phase=running]{background:#244a3d;color:#c6f2d1;border-color:#5f9c82}
 #pause-pill[data-phase=ended],#pause-pill[data-phase=replay]{background:#3d3a45;color:#e2dcec}
 #await{box-shadow:0 2px 8px #0006}
+#auto-scout{font-size:12px;min-height:30px}#auto-scout[data-mode=auto]{background:#28796c;color:#fff;font-weight:700}
 #stage #advance[data-reminder="gold"]{
   background:#f9d47a;color:#342417;border-color:#7e4b24;outline:2px solid #f8cf76;
 }
@@ -528,7 +529,7 @@ body[data-ui-style="bohemian"] #replay-bar{background:none;box-shadow:none}
 <canvas id="map" aria-label="軍議地圖"></canvas>
 <div id="landmark-tooltip" role="tooltip" hidden></div>
 
-<div id="clock"><button id="pause-pill" type="button"></button><button id="advance" class="primary" type="button"></button><button id="await" type="button" aria-label="等候下一封軍報">⏭ 等報</button><button id="mapmode" type="button">⤢ 大地圖</button><div id="hint" role="status"><span id="hint-text"></span><button id="reform" type="button" hidden>♻ 整隊（保留80%）</button><button id="end-chip" type="button" hidden>⚑ 戰事結束・開啟結果</button></div></div>
+<div id="clock"><button id="pause-pill" type="button"></button><button id="advance" class="primary" type="button"></button><button id="auto-scout" type="button" aria-pressed="false"></button><button id="await" type="button" aria-label="等候下一封軍報">⏭ 等報</button><button id="mapmode" type="button">⤢ 大地圖</button><div id="hint" role="status"><span id="hint-text"></span><button id="reform" type="button" hidden>♻ 整隊（保留80%）</button><button id="end-chip" type="button" hidden>⚑ 戰事結束・開啟結果</button></div></div>
 
 <div id="desktop-tools"><button id="board-layout" type="button" aria-pressed="false">地圖下方對話</button><small id="desktop-shortcuts">1–7 選隊 · Enter 排入 · Space 推進／暫停 · Esc 取消</small></div><div id="desktop-help">1–7 選部隊 · Enter 排入前往／循環偵查 · Space 繼續／暫停 · Esc 取消 · 右鍵取消草案</div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1520,6 +1521,7 @@ function step(dt) {
   updateEngagements();
   fight(dt);
   for (const u of game.units.filter(u=>u.n>0 && !u.escaped)) observe(u);
+  autoScoutTick();
   if (game.time>=game.aiNext) { ai(); game.aiNext = game.time+.5; }
   if(activeScenario){checkScenario(dt);}else{
   const troops = activeTroops();
@@ -3211,6 +3213,7 @@ function refresh() {
   }
   refreshPill();
   $('#await').disabled=game.over||game.reveal;
+  {const a=$('#auto-scout');a.disabled=game.over||game.reveal;a.setAttribute('aria-pressed',String(!!game.autoScout));a.dataset.mode=game.autoScout?'auto':'manual';a.textContent=game.autoScout?'🤖 全自動斥候：開（點擊改手動）':'✋ 手動斥候（點擊改全自動）';}
   const planned=Object.keys(plans).length;
   $('#advance').disabled=game.over||game.reveal;$('#advance').textContent=game.paused?'▶ 繼續'+(planned?' ·'+planned:''):'⏸ 暫停';$('#advance').dataset.state=game.paused?'paused':'running';
   let hint='';
@@ -3313,6 +3316,57 @@ function suggestScout() {
   if(!sp){toast('目前沒有合適的建議，請自行選點');return;}
   game.suggested=game.suggested||{};game.suggested[sp.label]=1;
   setDraft({x:sp.x,y:sp.y,label:sp.label});toast('建議：'+sp.label+'（'+sp.reason+'）。確認請選偵查方式，不要可按 ✕');
+}
+// Full-auto scouting: idle scouts rest at camp, then pick a spread-out destination on their own.
+// Uses only places/roads/reports the player already knows; never reads hidden enemy state.
+const AUTO_SCOUT_REST=12;   // battlefield seconds a scout rests at camp before departing
+function autoScoutPick(u) {
+  const known=game.own[0][u.id];if(!known)return null;
+  const ok=p=>!activeScenario||!!SCENARIO.route(activeScenario,known,p);
+  const others=game.units.filter(o=>o.side===0&&o.scout&&o.id!==u.id&&o.n>0)
+    .map(o=>game.orders.find(r=>r.id===o.id)?.target||o.observationTarget||o.scoutRepeat?.target).filter(Boolean);
+  const visited=game.autoVisited=game.autoVisited||{};
+  const cands=[];
+  for(const pl of Object.values(places))cands.push({x:pl.x,y:pl.y,label:pl.label,kind:'戰略要地'});
+  for(const path of roadPaths){const mid=path[Math.floor(path.length/2)];if(mid)cands.push({x:mid.x,y:mid.y,label:describePoint(mid).label,kind:'道路'});}
+  for(const r of Object.values(game.intel[0]))if(r.side!==0&&r.id.startsWith('e')&&!r.id.startsWith('es')&&r.n>0&&!r.routing&&!r.escaped)
+    cands.push({x:r.x,y:r.y,label:describePoint(r).label,kind:'已知戰場',age:game.time-r.at});
+  let best=null;
+  for(const c of cands){
+    if(dist(c,bases[0])<60||!ok(c))continue;
+    if(others.some(t=>dist(t,c)<90))continue;                      // never double up on a spot another scout is covering
+    const spread=Math.min(...others.map(t=>dist(t,c)),400);
+    const idle=game.time-(visited[c.label]??-60);                   // longer since last visit = more worth a look
+    const score=spread+Math.min(idle,120)+(c.kind==='已知戰場'&&c.age>=15?150:0);
+    if(!best||score>best.score)best={...c,score};
+  }
+  if(!best)return null;
+  const reason=best.kind==='已知戰場'?'已知戰場，情報已過 '+Math.round(best.age)+' 秒':best.kind==='道路'?'道路要衝':'戰略要地';
+  return{x:best.x,y:best.y,label:best.label,reason:reason+(others.length?'，與其他斥候分散':'')};
+}
+function autoScoutTick() {
+  if(!game.autoScout||game.over||game.reveal)return;
+  for(const u of game.units.filter(u=>u.side===0&&u.scout)){
+    const idle=u.n>0&&!u.routing&&!u.escaped&&!u.returning&&!u.scoutRepeat&&!u.observationTarget&&!u.target&&!plans[u.id]&&
+      !game.orders.some(o=>o.id===u.id)&&dist(u,bases[0])<40&&['待命','已返營'].includes(u.task);
+    if(!idle){u.autoRestUntil=null;continue;}
+    if(u.autoRestUntil==null){u.autoRestUntil=game.time+AUTO_SCOUT_REST+(Number(u.id.slice(2))||0)*6;continue;}   // staggered rest
+    if(game.time<u.autoRestUntil)continue;
+    const sp=autoScoutPick(u);u.autoRestUntil=game.time+AUTO_SCOUT_REST;
+    if(!sp)continue;
+    if(issue(u,sp,'觀察')){
+      game.autoVisited=game.autoVisited||{};game.autoVisited[sp.label]=game.time;
+      const d=game.dispatches.at(-1);if(d&&d.unitId===u.id)d.reason=sp.reason;
+      log('全自動斥候：'+short(u.id)+' 自動出發 → '+sp.label+'（'+sp.reason+'）');
+    }
+  }
+}
+function toggleAutoScout() {
+  if(game.over||game.reveal)return;
+  game.autoScout=!game.autoScout;
+  for(const u of game.units)u.autoRestUntil=null;
+  toast(game.autoScout?'全自動斥候已開啟：斥候在本陣休息後會自動出發':'全自動斥候已關閉：改為手動指派');
+  refresh();
 }
 function startPrecise() {preciseFlow=true;setMapMode('big');}
 
@@ -3634,7 +3688,7 @@ function drawScoutMapOrder(T,env,d){
   if(p.x>=clip.x&&p.x<=clip.x+clip.w&&p.y>=clip.y&&p.y<=clip.y+clip.h){
     const y=d.target.y+(p.y+35>clip.y+clip.h?-22:32)*px;
     const x=clamp(p.x,clip.x+55,clip.x+clip.w-55);
-    env.text((repeat?'↻ ':d.task==='蹲點'?'⌖ ':'')+'斥候'+ghostBadge(d).num+'目的地',
+    env.text((repeat?'↻ ':d.task==='蹲點'?'⌖ ':'')+'斥候'+ghostBadge(d).num+'目的地'+(d.reason?'・'+d.reason:''),
       d.target.x+(x-p.x)*px,y,11,'#173f43',true);
   }
   // One short camp pulse on re-departure. Keep the persistent label even with reduced motion.
@@ -3725,7 +3779,7 @@ canvas.addEventListener('click',event=>{
   const {x,y}=canvasPoint(event);
   mapTap(x,y);
 });
-$('#advance').onclick=togglePlay;
+$('#advance').onclick=togglePlay;$('#auto-scout').onclick=toggleAutoScout;
 $('#await').onclick=()=>{
   if(game.over||game.reveal)return;
   commitPlans();
