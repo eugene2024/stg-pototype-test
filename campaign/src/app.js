@@ -30,7 +30,7 @@ function renderStage(){
   frame.id='battle-frame';
   frame.title='戰場：'+map.name;
   frame.style.visibility='hidden';
-  frame.src='../battle/index.html?v=chapters1';
+  frame.src='../battle/index.html?v=scout1';
   readyTimer=setTimeout(()=>{if(currentEpoch===epoch)showError('戰場載入逾時，請重新開始。');},15000);
   frame.addEventListener('load',()=>{
    if(currentEpoch!==epoch)return;
