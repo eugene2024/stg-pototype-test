@@ -30,7 +30,7 @@ function renderStage(){
   frame.id='battle-frame';
   frame.title='戰場：'+map.name;
   frame.style.visibility='hidden';
-  frame.src='../battle/index.html?v=letter2';
+  frame.src='../battle/index.html?v=chapters1';
   readyTimer=setTimeout(()=>{if(currentEpoch===epoch)showError('戰場載入逾時，請重新開始。');},15000);
   frame.addEventListener('load',()=>{
    if(currentEpoch!==epoch)return;
@@ -126,7 +126,7 @@ async function showScenarios() {
  $('#content').append(menu);
  heading.focus();
  try {
-  catalog??=await readJSON('scenarios/catalog.json?v=letter2');
+  catalog??=await readJSON('scenarios/catalog.json?v=chapters1');
   if(menuEpoch!==epoch)return;
   for(const item of catalog){
    const card=document.createElement('button');

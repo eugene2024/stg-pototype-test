@@ -8,7 +8,7 @@
     "battlefields": {
       "hotokegane": "scenarios/nagakute/battlefield.json?v=pace2"
     },
-    "interludes": "scenarios/nagakute/interlude.json?v=letter2"
+    "interludes": "scenarios/nagakute/interlude.json?v=chapters1"
   },
   {
     "id": "kawanakajima",

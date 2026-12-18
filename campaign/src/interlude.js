@@ -21,6 +21,13 @@ function validate(pack,stages){
   for(const [key,c] of Object.entries(scene.characters))
    if(!id(key)||!obj(c)||!line(c.name,48)||!art(c.image))errors.push(stage+' 人物無效：'+key);
   const target=k=>id(k)&&Object.hasOwn(scene.nodes,k);
+  if(scene.chapters!==undefined){
+   const ch=scene.chapters;
+   if(!Array.isArray(ch)||!ch.length||ch.length>12||
+      ch.some(c=>!obj(c)||!line(c.title,36)||!target(c.start)||!Number.isInteger(c.delay)||c.delay<0||c.delay>60)||
+      ch[0].start!==scene.start||new Set(ch.map(c=>c.start)).size!==ch.length)
+     errors.push(stage+' 的 AVG 分段設定無效');
+  }
   for(const [key,n] of Object.entries(scene.nodes)){
    if(!id(key)||!obj(n)||!line(n.text,180)||
       (n.speaker!==undefined&&(!id(n.speaker)||!Object.hasOwn(scene.characters,n.speaker)))||

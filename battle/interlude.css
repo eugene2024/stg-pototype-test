@@ -39,7 +39,7 @@ body[data-ui-style="bohemian"] #karin-avg .karin-choices button{border-color:#aa
 /* Reserve desk space only when this campaign supplies a scene. */
 #karin-launch{padding:0;border-radius:7px;overflow:hidden;isolation:isolate;color:#fff3df;background:#45372c var(--interlude-image,none) center/cover;width:112px;height:64px;text-align:left}
 #karin-launch img{position:absolute;inset:3% auto 22% 50%;transform:translateX(-50%);height:75%;width:54%;object-fit:contain}
-#karin-launch .karin-caption{position:absolute;inset:auto 0 0;padding:3px 7px;color:#fff3df;background:#221711eb;border-top:1px solid #b99560;white-space:nowrap;font-size:12px;line-height:1.25}
+#karin-launch .karin-caption{overflow:hidden;text-overflow:ellipsis;position:absolute;inset:auto 0 0;padding:3px 7px;color:#fff3df;background:#221711eb;border-top:1px solid #b99560;white-space:nowrap;font-size:12px;line-height:1.25}
 #karin-launch:focus-visible{outline:2px solid #f1cd8d;outline-offset:2px}
 #karin-avg .karin-cast{position:absolute;inset:8% 4% 13%;display:flex;justify-content:center;align-items:end;gap:3%}
 #karin-avg .karin-cast img{position:static;width:44%;height:100%;min-width:0;object-fit:contain}
@@ -87,3 +87,6 @@ body[data-interlude-affection] #karin-launch img{height:63%;inset-block-start:0}
  #karin-launch [data-fresh]{width:19px;height:19px;font-size:14px}
  #karin-avg header .karin-affection{padding:4px 6px}
 }
+
+#karin-launch .karin-caption strong{display:block;overflow:hidden;text-overflow:ellipsis}
+#karin-avg header [data-side-header]{display:contents}
