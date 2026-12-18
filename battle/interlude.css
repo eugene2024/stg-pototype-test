@@ -22,7 +22,7 @@
 /* Reserve desk space only when this campaign supplies a scene. */
 #karin-launch{padding:0;border-radius:7px;overflow:hidden;isolation:isolate;color:#fff3df;background:#45372c var(--interlude-image,none) center/cover;width:112px;height:64px;text-align:left}
 #karin-launch img{position:absolute;inset:3% auto 22% 50%;transform:translateX(-50%);height:75%;width:54%;object-fit:contain}
-#karin-launch span{position:absolute;inset:auto 0 0;padding:3px 7px;color:#fff3df;background:#221711eb;border-top:1px solid #b99560;white-space:nowrap;font-size:12px;line-height:1.25}
+#karin-launch .karin-caption{position:absolute;inset:auto 0 0;padding:3px 7px;color:#fff3df;background:#221711eb;border-top:1px solid #b99560;white-space:nowrap;font-size:12px;line-height:1.25}
 #karin-launch:focus-visible{outline:2px solid #f1cd8d;outline-offset:2px}
 #karin-avg .karin-cast{position:absolute;inset:8% 4% 13%;display:flex;justify-content:center;align-items:end;gap:3%}
 #karin-avg .karin-cast img{position:static;width:44%;height:100%;min-width:0;object-fit:contain}
@@ -30,7 +30,7 @@
 #karin-avg [data-line-skip][hidden],#karin-avg .karin-choices[hidden]{display:none!important}
 .karin-reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 body[data-interlude][data-desktop="1"][data-board="dialogue"] #karin-launch{left:12px;bottom:12px;width:min(222px,18vw);height:132px}
-body[data-interlude][data-desktop="1"][data-board="dialogue"] #karin-launch span{padding:7px 10px;font-size:14px}
+body[data-interlude][data-desktop="1"][data-board="dialogue"] #karin-launch .karin-caption{padding:7px 10px;font-size:14px}
 body[data-interlude][data-desktop="1"][data-board="dialogue"] #command-dock #desktop-tools{grid-template-columns:minmax(0,1fr) auto auto}
 body[data-interlude][data-desktop="1"][data-board="dialogue"] #command-dock #advance{grid-column:1/-1;grid-row:1;min-height:80px;font-size:20px}
 body[data-interlude][data-desktop="1"][data-board="dialogue"] #command-dock #board-layout{grid-column:1;grid-row:2}
@@ -45,8 +45,28 @@ body[data-interlude][data-desktop="1"][data-board="dialogue"] #command-dock #gea
 }
 
 body[data-ui-style="bohemian"] #karin-avg .karin-script,
-body[data-ui-style="bohemian"] #karin-launch span{background:#4e3022f5;border-color:#cb9e63}
+body[data-ui-style="bohemian"] #karin-launch .karin-caption{background:#4e3022f5;border-color:#cb9e63}
 body[data-ui-style="ukiyo-e"] #karin-avg .karin-script,
-body[data-ui-style="ukiyo-e"] #karin-launch span{background:#263743f5;border-color:#afc2c2}
+body[data-ui-style="ukiyo-e"] #karin-launch .karin-caption{background:#263743f5;border-color:#afc2c2}
 #karin-avg .karin-script{max-height:64%;overflow:auto}
 #karin-avg .karin-cast img{max-width:44%;flex:1 1 0}
+
+/* Optional Nagakute preview; other scenarios keep their current layout. */
+#karin-launch [data-fresh]{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #ffd48d;background:#8a3426;color:#fff6e5;font-size:17px;box-shadow:0 2px 6px #24150b}
+#karin-launch [hidden],#karin-avg .karin-affection[hidden]{display:none!important}
+#karin-launch[aria-disabled=true] .karin-caption strong{opacity:.8}
+.karin-affection{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#ffe9bf;white-space:nowrap}
+.karin-affection meter{width:100%;height:10px;accent-color:#eca96f}
+.karin-affection meter::-webkit-meter-bar{background:#402a20;border:1px solid #a7795e;border-radius:6px}
+.karin-affection meter::-webkit-meter-optimum-value{background:#eead77;border-radius:5px}
+#karin-avg header .karin-affection{margin-inline-start:auto;background:#221711ee;border:1px solid #aa8e5b;border-radius:14px;padding:5px 8px}
+#karin-avg header meter{width:clamp(44px,9vw,108px)}
+body[data-interlude-affection] #karin-launch img{height:63%;inset-block-start:0}
+@media(min-width:1200px) and (min-height:720px){
+ body[data-interlude-affection][data-desktop="1"][data-board="dialogue"] #karin-launch{width:min(246px,19vw);height:144px}
+}
+@media(max-height:520px){
+ #karin-launch .karin-caption:has(.karin-affection:not([hidden])){padding:2px 5px}
+ #karin-launch [data-fresh]{width:19px;height:19px;font-size:14px}
+ #karin-avg header .karin-affection{padding:4px 6px}
+}
