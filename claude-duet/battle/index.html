@@ -3703,7 +3703,7 @@ function drawScoutMapOrder(T,env,d){
   if(p.x>=clip.x&&p.x<=clip.x+clip.w&&p.y>=clip.y&&p.y<=clip.y+clip.h){
     const y=d.target.y+(p.y+35>clip.y+clip.h?-22:32)*px;
     const x=clamp(p.x,clip.x+55,clip.x+clip.w-55);
-    env.text((repeat?'↻ ':d.task==='蹲點'?'⌖ ':'')+'斥候'+ghostBadge(d).num+'目的地'+(d.reason?'・'+d.reason:''),
+    env.text((repeat?'↻ ':d.task==='蹲點'?'⌖ ':'')+'斥候'+ghostBadge(d).num,
       d.target.x+(x-p.x)*px,y,11,'#173f43',true);
   }
   // One short camp pulse on re-departure. Keep the persistent label even with reduced motion.
