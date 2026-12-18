@@ -126,7 +126,7 @@ async function showScenarios() {
  $('#content').append(menu);
  heading.focus();
  try {
-  catalog??=await readJSON('scenarios/catalog.json?v=chapters1');
+  catalog??=await readJSON('scenarios/catalog.json?v=avg9');
   if(menuEpoch!==epoch)return;
   for(const item of catalog){
    const card=document.createElement('button');

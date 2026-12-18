@@ -11,51 +11,721 @@
           "image": "scenarios/kawanakajima/portraits/rin.webp"
         }
       },
-      "start": "start",
+      "start": "letter-1-open-1",
       "nodes": {
-        "start": {
-          "text": "霧這麼重，我剛才還把河聲聽成雨。你喜歡下雨嗎？",
+        "letter-1-open-1": {
+          "text": "方才兩個人來報到，一個說從雨宮過來，一個說自己是戌ヶ瀨那頭的人。",
+          "next": "letter-1-open-2"
+        },
+        "letter-1-open-2": {
+          "text": "我在簿子上寫成兩條。替他們帶話的人看了一眼，問我怎麼把同一邊寫了兩次。",
+          "next": "letter-1-open-3"
+        },
+        "letter-1-open-3": {
+          "text": "後來才弄清楚，他們說的是同一處。名字不一樣，不代表路也不一樣。",
+          "next": "letter-1-open-4"
+        },
+        "letter-1-open-4": {
+          "text": "千曲川旁有不少渡口。這裡有人說雨宮渡，也有人叫它戌ヶ瀨。",
+          "next": "letter-1-open-5"
+        },
+        "letter-1-open-5": {
+          "text": "『狗也過得去』是地方上對名字的一種說法。別把它拿來當水深。",
+          "next": "letter-1-open-6"
+        },
+        "letter-1-open-6": {
+          "text": "前一個人說雨宮，是怕外地人聽不懂。後一個人用的是他家裡一直叫的名字。",
+          "next": "letter-1-open-7"
+        },
+        "letter-1-open-7": {
+          "text": "兩個人都說得很自然。倒是我一聽到生名字，就先在紙上空了一行。",
+          "next": "letter-1-open-8"
+        },
+        "letter-1-open-8": {
+          "text": "我去問他們怎麼知道是同一處。他們指的不是名字，是岸上一間熟悉的屋子。",
+          "next": "letter-1-open-9"
+        },
+        "letter-1-open-9": {
+          "text": "那間屋子現在看不見。只剩河聲，我連聲音是從哪邊傳來的都不敢講得太肯定。",
+          "next": "letter-1-open-10"
+        },
+        "letter-1-open-10": {
+          "text": "我得把簿子交給下一個人。那個人沒來過這裡，不能跟著我一起去看。",
+          "next": "letter-1-open-11"
+        },
+        "letter-1-open-11": {
+          "text": "我想讓他不必背兩遍，也不想讓他回頭問路時聽不懂。",
+          "next": "letter-1-open-12"
+        },
+        "letter-1-open-12": {
+          "text": "你會怎麼改這一行？",
           "choices": [
             {
-              "label": "喜歡。雨聲讓人睡得著。",
-              "to": "reply-1"
+              "label": "雨宮渡，另註本地稱戌ヶ瀨。",
+              "to": "letter-1-a1-1",
+              "affectionDelta": 1
             },
             {
-              "label": "只喜歡有屋簷的時候。",
-              "to": "reply-2"
+              "label": "只留正式一個，其他刪掉。",
+              "to": "letter-1-a2-1",
+              "affectionDelta": -1
             },
             {
-              "label": "聊聊別的",
-              "to": "aside-1"
+              "label": "先問帶話的人，下次最容易聽到哪個。",
+              "to": "letter-1-a3-1",
+              "affectionDelta": 0
             }
           ]
         },
-        "reply-1": {
-          "text": "我也是。雨一落下來，才覺得今天的事可以先放一放。"
+        "letter-1-a1-1": {
+          "text": "好，先寫外地人能找的名字。",
+          "next": "letter-1-a1-2"
         },
-        "reply-2": {
-          "text": "那等霧散了，我們去找個漏雨少一點的屋簷。"
+        "letter-1-a1-2": {
+          "text": "本地叫法也留著。下回有人用熟悉的名字回答，他就知道沒問錯地方。",
+          "next": "letter-1-a1-3"
         },
-        "aside-1": {
-          "text": "茶先放著吧，霧裡聽聲音反而比較清楚。",
-          "next": "aside-2"
+        "letter-1-a1-3": {
+          "text": "兩個名字不必分兩行；一行就可以交代清楚。",
+          "next": "letter-1-a1-4"
         },
-        "aside-2": {
-          "text": "我把信紙夾在袖子裡，省得霧一重就沾水。就是一抬手會沙沙響，總有人以為我又收到新消息。",
-          "next": "aside-3"
+        "letter-1-a1-4": {
+          "text": "你這個寫法，我願意直接交給下一位。",
+          "next": "letter-1-middle-1"
         },
-        "aside-3": {
-          "text": "這霧真想調高一點對比……我是說，換張淺一點的紙。你剛才有聽見前半句嗎？",
-          "next": "aside-4"
+        "letter-1-a2-1": {
+          "text": "紙上是乾淨多了。",
+          "next": "letter-1-a2-2"
         },
-        "aside-4": {
-          "text": "我緊張的時候會把筆排得很整齊。你要是看到它們歪了，大概是我終於有空喝茶了。",
-          "next": "aside-5"
+        "letter-1-a2-2": {
+          "text": "但是他到岸邊問路，人家可能只回他一個沒見過的叫法。",
+          "next": "letter-1-a2-3"
         },
-        "aside-5": {
-          "text": "河聲聽久了有點像雨。我小時候怕打雷，遇到下雨反倒睡得很好。今天就先別叫我睡了。"
+        "letter-1-a2-3": {
+          "text": "那時候又得有人從頭解釋。省下來的一行，未必真的省事。",
+          "next": "letter-1-a2-4"
+        },
+        "letter-1-a2-4": {
+          "text": "我先不抹掉另一個名字，免得今天又有人來問。",
+          "next": "letter-1-middle-1"
+        },
+        "letter-1-a3-1": {
+          "text": "可以。不用看誰寫的字比較正。",
+          "next": "letter-1-a3-2"
+        },
+        "letter-1-a3-2": {
+          "text": "他兩邊都跑過，應該知道不同的人平常怎麼叫。",
+          "next": "letter-1-a3-3"
+        },
+        "letter-1-a3-3": {
+          "text": "問完還是要寫下來，不然過兩天又會有人來問他。",
+          "next": "letter-1-a3-4"
+        },
+        "letter-1-a3-4": {
+          "text": "好，我替你把那個問題留在這頁旁邊。",
+          "next": "letter-1-middle-1"
+        },
+        "letter-1-middle-1": {
+          "text": "其實川中島這個名字，想一下也很實在。",
+          "next": "letter-1-middle-2"
+        },
+        "letter-1-middle-2": {
+          "text": "這一帶在千曲川和犀川之間。先知道是哪兩條河，再聽人說「另一邊」，才不會空對空。",
+          "next": "letter-1-middle-3"
+        },
+        "letter-1-middle-3": {
+          "text": "不過，住在那裡的人說「另一邊」時，未必有空把兩條河的名字重念一遍。",
+          "next": "letter-1-middle-4"
+        },
+        "letter-1-middle-4": {
+          "text": "剛才那個人就是這樣。他說「我家對岸」，我才發現我連他家在哪側都沒問。",
+          "next": "letter-1-middle-5"
+        },
+        "letter-1-middle-5": {
+          "text": "他又說，他父親出門從不說哪個村，只說去看哪一戶。大家都知道是哪一戶。",
+          "next": "letter-1-middle-6"
+        },
+        "letter-1-middle-6": {
+          "text": "如果不熟，就算拿著一張好看的圖，也不會突然認得那家人。",
+          "next": "letter-1-middle-7"
+        },
+        "letter-1-middle-7": {
+          "text": "他聽到這句倒笑了，說我問得比以前來抄名字的人細。",
+          "next": "letter-1-middle-8"
+        },
+        "letter-1-middle-8": {
+          "text": "現在另一個抄手走過來，問這個名字要不要加個「確定」。",
+          "next": "letter-1-middle-9"
+        },
+        "letter-1-middle-9": {
+          "text": "位置是不是同一處，我們剛才問清楚了。可他手上的舊字條，還寫了一句「那邊好走」。",
+          "next": "letter-1-middle-10"
+        },
+        "letter-1-middle-10": {
+          "text": "你會一起寫進去嗎？",
+          "choices": [
+            {
+              "label": "地名可以確認，好不好走另問。",
+              "to": "letter-1-b1-1",
+              "affectionDelta": 1
+            },
+            {
+              "label": "既然地名對了，整條照抄吧。",
+              "to": "letter-1-b2-1",
+              "affectionDelta": -1
+            },
+            {
+              "label": "先把舊字條留下，旁邊註明不是今天問的。",
+              "to": "letter-1-b3-1",
+              "affectionDelta": 0
+            }
+          ]
+        },
+        "letter-1-b1-1": {
+          "text": "好，這兩件事要分開。",
+          "next": "letter-1-b1-2"
+        },
+        "letter-1-b1-2": {
+          "text": "叫法問的是住在這裡的人。好不好走，得知道說的是哪一天。",
+          "next": "letter-1-b1-3"
+        },
+        "letter-1-b1-3": {
+          "text": "舊字條沒留日期，就不替它補一個。",
+          "next": "letter-1-b1-4"
+        },
+        "letter-1-b1-4": {
+          "text": "你會把話放在對的位置，這樣我就不用替你擦字了。",
+          "next": "letter-1-close-1"
+        },
+        "letter-1-b2-1": {
+          "text": "先等一下。",
+          "next": "letter-1-b2-2"
+        },
+        "letter-1-b2-2": {
+          "text": "人家說的是一個叫法，不是替整張紙作保。",
+          "next": "letter-1-b2-3"
+        },
+        "letter-1-b2-3": {
+          "text": "要是有人因為我們的字搞混了，回頭問「誰說的」，我們連該指哪句都講不清楚。",
+          "next": "letter-1-b2-4"
+        },
+        "letter-1-b2-4": {
+          "text": "我會另外夾著舊字條，不讓它混進剛確認的那行。",
+          "next": "letter-1-close-1"
+        },
+        "letter-1-b3-1": {
+          "text": "可以，原來的字別丟。",
+          "next": "letter-1-b3-2"
+        },
+        "letter-1-b3-2": {
+          "text": "留下它不是採信，只是讓後面的人知道這句從哪張紙來。",
+          "next": "letter-1-b3-3"
+        },
+        "letter-1-b3-3": {
+          "text": "至於日期不知道，就寫不知道。空著比猜一個好。",
+          "next": "letter-1-b3-4"
+        },
+        "letter-1-b3-4": {
+          "text": "我去拿小一點的紙。這樣他一翻就分得出來。",
+          "next": "letter-1-close-1"
+        },
+        "letter-1-close-1": {
+          "text": "抄手最後只留了一行，旁邊加了個小註。",
+          "next": "letter-1-close-2"
+        },
+        "letter-1-close-2": {
+          "text": "他摸著紙說，原來一個渡口不必在簿子裡走兩趟。",
+          "next": "letter-1-close-3"
+        },
+        "letter-1-close-3": {
+          "text": "回頭再遇到新名字，我大概會先問是哪一段岸，不急著另開一頁。",
+          "next": "letter-1-close-4"
+        },
+        "letter-1-close-4": {
+          "text": "這一頁先收起來吧。那個人要是再說「我家對岸」，我知道要問他哪一句了。"
+        },
+        "letter-2-open-1": {
+          "text": "剛才有人等水燒開，問了大家一句：這場仗要是被人講起來，會先講誰？",
+          "next": "letter-2-open-2"
+        },
+        "letter-2-open-2": {
+          "text": "有人說只要兩位主將的名字，後面的人自然就會聽下去。",
+          "next": "letter-2-open-3"
+        },
+        "letter-2-open-3": {
+          "text": "一個替人收杯子的聽見了，說那他今天大概不在故事裡。",
+          "next": "letter-2-open-4"
+        },
+        "letter-2-open-4": {
+          "text": "說完他又去把另一個人的袖口捲好。那個人手濕了，自己捲不上去。",
+          "next": "letter-2-open-5"
+        },
+        "letter-2-open-5": {
+          "text": "這一帶的故事常把兩位主將放在最前面。故事好記，不表示大家真看到了同一幕。",
+          "next": "letter-2-open-6"
+        },
+        "letter-2-open-6": {
+          "text": "如果有人把兩位主將面對面寫在一起，我會先想：說這話的人站在哪裡？",
+          "next": "letter-2-open-7"
+        },
+        "letter-2-open-7": {
+          "text": "有這麼一個故事，不等於眼前這場霧裡有人可以替它作證。",
+          "next": "letter-2-open-8"
+        },
+        "letter-2-open-8": {
+          "text": "旁邊的人倒問我，既然不能作證，那是不是什麼都別講。",
+          "next": "letter-2-open-9"
+        },
+        "letter-2-open-9": {
+          "text": "我說也不是。起碼我剛才真的看見有人捲袖口。",
+          "next": "letter-2-open-10"
+        },
+        "letter-2-open-10": {
+          "text": "很小的一件事。講出來，可能還沒說完就有人要問後來怎麼了。",
+          "next": "letter-2-open-11"
+        },
+        "letter-2-open-11": {
+          "text": "不過，坐在那裡的人要是把濕袖子晾了一整天，他應該會記住是誰幫過他。",
+          "next": "letter-2-open-12"
+        },
+        "letter-2-open-12": {
+          "text": "你要是只能留一句，想留誰？",
+          "choices": [
+            {
+              "label": "留替人捲袖子的人。",
+              "to": "letter-2-a1-1",
+              "affectionDelta": 1
+            },
+            {
+              "label": "還是寫主將，其他人先略過吧。",
+              "to": "letter-2-a2-1",
+              "affectionDelta": -1
+            },
+            {
+              "label": "先問那個袖子濕了的人記得什麼。",
+              "to": "letter-2-a3-1",
+              "affectionDelta": 0
+            }
+          ]
+        },
+        "letter-2-a1-1": {
+          "text": "這一句我記得下來。",
+          "next": "letter-2-a1-2"
+        },
+        "letter-2-a1-2": {
+          "text": "不用替他安排一個了不起的理由。他就是看見人家忙不過來。",
+          "next": "letter-2-a1-3"
+        },
+        "letter-2-a1-3": {
+          "text": "不知道他叫什麼，我們可以問。如果不想留名，也不用逼他。",
+          "next": "letter-2-a1-4"
+        },
+        "letter-2-a1-4": {
+          "text": "你這樣挑，我倒想聽你怎麼講第二句。",
+          "next": "letter-2-middle-1"
+        },
+        "letter-2-a2-1": {
+          "text": "只寫主將當然有人會讀。",
+          "next": "letter-2-a2-2"
+        },
+        "letter-2-a2-2": {
+          "text": "但你剛剛聽見那個人自己說，他可能不在故事裡。",
+          "next": "letter-2-a2-3"
+        },
+        "letter-2-a2-3": {
+          "text": "要是只看讀的人多不多，他那句話也會一起不見。",
+          "next": "letter-2-a2-4"
+        },
+        "letter-2-a2-4": {
+          "text": "我會留一份短的。不用放前面，但不想直接丟掉。",
+          "next": "letter-2-middle-1"
+        },
+        "letter-2-a3-1": {
+          "text": "也好，你不替兩個人先說完。",
+          "next": "letter-2-a3-2"
+        },
+        "letter-2-a3-2": {
+          "text": "他也許沒記住誰的手，只記得那天手指一直不聽話。",
+          "next": "letter-2-a3-3"
+        },
+        "letter-2-a3-3": {
+          "text": "不一樣的記法也可以留下，不用硬湊成一句。",
+          "next": "letter-2-a3-4"
+        },
+        "letter-2-a3-4": {
+          "text": "等他手乾一點，我再替你問。",
+          "next": "letter-2-middle-1"
+        },
+        "letter-2-middle-1": {
+          "text": "我們把故事短短講了一遍。講到一半，有人問，可不可以把順序倒過來。",
+          "next": "letter-2-middle-2"
+        },
+        "letter-2-middle-2": {
+          "text": "他想從最後一個收杯的人開始。不知道名字，倒知道那個人每次都少收一只。",
+          "next": "letter-2-middle-3"
+        },
+        "letter-2-middle-3": {
+          "text": "人都走了才發現，最後那只杯子是他留在桌上給還沒回來的人。",
+          "next": "letter-2-middle-4"
+        },
+        "letter-2-middle-4": {
+          "text": "這個說法不是我看見的，是隔壁桌的人告訴我的。",
+          "next": "letter-2-middle-5"
+        },
+        "letter-2-middle-5": {
+          "text": "所以我寫的時候要說「有人這麼說」。不然隔天就變成我親手把杯子留下來了。",
+          "next": "letter-2-middle-6"
+        },
+        "letter-2-middle-6": {
+          "text": "我想，書裡的故事也是這樣。抄得越整齊，不見得就越接近事情剛發生的時候。",
+          "next": "letter-2-middle-7"
+        },
+        "letter-2-middle-7": {
+          "text": "主將一騎討的說法很適合講。在後來的傳說裡很有名，不能當作兩人在霧裡一定見過面的憑據。",
+          "next": "letter-2-middle-8"
+        },
+        "letter-2-middle-8": {
+          "text": "話說到這裡，有人把剛才那段杯子的故事說成：整桌人都親眼看見。",
+          "next": "letter-2-middle-9"
+        },
+        "letter-2-middle-9": {
+          "text": "我只見到一半。要在眾人面前出聲，說不定比寫下來難一點。",
+          "next": "letter-2-middle-10"
+        },
+        "letter-2-middle-10": {
+          "text": "你會怎麼接他那句？",
+          "choices": [
+            {
+              "label": "先說你看到哪一半，再請他接下去。",
+              "to": "letter-2-b1-1",
+              "affectionDelta": 1
+            },
+            {
+              "label": "故事好聽就好，不用分那麼細。",
+              "to": "letter-2-b2-1",
+              "affectionDelta": -1
+            },
+            {
+              "label": "等他講完再私下確認。",
+              "to": "letter-2-b3-1",
+              "affectionDelta": 0
+            }
+          ]
+        },
+        "letter-2-b1-1": {
+          "text": "這樣他不用把整個故事吞回去。",
+          "next": "letter-2-b1-2"
+        },
+        "letter-2-b1-2": {
+          "text": "我能說我看見最後一只杯子沒收，至於是為誰留的，請知道的人自己說。",
+          "next": "letter-2-b1-3"
+        },
+        "letter-2-b1-3": {
+          "text": "話沒被打斷，聽的人也分得出是哪兩個人的話。",
+          "next": "letter-2-b1-4"
+        },
+        "letter-2-b1-4": {
+          "text": "你要是肯這樣接，我可以放心在你旁邊補一句。",
+          "next": "letter-2-close-1"
+        },
+        "letter-2-b2-1": {
+          "text": "要是拿來消磨時間，我懂。",
+          "next": "letter-2-b2-2"
+        },
+        "letter-2-b2-2": {
+          "text": "但他說了「都親眼看見」。那已經是另一件事。",
+          "next": "letter-2-b2-3"
+        },
+        "letter-2-b2-3": {
+          "text": "等有人照著講出去，要收回來就不好辦了。",
+          "next": "letter-2-b2-4"
+        },
+        "letter-2-b2-4": {
+          "text": "我不會掃他的興，只會說，我沒看見最後那一段。",
+          "next": "letter-2-close-1"
+        },
+        "letter-2-b3-1": {
+          "text": "也可以。公開糾正不一定最有效。",
+          "next": "letter-2-b3-2"
+        },
+        "letter-2-b3-2": {
+          "text": "等他停下來，請他分一分自己看見的和別人告訴他的。",
+          "next": "letter-2-b3-3"
+        },
+        "letter-2-b3-3": {
+          "text": "只要別讓那句話先被當作定論，晚一點問也不算放著不管。",
+          "next": "letter-2-b3-4"
+        },
+        "letter-2-b3-4": {
+          "text": "我會先在自己的那份留個問號。",
+          "next": "letter-2-close-1"
+        },
+        "letter-2-close-1": {
+          "text": "後來水燒開了，替人捲袖子的人把杯子端走。",
+          "next": "letter-2-close-2"
+        },
+        "letter-2-close-2": {
+          "text": "他根本沒聽見我們在商量要寫誰。只問最後那一杯到底還要不要留。",
+          "next": "letter-2-close-3"
+        },
+        "letter-2-close-3": {
+          "text": "我說，先留著吧。不知道是誰，就先不用寫他的名字。",
+          "next": "letter-2-close-4"
+        },
+        "letter-2-close-4": {
+          "text": "故事慢慢講得完；人回來時有杯熱的，倒是錯過就沒了。"
+        },
+        "letter-3-open-1": {
+          "text": "我剛才把河水聽成雨。手都伸出去了，才發現袖口上沒有新的水點。",
+          "next": "letter-3-open-2"
+        },
+        "letter-3-open-2": {
+          "text": "帳口那個人說不是雨，是有人踩水。他倒說得很肯定。",
+          "next": "letter-3-open-3"
+        },
+        "letter-3-open-3": {
+          "text": "我問他看見誰的腳。他說沒看見，只是聽見了。",
+          "next": "letter-3-open-4"
+        },
+        "letter-3-open-4": {
+          "text": "千曲川就在附近。今天光靠聲音，最難分的是一件事發生了三次，還是三件不同的事。",
+          "next": "letter-3-open-5"
+        },
+        "letter-3-open-5": {
+          "text": "他又說，剛才那個人也聽見了。所以算兩份。",
+          "next": "letter-3-open-6"
+        },
+        "letter-3-open-6": {
+          "text": "我問他口中的剛才那個人是誰。他指了指跟他同坐一條板凳的人。",
+          "next": "letter-3-open-7"
+        },
+        "letter-3-open-7": {
+          "text": "兩人可以各聽見一次。但如果坐在一起，兩句話也可能來自同一個聲響。",
+          "next": "letter-3-open-8"
+        },
+        "letter-3-open-8": {
+          "text": "我到外面拿杯子時，又聽見一聲。這次我看見是桶沿碰到木板。",
+          "next": "letter-3-open-9"
+        },
+        "letter-3-open-9": {
+          "text": "聲音很像，東西不一樣。那人也沒堅持，自己走過去摸了一下桶。",
+          "next": "letter-3-open-10"
+        },
+        "letter-3-open-10": {
+          "text": "我們在等的人還沒來。現在沒有他的新消息，只有三個人在說自己聽見什麼。",
+          "next": "letter-3-open-11"
+        },
+        "letter-3-open-11": {
+          "text": "我先把手上的紙擦乾了一角，留地方寫。",
+          "next": "letter-3-open-12"
+        },
+        "letter-3-open-12": {
+          "text": "如果你要把這件事說給沒聽見的人，你會怎麼開口？",
+          "choices": [
+            {
+              "label": "說聽到了什麼，不替它定來源。",
+              "to": "letter-3-a1-1",
+              "affectionDelta": 1
+            },
+            {
+              "label": "大家都說有人踩水，就寫有人踩水。",
+              "to": "letter-3-a2-1",
+              "affectionDelta": -1
+            },
+            {
+              "label": "先別抄，讓兩人各說一次。",
+              "to": "letter-3-a3-1",
+              "affectionDelta": 0
+            }
+          ]
+        },
+        "letter-3-a1-1": {
+          "text": "這句可以照寫。",
+          "next": "letter-3-a1-2"
+        },
+        "letter-3-a1-2": {
+          "text": "先說有人聽到水聲，不能確定是哪裡發出的。",
+          "next": "letter-3-a1-3"
+        },
+        "letter-3-a1-3": {
+          "text": "我們認出了桶響；別把它的來由安到前一聲上。",
+          "next": "letter-3-a1-4"
+        },
+        "letter-3-a1-4": {
+          "text": "你沒有把不知道寫成什麼也沒發生。這點我喜歡。",
+          "next": "letter-3-middle-1"
+        },
+        "letter-3-a2-1": {
+          "text": "那個「都」要先拿掉。",
+          "next": "letter-3-a2-2"
+        },
+        "letter-3-a2-2": {
+          "text": "有人只說聽到了。你把他的話也變成「看見有人」，他就沒辦法認了。",
+          "next": "letter-3-a2-3"
+        },
+        "letter-3-a2-3": {
+          "text": "我知道這樣寫比較快，但收信的人會按他以為確定的情形來理解。",
+          "next": "letter-3-a2-4"
+        },
+        "letter-3-a2-4": {
+          "text": "我寧可多留五個字：沒看見是哪個。",
+          "next": "letter-3-middle-1"
+        },
+        "letter-3-a3-1": {
+          "text": "好，我會分開問。",
+          "next": "letter-3-a3-2"
+        },
+        "letter-3-a3-2": {
+          "text": "先不把第一個人的話唸給第二個人聽。",
+          "next": "letter-3-a3-3"
+        },
+        "letter-3-a3-3": {
+          "text": "問完若發現說的是同一聲，就別拿兩個名字湊成兩件事。",
+          "next": "letter-3-a3-4"
+        },
+        "letter-3-a3-4": {
+          "text": "我可以留下兩份說法，但不替它們加總。",
+          "next": "letter-3-middle-1"
+        },
+        "letter-3-middle-1": {
+          "text": "剛才我們一直說霧。有個人插了一句：「要不就寫，今天的事全怪霧。」",
+          "next": "letter-3-middle-2"
+        },
+        "letter-3-middle-2": {
+          "text": "聽上去很省力。問題是這裡的霧讓我們沒看清那一聲，不一定能解釋所有沒看見的事。",
+          "next": "letter-3-middle-3"
+        },
+        "letter-3-middle-3": {
+          "text": "第四次川中島交鋒的地方，在兩條河夾著的這一帶。八幡原的名字在後來的記述裡反覆出現。",
+          "next": "letter-3-middle-4"
+        },
+        "letter-3-middle-4": {
+          "text": "河和地方可以指得出來。若有人把某一刻霧有多重都講得十分肯定，我會先問他用的是哪份記載。",
+          "next": "letter-3-middle-5"
+        },
+        "letter-3-middle-5": {
+          "text": "我們眼前這陣霧，只能說明我們眼前的事。放回紙上時，要留得住這個分別。",
+          "next": "letter-3-middle-6"
+        },
+        "letter-3-middle-6": {
+          "text": "就在我們說話時，剛才等的人到了。他的紙上寫的是「尚未確認」。",
+          "next": "letter-3-middle-7"
+        },
+        "letter-3-middle-7": {
+          "text": "有人問他，那是不是可以當作「沒有」。他說不是；看不清的地方，他沒敢亂填。",
+          "next": "letter-3-middle-8"
+        },
+        "letter-3-middle-8": {
+          "text": "我覺得他說得清楚。只是紙弄濕了，那四個字快散了。",
+          "next": "letter-3-middle-9"
+        },
+        "letter-3-middle-9": {
+          "text": "得另抄一份，晚一點送到的人只能看見新紙。抄手問我要不要改得更順。",
+          "next": "letter-3-middle-10"
+        },
+        "letter-3-middle-10": {
+          "text": "你希望我把這四個字留下來嗎？",
+          "choices": [
+            {
+              "label": "留下「尚未確認」，順便記下是誰回的。",
+              "to": "letter-3-b1-1",
+              "affectionDelta": 1
+            },
+            {
+              "label": "改成「沒有」，比較快懂。",
+              "to": "letter-3-b2-1",
+              "affectionDelta": -1
+            },
+            {
+              "label": "寫「目前看不清」，把原話附在旁邊。",
+              "to": "letter-3-b3-1",
+              "affectionDelta": 0
+            }
+          ]
+        },
+        "letter-3-b1-1": {
+          "text": "好。先讓下一個人知道，這句是他回來時說的。",
+          "next": "letter-3-b1-2"
+        },
+        "letter-3-b1-2": {
+          "text": "有新說法，再另外接在下面，不把舊的字整片擦掉。",
+          "next": "letter-3-b1-3"
+        },
+        "letter-3-b1-3": {
+          "text": "這樣哪一筆是新消息，不用靠猜。",
+          "next": "letter-3-b1-4"
+        },
+        "letter-3-b1-4": {
+          "text": "我把筆遞給你。這一行你寫，我不擔心。",
+          "next": "letter-3-close-1"
+        },
+        "letter-3-b2-1": {
+          "text": "是快懂了一點，意思也換了。",
+          "next": "letter-3-b2-2"
+        },
+        "letter-3-b2-2": {
+          "text": "他不是說那裡沒有，是說他看不清。",
+          "next": "letter-3-b2-3"
+        },
+        "letter-3-b2-3": {
+          "text": "下一個人若以為他確定沒有，到時反而要花更多時間重問。",
+          "next": "letter-3-b2-4"
+        },
+        "letter-3-b2-4": {
+          "text": "我先照原字抄。想說得好懂，我們可以加一行說明。",
+          "next": "letter-3-close-1"
+        },
+        "letter-3-b3-1": {
+          "text": "這樣也清楚。口語留在前面，原話留在後面。",
+          "next": "letter-3-b3-2"
+        },
+        "letter-3-b3-2": {
+          "text": "對照起來不費力，也沒把疑問藏掉。",
+          "next": "letter-3-b3-3"
+        },
+        "letter-3-b3-3": {
+          "text": "有人要知道他到底怎麼說，往旁邊看就有。",
+          "next": "letter-3-b3-4"
+        },
+        "letter-3-b3-4": {
+          "text": "剩一張乾紙，拿來抄這個，我不心疼。",
+          "next": "letter-3-close-1"
+        },
+        "letter-3-close-1": {
+          "text": "我把那張濕紙放到旁邊晾。還能看見原來的墨痕。",
+          "next": "letter-3-close-2"
+        },
+        "letter-3-close-2": {
+          "text": "河聲沒變小，只是現在大家沒那麼急著替它起名字。",
+          "next": "letter-3-close-3"
+        },
+        "letter-3-close-3": {
+          "text": "剛才伸手接雨的事，先不要跟別人說。就當我替你省一條要核對的消息。",
+          "next": "letter-3-close-4"
+        },
+        "letter-3-close-4": {
+          "text": "等下一封真的到了，再一起看。這一張就先放在你手邊。"
         }
-      }
+      },
+      "affection": true,
+      "unlockAfter": 7,
+      "chapters": [
+        {
+          "title": "渡口有幾個名字",
+          "start": "letter-1-open-1",
+          "delay": 7
+        },
+        {
+          "title": "說書人沒寫的名字",
+          "start": "letter-2-open-1",
+          "delay": 10
+        },
+        {
+          "title": "霧裡聽見三次聲音",
+          "start": "letter-3-open-1",
+          "delay": 10
+        }
+      ]
     }
   }
 }
