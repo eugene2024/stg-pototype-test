@@ -3336,7 +3336,13 @@ function autoScoutPick(u) {
     cands.push({x:r.x,y:r.y,label:describePoint(r).label,kind:'已知戰場',age:game.time-r.at});
   // Plus a coarse grid of open ground so scouts keep finding unexplored areas instead of the same landmarks.
   const W=activeScenario?activeScenario.cols*activeScenario.cell:900,H=activeScenario?activeScenario.rows*activeScenario.cell:620,step=Math.max(70,Math.min(W,H)/6);
-  for(let x=step/2;x<W;x+=step)for(let y=step/2;y<H;y+=step){const c={x,y,kind:'未探索地帶'};c.label=describePoint(c).label;cands.push(c);}
+  // Only worth a look if it is near something real: a landmark, a road, our own troops or a known enemy contact, and not absurdly far from camp.
+  const anchors=[...Object.values(places).filter(pl=>pl!==places.camp),    ...Object.values(game.intel[0]).filter(r=>r.side!==0&&r.id.startsWith('e')&&!r.id.startsWith('es')&&r.n>0)];
+  for(const path of roadPaths)anchors.push(...path);
+  if(activeScenario){const m=activeScenario;for(let ry=0;ry<m.rows;ry++)for(let rx=0;rx<m.cols;rx++)if(m.terrain[ry][rx]==='='&&(rx+ry)%3===0)anchors.push({x:(rx+.5)*900/m.cols,y:(ry+.5)*620/m.rows});}
+  for(let x=step/2;x<W;x+=step)for(let y=step/2;y<H;y+=step){const c={x,y,kind:'未探索地帶'};
+    if(c.x<60||c.y<60||c.x>W-60||c.y>H-60||dist(c,bases[0])>420||!anchors.some(an=>dist(an,c)<=60))continue;
+    c.label=describePoint(c).label;cands.push(c);}
   let best=null;
   for(const c of cands){
     if(dist(c,bases[0])<60||!ok(c))continue;
@@ -3350,7 +3356,7 @@ function autoScoutPick(u) {
     if(!best||score>best.score)best={...c,score};
   }
   if(!best)return null;
-  const reason=best.kind==='已知戰場'?'已知戰場，情報已過 '+Math.round(best.age)+' 秒':best.kind==='道路'?'道路要衝':best.kind==='未探索地帶'?'尚未探索的地帶':'戰略要地';
+  const reason=best.kind==='已知戰場'?'已知戰場，情報已過 '+Math.round(best.age)+' 秒':best.kind==='道路'?'道路要衝':best.kind==='未探索地帶'?'道路或要地附近尚未偵查的地帶':'戰略要地';
   return{x:best.x,y:best.y,label:best.label,reason:reason+(others.length?'，與其他斥候分散':'')};
 }
 function autoScoutTick() {
